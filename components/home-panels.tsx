@@ -136,9 +136,10 @@ export function WorkPanel() {
 export function CivicPanel() {
   return (
     <section className={styles.panel} aria-labelledby="civic-title">
-      <h2 className={styles.h2} id="civic-title">
+      <h2 className={`${styles.h2} ${styles.titleAbove}`}>Civic Design</h2>
+      <h1 className={styles.h1} id="civic-title">
         Designing with cities, communities &amp; campaigns
-      </h2>
+      </h1>
       <div className={styles.accordion}>
         {civicRows.map((row) => (
           <details className={styles.item} key={row.title}>
@@ -169,10 +170,11 @@ export function CivicPanel() {
 export function AboutPanel() {
   return (
     <section className={styles.panel} aria-labelledby="about-title">
+      <h2 className={`${styles.h2} ${styles.titleAbove}`}>About</h2>
       <div className={styles.aboutHeader}>
-        <h2 className={styles.h2} id="about-title">
+        <h1 className={styles.h1} id="about-title">
           Oi, I&apos;m Adi!
-        </h2>
+        </h1>
         <p className={styles.aboutDescriptor}>Boston, MA · Harvard GSD &apos;26 · Ex-fintech, AI, politics</p>
         <nav className={styles.aboutLinks} aria-label="Contact Adi">
           <a href="mailto:adria_meira@gsd.harvard.edu">E-mail</a>

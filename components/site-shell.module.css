@@ -130,6 +130,19 @@
   line-height: 1.12;
 }
 
+.h1 {
+  margin: 0;
+  font-family: var(--font-bricolage-grotesque), sans-serif;
+  font-size: 28.8px;
+  font-weight: 600;
+  letter-spacing: -1.17px;
+  line-height: 1.12;
+}
+
+.titleAbove {
+  margin-bottom: -4px;
+}
+
 .panel {
   display: flex;
   flex-direction: column;

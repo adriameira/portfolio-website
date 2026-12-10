@@ -78,7 +78,7 @@
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: -52px;
+  margin-bottom: -33px;
   padding: 0 40px;
   position: relative;
   z-index: 1;
@@ -273,4 +273,8 @@
 
 .content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) :is([class*="__contributions"], [class*="__contributionToggle"]) {
   border-color: #3a393a !important;
+}
+
+.content :global(.portfolio-page) h1 {
+  margin-top: 0 !important;
 }
