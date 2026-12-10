@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { BackToTop } from "./back-to-top"
 import { caseStudies, type CaseStudySlug } from "./case-studies"
 import shell from "./site-shell.module.css"
 import styles from "./case-study-shell.module.css"
@@ -28,6 +29,7 @@ export function CaseStudyShell({ slug, children }: { slug: CaseStudySlug; childr
           </nav>
         </div>
       <div className={styles.content}>{children}</div>
+      <BackToTop />
     </>
   )
 }
