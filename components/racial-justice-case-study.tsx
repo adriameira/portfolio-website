@@ -9,12 +9,8 @@ import styles from "./racial-justice-case-study.module.css"
 
 const projectDetails = [
   { label: "Role", value: "Senior Product Designer" },
-  { label: "Team", value: "Me & 1 Engineer & 1 Product Manager" },
-  {
-    label: "Scope",
-    value: "User research, workflow analysis, metric definition, prototyping, usability testing, data visualization",
-  },
   { label: "Tools", value: "Figma, Figma Make, FigJam" },
+  { label: "Team", value: "Me & 1 Engineer & 1 Product Manager" },
 ]
 
 const contributions = [
@@ -102,6 +98,14 @@ export function RacialJusticeCaseStudy() {
               <p className={styles.storyLead}>
                 After running research with users, I designed a dashboard where confirmed flags build themselves into patterns. It cut a five-hour charting task to seconds and lifted weekly active use 63%.
               </p>
+              <dl className={styles.projectMeta}>
+                {projectDetails.map((detail) => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
               <div className={styles.contributions}>
                 <h3>My contributions</h3>
                 <ul>
@@ -111,14 +115,6 @@ export function RacialJusticeCaseStudy() {
                 </ul>
               </div>
             </div>
-            <dl className={styles.projectMeta}>
-              {projectDetails.map((detail) => (
-                <div key={detail.label}>
-                  <dt>{detail.label}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 

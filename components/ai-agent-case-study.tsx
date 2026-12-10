@@ -174,6 +174,20 @@ export function AiAgentCaseStudy() {
               <p>
                 In its first year, users ran 250+ analyses and finished 78% of them. Getting there meant cutting the feature users asked for most—AI editing—and investing in explainability instead. Every score shows its criteria, its sources, and the benchmark behind it.
               </p>
+              <dl className={`${styles.projectMeta} ${styles.aiAgentProjectMeta}`}>
+                <div>
+                  <dt>Role</dt>
+                  <dd>Product Designer</dd>
+                </div>
+                <div>
+                  <dt>Tools</dt>
+                  <dd>Figma, FigJam</dd>
+                </div>
+                <div>
+                  <dt>Team</dt>
+                  <dd>Me &amp; Data Scientist &amp; Head of Product &amp; Head of Design &amp; Head of Engineering</dd>
+                </div>
+              </dl>
               <div className={styles.contributions}>
                 <h3>My contributions</h3>
                 <ul>
@@ -183,26 +197,6 @@ export function AiAgentCaseStudy() {
                 </ul>
               </div>
             </div>
-            <dl className={`${styles.projectMeta} ${styles.aiAgentProjectMeta}`}>
-              <div>
-                <dt>Role</dt>
-                <dd>Product Designer</dd>
-              </div>
-              <div>
-                <dt>Team</dt>
-                <dd>Me &amp; Data Scientist &amp; Head of Product &amp; Head of Design &amp; Head of Engineering</dd>
-              </div>
-              <div>
-                <dt>Scope</dt>
-                <dd>
-                  User research, information architecture, interaction design, prototyping, usability testing, design strategy
-                </dd>
-              </div>
-              <div>
-                <dt>Tools</dt>
-                <dd>Figma, FigJam</dd>
-              </div>
-            </dl>
           </section>
         </section>
 

@@ -10,9 +10,8 @@ import { EddiIterationTabs } from "./eddi-iteration-tabs"
 
 const projectDetails = [
   { label: "Role", value: "Senior Product Designer" },
-    { label: "Team", value: "CEO & 3 Engineers (No PM)." },
-    { label: "Scope", value: "Product framing, flow audit, user interviews, ticket analysis, design goals, user flows, prototyping, design reviews, design system" },
   { label: "Tools", value: "Figma, Claude Design, HeroUI" },
+  { label: "Team", value: "CEO & 3 Engineers (No PM)." },
 ]
 
 const contributions = [
@@ -178,6 +177,14 @@ export function EddiCaseStudy() {
               <p className={caseStyles.eyebrow}>Overview</p>
               <h2>I turned an AI match into a guided application.</h2>
               <p className={caseStyles.storyLead}>As Eddi&apos;s only designer, with no product manager, I owned grant matching end to end: problem framing, research, scope, design, and the foundations underneath it. The product had AI capability but lacked lacked direction.</p>
+              <dl className={caseStyles.projectMeta}>
+                {projectDetails.map((detail) => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
               <div className={caseStyles.contributions}>
                 <h3>My contributions</h3>
                 <ul>
@@ -185,14 +192,6 @@ export function EddiCaseStudy() {
                 </ul>
               </div>
             </div>
-            <dl className={caseStyles.projectMeta}>
-              {projectDetails.map((detail) => (
-                <div key={detail.label}>
-                  <dt>{detail.label}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 

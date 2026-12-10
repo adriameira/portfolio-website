@@ -14,17 +14,12 @@ import styles from "./racial-justice-case-study.module.css"
 import okxStyles from "./okx-case-study.module.css"
 
 const projectDetails = [
-  { label: "Role", value: "Product Designer " },
+  { label: "Role", value: "Product Designer " },
+  { label: "Tools", value: "Figma" },
   {
     label: "Team",
     value: "Me & 1 content designer & 2 PMs & 8 engineers",
   },
-  {
-    label: "Scope",
-    value:
-      "Problem reframing, baseline audit, market analysis, flows, prototyping, cross-team pattern alignment, localization, stakeholder alignment, and success metrics",
-  },
-  { label: "Tools", value: "Figma" },
 ]
 
 
@@ -81,6 +76,14 @@ export function OkxCaseStudy() {
                 Product, Global Management, and I each wanted a different MVP. In
                 its first three months, Brazil alone saw $7M+ deposited.
               </p>
+              <dl className={styles.projectMeta}>
+                {projectDetails.map((detail) => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
               <div className={styles.contributions}>
                 <h3>My contributions</h3>
                 <ul>
@@ -90,14 +93,6 @@ export function OkxCaseStudy() {
                 </ul>
               </div>
             </div>
-            <dl className={styles.projectMeta}>
-              {projectDetails.map((detail) => (
-                <div key={detail.label}>
-                  <dt>{detail.label}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
         </section>

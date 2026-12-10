@@ -348,6 +348,14 @@
   margin: 0 auto !important;
 }
 
+.content :global(.portfolio-page) [class*="__projectMeta"] > div:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.content :global(.portfolio-page) [class*="__storySummary"] > [class*="__projectMeta"] {
+  margin: 24px 0 !important;
+}
+
 .content :global(.portfolio-page) main > section[class*="__overview"] :is([class*="__sectionHeading"], [class*="__eyebrow"], [class*="__storySummary"] > h2) {
   display: none !important;
 }
