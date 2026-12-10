@@ -301,7 +301,7 @@
 .content :global(.portfolio-page) [class*="__sectionBody"] {
   display: grid !important;
   width: 100% !important;
-  grid-template-columns: minmax(0, 600px);
+  grid-template-columns: minmax(0, 1fr);
   justify-content: center;
   row-gap: 16px;
   align-items: start !important;
@@ -314,8 +314,8 @@
 
 .content :global(.portfolio-page) [class*="__sectionBody"] > p {
   width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
+  max-width: 600px !important;
+  margin: 0 auto !important;
 }
 
 .content :global(.portfolio-page) :is([class*="__heroIntro"], [class*="__heroIntro"] p) {
@@ -336,14 +336,15 @@
 }
 
 .content :global(.portfolio-page) :is(img, video, figure, picture) {
-  max-width: 1200px;
+  width: 1080px;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
 
 .content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) {
   display: grid !important;
-  grid-template-columns: minmax(0, 600px) !important;
+  grid-template-columns: minmax(0, 1fr) !important;
   justify-content: center;
   row-gap: 32px !important;
 }
