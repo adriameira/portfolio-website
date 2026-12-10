@@ -1,32 +1,50 @@
+import Image from "next/image"
 import Link from "next/link"
+import { education, extra, trainings, workExperience } from "./about-page"
 import { LogoStrip } from "./company-logos"
 import { WorkMedia } from "./work-media"
 import styles from "./site-shell.module.css"
 
 const works = [
   {
-    title: "From \"you're a match\" to \"ready to submit\"",
-    description: "Redesigned an AI grant matching and built the company's first design system along the way.",
+    title: "40% fewer steps from AI match to submission",
+    description: "Led research, prototyped with AI, and built Eddi's first design system to simplify grant applications end to end.",
     href: "/case-studies/eddi",
     poster:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
     alt: "Eddi grants dashboard shown on a laptop",
     video: "/case-studies/eddi-home-loop.mp4",
+    fit: "contain",
+    background: "#f8d755",
+    company: "Eddi",
+    logo: "/logos/eddi.svg",
+    logoSize: { width: 114, height: 33 },
+    year: "2026",
   },
   {
-    title: "Compliance at the speed of AI",
-    description: "Took Pyxos’s first AI feature from concept to launch: a risk-analysis agent for privacy policies.",
+    title: "An AI agent for privacy risk with 78% task success",
+    description: "Designed the feature from concept to launch, turning regulation into reviews people can trust and act on.",
     href: "/case-studies/ai-agent",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",
     alt: "Pyxos policy risk analysis dashboard displayed on a laptop",
+    fit: "contain",
+    background: "#0684ff",
+    company: "Pyxos",
+    year: "2024",
   },
   {
-    title: "Fiat in, crypto on",
-    description: "Designed a single, modular deposit flow that launched bank transfers in USD, GBP, EUR, and BRL.",
+    title: "One deposit flow, four currencies, $7M+ in revenue",
+    description: "Simplified how people move money from their bank to OKX, cutting friction on mobile and web.",
     href: "/case-studies/okx",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",
     alt: "OKX domestic wire transfer screen on a phone",
     video: "/case-studies/okx/okx_video.mp4",
+    fit: "device",
+    background: "#1a1a1a",
+    company: "OKX",
+    logo: "/logos/okx.svg",
+    logoSize: { width: 120, height: 34 },
+    year: "2022 - 2024",
   },
 ]
 
@@ -49,6 +67,13 @@ const civicRows = [
   },
 ]
 
+const resumeSections = [
+  { title: "Education", entries: education },
+  { title: "Work Experience", entries: workExperience },
+  { title: "Trainings", entries: trainings },
+  { title: "Extra", entries: extra },
+]
+
 const stats = [
   { number: "05", label: "Startups I've worked with" },
   { number: "06", label: "Years working in intl teams" },
@@ -66,8 +91,25 @@ export function WorkPanel() {
         <div className={styles.works}>
           {works.map((work) => (
             <Link key={work.href} href={work.href} className={styles.card}>
-              <div className={styles.media}>
+              <div
+                className={`${styles.media} ${work.fit === "contain" ? styles.mediaContain : ""} ${work.fit === "device" ? styles.mediaDevice : ""}`}
+                style={work.background ? { background: work.background } : undefined}
+              >
                 <WorkMedia poster={work.poster} alt={work.alt} video={work.video} />
+                <div className={styles.mediaOverlay} aria-hidden="true">
+                  {work.logo && work.logoSize ? (
+                    <Image
+                      className={styles.overlayLogo}
+                      src={work.logo}
+                      alt=""
+                      width={work.logoSize.width}
+                      height={work.logoSize.height}
+                    />
+                  ) : (
+                    <span className={styles.overlayWordmark}>{work.company}</span>
+                  )}
+                  <span className={styles.overlayYear}>{work.year}</span>
+                </div>
               </div>
               <div className={styles.cardCopy}>
                 <h3 className={styles.cardTitle}>{work.title}</h3>
@@ -118,9 +160,18 @@ export function CivicPanel() {
 export function AboutPanel() {
   return (
     <section className={styles.panel} aria-labelledby="about-title">
-      <h2 className={styles.h2} id="about-title">
-        Oi, I&apos;m Adi!
-      </h2>
+      <div className={styles.aboutHeader}>
+        <h2 className={styles.h2} id="about-title">
+          Oi, I&apos;m Adi!
+        </h2>
+        <p className={styles.aboutDescriptor}>Boston, MA · Harvard GSD &apos;26 · Ex-fintech, AI, politics</p>
+        <nav className={styles.aboutLinks} aria-label="Contact Adi">
+          <a href="mailto:adria_meira@gsd.harvard.edu">E-mail</a>
+          <a href="https://www.linkedin.com/in/adriameira/" target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+        </nav>
+      </div>
       <div className={styles.aboutCopy}>
         <p>
           I’m Adria Meira (but please call me Adi!), a Brazilian senior product designer in Boston with 7+ years of
@@ -137,6 +188,48 @@ export function AboutPanel() {
           as tennis or basketball). I&apos;m also a big fan of live music, puzzles, and public services.
         </p>
       </div>
+      <div className={styles.photos}>
+        <figure className={styles.photo}>
+          <div className={styles.photoFrame}>
+            <Image
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-1-MSYfEWS0W4HMPF2551wLtwgLJDgdpt.png"
+              alt="Adi's cat relaxing on the floor"
+              fill
+              sizes="(max-width: 700px) 100vw, 30vw"
+            />
+          </div>
+          <figcaption>In loving memory of Ted, the cat.</figcaption>
+        </figure>
+        <figure className={styles.photo}>
+          <div className={styles.photoFrame}>
+            <Image
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_5242-KTZM2qRHj4GCgg6xBPeiMO9EjHs8xg.jpg"
+              alt="Adi standing beneath the Harvard University banner"
+              fill
+              sizes="(max-width: 700px) 100vw, 30vw"
+            />
+          </div>
+        </figure>
+        <figure className={styles.photo}>
+          <div className={styles.photoFrame}>
+            <Image
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-2-jXkjKfrIhH8EpLxRTlocURSV2g9WOn.png"
+              alt="Adi's bicycle parked on a wooden dock beside the water"
+              fill
+              sizes="(max-width: 700px) 100vw, 30vw"
+            />
+          </div>
+        </figure>
+      </div>
+      <div className={styles.aboutCopy}>
+        <p>
+          I mentor designers through ADPList, helping them grow their craft, sharpen their storytelling, and navigate
+          their careers.{" "}
+          <a className={styles.aboutInline} href="https://adplist.org/mentors/adria" target="_blank" rel="noreferrer">
+            Book a time with me →
+          </a>
+        </p>
+      </div>
       <dl className={styles.stats}>
         {stats.map((stat) => (
           <div className={styles.stat} key={stat.label}>
@@ -147,6 +240,29 @@ export function AboutPanel() {
           </div>
         ))}
       </dl>
+      <div className={styles.resume}>
+        {resumeSections.map((section) => (
+          <section key={section.title} aria-labelledby={`resume-${section.title.replaceAll(" ", "-")}`}>
+            <h3 className={styles.resumeTitle} id={`resume-${section.title.replaceAll(" ", "-")}`}>
+              {section.title}
+            </h3>
+            <ul className={styles.resumeList}>
+              {section.entries.map((entry) => (
+                <li className={styles.resumeRow} key={`${entry.period}-${entry.title}-${entry.organization}`}>
+                  <span className={styles.resumePeriod}>{entry.period.trim()}</span>
+                  <div>
+                    <p className={styles.resumeRole}>{entry.title}</p>
+                    <p className={styles.resumeOrg}>
+                      {entry.organizationPrefix ?? "@ "}
+                      {entry.organization}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </section>
   )
 }

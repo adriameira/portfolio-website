@@ -5,14 +5,14 @@ import { WordRevealObserver } from "./word-reveal"
 import { AboutMetrics } from "./about-metrics"
 import styles from "./about-page.module.css"
 
-type ResumeEntry = {
+export type ResumeEntry = {
   period: string
   title: string
   organization: string
   organizationPrefix?: string
 }
 
-const education: ResumeEntry[] = [
+export const education: ResumeEntry[] = [
   {
     period: "May 2026",
     title: "Master in Design Studies",
@@ -30,7 +30,7 @@ const education: ResumeEntry[] = [
   },
 ]
 
-const workExperience: ResumeEntry[] = [
+export const workExperience: ResumeEntry[] = [
   {
     period: "2025 - Present",
     title: "Research Assistant",
@@ -89,7 +89,7 @@ const workExperience: ResumeEntry[] = [
   },
 ]
 
-const trainings: ResumeEntry[] = [
+export const trainings: ResumeEntry[] = [
   {
     period: "2025",
     title: "Designing for Local Government",
@@ -117,7 +117,7 @@ const trainings: ResumeEntry[] = [
   },
 ]
 
-const extra: ResumeEntry[] = [
+export const extra: ResumeEntry[] = [
   {
     period: "2026",
     title: "Co-Chair, Design Research Forum",

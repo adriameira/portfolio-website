@@ -36,7 +36,7 @@
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   margin-top: 12px;
 }
 
@@ -169,6 +169,23 @@
   height: 100%;
   object-fit: cover;
 }
+
+.mediaContain .mediaFill {
+  object-fit: contain;
+}
+
+/* The Eddi video has 1-2px off-color rows at its top and bottom edges; scaling slightly clips them. */
+.mediaContain video.mediaFill {
+  transform: scale(1.015);
+  }
+
+  .mediaDevice {
+  background: #1d1d1d;
+  }
+
+  .mediaDevice .mediaFill {
+  transform: scale(0.5);
+  }
 
 .cardCopy {
   display: flex;
@@ -340,9 +357,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-}
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  }
 
 .logoCell {
   display: flex;
@@ -352,6 +370,7 @@
   height: 44px;
   min-width: 0;
   padding: 0 12px;
+  margin: 0 -1px -1px 0;
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -430,21 +449,192 @@
   .works {
     flex: 1 1 0;
     min-height: 0;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 
   .card {
-    flex: 1 1 0;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
     min-height: 0;
   }
 
   .media {
-    flex: 1 1 0;
     min-height: 0;
     aspect-ratio: auto;
   }
 
   .cardCopy {
     flex: none;
+  }
+}
+
+.aboutHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aboutDescriptor {
+  margin: 0;
+  font-size: 14px;
+  color: #b8b8b8;
+}
+
+.aboutLinks {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.aboutLinks a,
+.aboutInline {
+  color: #c58bf5;
+  text-decoration: none;
+}
+
+.aboutLinks a:hover,
+.aboutInline:hover {
+  text-decoration: underline;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.photo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.photo figcaption {
+  font-size: 14px;
+  color: #b8b8b8;
+}
+
+.photoFrame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #262526;
+}
+
+.photoFrame img {
+  object-fit: cover;
+}
+
+.resume {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.resumeTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-bricolage-grotesque), sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.resumeList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.resumeRow {
+  display: flex;
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.resumePeriod {
+  flex: 0 0 120px;
+  font-size: 13px;
+  color: #b8b8b8;
+  padding-top: 3px;
+}
+
+.resumeRole {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  white-space: pre-line;
+}
+
+.resumeOrg {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #b8b8b8;
+  white-space: pre-line;
+}
+
+@media (max-width: 500px) {
+  .resumeRow {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .resumePeriod {
+    flex-basis: auto;
+  }
+}
+
+.mediaOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.card:hover .mediaOverlay,
+.card:focus-visible .mediaOverlay {
+  opacity: 1;
+}
+
+.overlayLogo {
+  width: auto;
+  height: 34px;
+  filter: brightness(0) invert(1);
+}
+
+.overlayWordmark {
+  font-family: var(--font-bricolage-grotesque), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.overlayYear {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediaOverlay {
+    transition: none;
   }
 }

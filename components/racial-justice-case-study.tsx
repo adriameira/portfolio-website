@@ -281,7 +281,7 @@ export function RacialJusticeCaseStudy() {
 
         <NextCaseStudy
           href="/case-studies/eddi"
-          title="From “you’re a match” to “ready to submit”"
+          title="40% fewer steps from AI match to submission"
         />
       </main>
 
