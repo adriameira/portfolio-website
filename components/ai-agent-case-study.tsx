@@ -157,7 +157,7 @@ export function AiAgentCaseStudy() {
             priority
           />
           <h1 className={styles.heroTitle} id="ai-agent-title">
-            An AI agent for privacy risk, 78% task success
+            An AI agent for privacy risk with 78% task success
           </h1>
           <div className={styles.heroIntro}>
             <p>

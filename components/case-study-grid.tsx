@@ -31,7 +31,7 @@ const caseStudies: CaseStudy[] = [
     organization: "Pyxos",
     organizationLogo: "/logos/logo-white.svg",
     position: "Product Designer",
-    title: "An AI agent for privacy risk, 78% task success",
+    title: "An AI agent for privacy risk with 78% task success",
     description: "Took Pyxos’s first AI feature from concept to launch: a risk-analysis agent for privacy policies.",
     href: "/case-studies/ai-agent",
     thumbnail: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",

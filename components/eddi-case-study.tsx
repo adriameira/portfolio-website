@@ -300,7 +300,7 @@ export function EddiCaseStudy() {
 
         <NextCaseStudy
           href="/case-studies/ai-agent"
-          title="An AI agent for privacy risk, 78% task success"
+          title="An AI agent for privacy risk with 78% task success"
         />
       </main>
 
