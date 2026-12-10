@@ -1516,3 +1516,10 @@
   font-weight: 500;
   letter-spacing: 0.09em;
 }
+
+.portfolio-panel-loading {
+  display: flex;
+  min-height: 50vh;
+  align-items: center;
+  justify-content: center;
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import { CaseStudyShell } from "../../../components/case-study-shell"
-import { AiAgentCaseStudy } from "../../../components/ai-agent-case-study"
+import { CaseStudyShell } from "../../../../components/case-study-shell"
+import { AiAgentCaseStudy } from "../../../../components/ai-agent-case-study"
 
 export const metadata: Metadata = {
   title: "An AI agent for privacy risk with 78% task success — Adria Meira",

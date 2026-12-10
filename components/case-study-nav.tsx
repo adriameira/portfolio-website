@@ -13,23 +13,39 @@ export function CaseStudyNav({ slug }: { slug: CaseStudySlug }) {
 
   useEffect(() => {
     if (!current) return
-    const elements = current.sections
-      .map((section) => document.getElementById(section.id))
-      .filter((el): el is HTMLElement => el !== null)
-    if (elements.length === 0) return
+    setActiveId(null)
+    let observer: IntersectionObserver | undefined
+    let poll: number | undefined
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting)
-        if (visible.length > 0) {
-          visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-          setActiveId(visible[0].target.id)
-        }
-      },
-      { rootMargin: "-15% 0px -70% 0px" },
-    )
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    const attach = () => {
+      const elements = current.sections
+        .map((section) => document.getElementById(section.id))
+        .filter((el): el is HTMLElement => el !== null)
+      if (elements.length === 0) return false
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((entry) => entry.isIntersecting)
+          if (visible.length > 0) {
+            visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+            setActiveId(visible[0].target.id)
+          }
+        },
+        { rootMargin: "-15% 0px -70% 0px" },
+      )
+      elements.forEach((el) => observer?.observe(el))
+      return true
+    }
+
+    if (!attach()) {
+      // The panel may still be streaming in while the sidebar stays mounted.
+      poll = window.setInterval(() => {
+        if (attach()) window.clearInterval(poll)
+      }, 250)
+    }
+    return () => {
+      observer?.disconnect()
+      if (poll) window.clearInterval(poll)
+    }
   }, [current])
 
   function scrollToSection(id: string) {

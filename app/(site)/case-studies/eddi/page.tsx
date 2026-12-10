@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import { CaseStudyShell } from "../../../components/case-study-shell"
-import { EddiCaseStudy } from "../../../components/eddi-case-study"
+import { CaseStudyShell } from "../../../../components/case-study-shell"
+import { EddiCaseStudy } from "../../../../components/eddi-case-study"
 
 export const metadata: Metadata = {
   title: "40% fewer steps from AI match to submission — Adria Meira",
