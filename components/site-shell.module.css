@@ -178,8 +178,8 @@
   inset: 20px !important;
   width: calc(100% - 40px) !important;
   height: calc(100% - 40px) !important;
-  object-fit: contain;
-  border-radius: 8px;
+  object-fit: cover;
+  border-radius: 4px;
   }
 
 /* The Eddi video has 1-2px off-color rows at its top and bottom edges; scaling slightly clips them. */
