@@ -2396,8 +2396,17 @@
 }
 
 .caseStudyPage .hero[aria-labelledby="ai-agent-title"] .heroTitle,
-.caseStudyPage .hero[aria-labelledby="okx-title"] .heroTitle {
+.caseStudyPage .hero[aria-labelledby="okx-title"] .heroTitle,
+.caseStudyPage .hero[aria-labelledby="eddi-title"] .heroTitle {
   font-size: 48px !important;
+}
+
+.caseStudyPage .hero[aria-labelledby="eddi-title"] .heroTitle {
+  text-wrap: wrap;
+}
+
+.caseStudyPage .hero .heroIntro {
+  display: none !important;
 }
 
 .caseStudyPage :is(h4, h5, h6) {
