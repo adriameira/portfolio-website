@@ -59,7 +59,7 @@ const stats = [
 export function WorkPanel() {
   return (
     <>
-      <section className={styles.panel} aria-labelledby="work-title">
+      <section className={`${styles.panel} ${styles.workPanel}`} aria-labelledby="work-title">
         <h2 className={styles.h2} id="work-title">
           Selected works
         </h2>
