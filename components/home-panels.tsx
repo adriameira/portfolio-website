@@ -17,9 +17,8 @@ const works = [
     fit: "contain",
     background: "#f8d755",
     company: "Eddi",
-    logo: "/logos/eddi.svg",
-    logoSize: { width: 114, height: 33 },
-    year: "2026",
+    logo: "/logos/eddi-overlay.svg",
+    logoSize: { width: 34, height: 34 },
   },
   {
     title: "An AI agent for privacy risk with 78% task success",
@@ -30,7 +29,8 @@ const works = [
     fit: "contain",
     background: "#0684ff",
     company: "Pyxos",
-    year: "2024",
+    logo: "/logos/pyxos-overlay.svg",
+    logoSize: { width: 102, height: 34 },
   },
   {
     title: "One deposit flow, four currencies, $7M+ in revenue",
@@ -44,7 +44,6 @@ const works = [
     company: "OKX",
     logo: "/logos/okx.svg",
     logoSize: { width: 120, height: 34 },
-    year: "2022 - 2024",
   },
 ]
 
@@ -108,7 +107,6 @@ export function WorkPanel() {
                   ) : (
                     <span className={styles.overlayWordmark}>{work.company}</span>
                   )}
-                  <span className={styles.overlayYear}>{work.year}</span>
                 </div>
               </div>
               <div className={styles.cardCopy}>

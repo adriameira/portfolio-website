@@ -627,12 +627,6 @@
   text-transform: uppercase;
 }
 
-.overlayYear {
-  font-size: 14px;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.8);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .mediaOverlay {
     transition: none;
