@@ -24,10 +24,24 @@ type WorkMediaProps = {
   poster: string
   alt: string
   video?: string
+  gif?: string
 }
 
-export function WorkMedia({ poster, alt, video }: WorkMediaProps) {
+export function WorkMedia({ poster, alt, video, gif }: WorkMediaProps) {
   const reducedMotion = usePrefersReducedMotion()
+
+  if (gif && !reducedMotion) {
+    return (
+      <Image
+        className={styles.mediaFill}
+        src={gif}
+        alt={alt}
+        fill
+        unoptimized
+        sizes="(max-width: 700px) 100vw, 640px"
+      />
+    )
+  }
 
   if (!video || reducedMotion) {
     return (

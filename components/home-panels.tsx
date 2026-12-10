@@ -13,9 +13,9 @@ const works = [
     poster:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
     alt: "Eddi grants dashboard shown on a laptop",
-    video: "/case-studies/eddi-home-loop.mp4",
+    gif: "/portfolio-thumbnails/eddi-thumbnail.gif",
     fit: "contain",
-    background: "#f8d755",
+    background: "#fbdd5d",
     company: "Eddi",
     logo: "/logos/eddi-overlay.svg",
     logoSize: { width: 34, height: 34 },
@@ -95,7 +95,7 @@ export function WorkPanel() {
                 className={`${styles.media} ${work.fit === "contain" ? styles.mediaContain : ""} ${work.fit === "device" ? styles.mediaDevice : ""}`}
                 style={work.background ? { background: work.background } : undefined}
               >
-                <WorkMedia poster={work.poster} alt={work.alt} video={work.video} />
+                <WorkMedia poster={work.poster} alt={work.alt} video={work.video} gif={work.gif} />
                 <div className={styles.mediaOverlay} aria-hidden="true">
                   {work.logo && work.logoSize ? (
                     <span className={styles.overlayBrand}>
