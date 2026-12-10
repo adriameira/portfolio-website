@@ -6,7 +6,6 @@ import Link from "next/link"
 import { Eye, LockKeyhole, Mail, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import styles from "./racial-justice-case-study.module.css"
 
 const contributions = [
@@ -368,11 +367,6 @@ export function AiAgentCaseStudy() {
             </div>
           </div>
         </section>
-
-        <NextCaseStudy
-          href="/case-studies/okx"
-          title="One deposit flow, four currencies, $7M+ in revenue"
-        />
       </main>
 
       <hr className="section-divider" />

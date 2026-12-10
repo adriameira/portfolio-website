@@ -18,10 +18,15 @@
 .content {
   min-width: 0;
   min-height: 0;
-  flex: 1;
-  overflow-x: hidden;
-  overflow-y: auto;
+  flex: none;
+  overflow: visible;
   --portfolio-gutter: 0px;
+  --case-study-text-width: 100%;
+  --case-study-copy-width: 100%;
+  --case-study-visual-width: 100%;
+  --portfolio-section-width: 100%;
+  --portfolio-image-max-width: 100%;
+  --eddi-visual-radius: 8px;
 }
 
 .content :global(.portfolio-page) section {
@@ -74,6 +79,7 @@
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: -52px;
+  padding: 0 40px;
   position: relative;
   z-index: 1;
 }
@@ -148,4 +154,26 @@
 
 .content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]):nth-of-type(even) {
   background: var(--background);
+}
+
+.content :global(.portfolio-page) {
+  --portfolio-section-width: 100%;
+  --portfolio-image-max-width: 100%;
+  --case-study-text-width: 100%;
+  --case-study-copy-width: 100%;
+  --case-study-visual-width: 100%;
+}
+
+.content :global(.portfolio-page) main > section {
+  padding-left: 40px !important;
+  padding-right: 40px !important;
+  box-sizing: border-box;
+}
+
+.content :global(.portfolio-page) :is(h1, h2, h3, p):not([class*="abel" i], [class*="adge" i], [class*="ill" i]) {
+  max-width: none !important;
+}
+
+.content :global(.portfolio-page) :is(img, video, figure, picture) {
+  border-radius: 8px !important;
 }

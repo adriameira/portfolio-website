@@ -5,7 +5,6 @@ import { MetricsExplorer } from "./metrics-explorer"
 import { PrototypeSlider } from "./prototype-slider"
 import { ResultMetrics } from "./result-metrics"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import styles from "./racial-justice-case-study.module.css"
 
 const projectDetails = [
@@ -278,11 +277,6 @@ export function RacialJusticeCaseStudy() {
             />
           </div>
         </section>
-
-        <NextCaseStudy
-          href="/case-studies/eddi"
-          title="40% fewer steps from AI match to submission"
-        />
       </main>
 
       <footer className="contact-section" id="contact" aria-label="Contact and social links">

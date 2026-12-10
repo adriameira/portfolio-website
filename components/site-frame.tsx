@@ -53,7 +53,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
   return (
     <div className={styles.shell}>
       <SiteSidebar active={active} onSelect={isHome ? select : undefined} caseStudy={caseStudy} />
-      <main className={styles.main}>
+      <main className={styles.main} data-case-study={caseStudy ? "" : undefined}>
         <HomeTabContext.Provider value={homeTab}>{children}</HomeTabContext.Provider>
       </main>
     </div>

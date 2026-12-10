@@ -435,6 +435,15 @@
 }
 
 @media (min-width: 900px) {
+  .sidebar {
+    border-right: 1px solid #2e2d2e;
+  }
+
+  .main[data-case-study] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   .shell {
     flex-wrap: nowrap;
     align-items: stretch;

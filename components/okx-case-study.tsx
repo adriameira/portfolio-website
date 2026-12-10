@@ -2,7 +2,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { Mail } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import {
   OkxBrazilSection,
   OkxCollaborationSection,
@@ -127,11 +126,6 @@ export function OkxCaseStudy() {
         <OkxHandoffSection />
         <OkxBrazilSection />
         <OkxResultsSection />
-
-        <NextCaseStudy
-          href="/case-studies/racial-justice"
-          title="Five hours of charting, now five seconds"
-        />
       </main>
 
       <footer className="contact-section" id="contact" aria-label="Contact and social links">

@@ -3,7 +3,6 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import { ArrowRight, Brain, Layers, Mail, MousePointerClick } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import caseStyles from "./racial-justice-case-study.module.css"
 import styles from "./eddi-case-study.module.css"
 import { ResearchSlider } from "./eddi-research-slider"
@@ -296,11 +295,6 @@ export function EddiCaseStudy() {
           </div>
 
         </CaseSection>
-
-        <NextCaseStudy
-          href="/case-studies/ai-agent"
-          title="An AI agent for privacy risk with 78% task success"
-        />
       </main>
 
       <footer className="contact-section" id="contact" aria-label="Contact and social links">
