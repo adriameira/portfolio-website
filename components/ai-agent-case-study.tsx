@@ -157,7 +157,7 @@ export function AiAgentCaseStudy() {
             priority
           />
           <h1 className={styles.heroTitle} id="ai-agent-title">
-            Compliance at the speed of AI
+            An AI agent for privacy risk, 78% task success
           </h1>
           <div className={styles.heroIntro}>
             <p>
@@ -379,7 +379,7 @@ export function AiAgentCaseStudy() {
 
         <NextCaseStudy
           href="/case-studies/okx"
-          title="Fiat in, crypto on. Deposits at global scale."
+          title="One deposit flow, four currencies, $7M+ in revenue"
         />
       </main>
 

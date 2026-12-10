@@ -5,7 +5,7 @@ import styles from "./site-shell.module.css"
 
 const works = [
   {
-    title: "From \"you're a match\" to \"ready to submit\"",
+    title: "40% fewer steps from AI match to submission",
     description: "Redesigned an AI grant matching and built the company's first design system along the way.",
     href: "/case-studies/eddi",
     poster:
@@ -16,7 +16,7 @@ const works = [
     background: "#f8d755",
   },
   {
-    title: "Compliance at the speed of AI",
+    title: "An AI agent for privacy risk, 78% task success",
     description: "Took Pyxos’s first AI feature from concept to launch: a risk-analysis agent for privacy policies.",
     href: "/case-studies/ai-agent",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",
@@ -25,7 +25,7 @@ const works = [
     background: "#0684ff",
   },
   {
-    title: "Fiat in, crypto on",
+    title: "One deposit flow, four currencies, $7M+ in revenue",
     description: "Designed a single, modular deposit flow that launched bank transfers in USD, GBP, EUR, and BRL.",
     href: "/case-studies/okx",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",

@@ -61,7 +61,7 @@ export function OkxCaseStudy() {
             priority
           />
       <h1 className={styles.heroTitle} id="okx-title">
-            Fiat in, crypto on
+            One deposit flow, four currencies, $7M+ in revenue
           </h1>
       <div className={styles.heroIntro}>
         <p>
