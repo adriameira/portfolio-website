@@ -6,7 +6,7 @@
   --portfolio-ink: #ffffff;
   --portfolio-stone: #d4d4d4;
   --portfolio-surface: #1c1b1d;
-  --portfolio-accent: #8d0de4;
+  --portfolio-accent: #ffffff;
   --portfolio-hero-gradient: var(--portfolio-background);
   --portfolio-mark-background: var(--portfolio-ink);
   --portfolio-border: rgba(255, 255, 255, 0.16);
@@ -344,7 +344,7 @@
   flex-direction: column;
   align-items: center;
   padding: 60px var(--portfolio-gutter);
-  background: linear-gradient(135deg, #8d0de4 0%, #a526e8 45%, #6f13c7 100%);
+  background: #ffffff;
   color: var(--portfolio-background);
   text-align: center;
 }
@@ -362,7 +362,7 @@
 
 .overview .sectionHeading h2 {
   margin-bottom: 24px;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   text-align: center;
 }
 
@@ -433,7 +433,7 @@
 
 .testingCard .cardHeading .cardLabel {
   border: 0;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   background: var(--button-primary);
 }
 
@@ -466,7 +466,7 @@
 .overviewCard .cardLabel,
 .insightCard .cardLabel {
   border: 0;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   background: var(--button-primary);
 }
 
@@ -775,7 +775,7 @@
   margin-bottom: 1rem;
   border: 1px solid var(--button-primary);
   border-radius: 0.75rem;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   background: var(--button-primary);
 }
 
@@ -908,7 +908,7 @@
 
 .decisionTabPanel .jobsTable th span {
   background: var(--button-primary);
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
 }
 
 .decisionTabPanel .jobsTable td,
@@ -1992,7 +1992,7 @@
   height: 0.65rem;
   flex: none;
   border-radius: 50%;
-  background: #8d0de4;
+  background: #ffffff;
 }
 
 .dashboardUser {
@@ -2014,7 +2014,7 @@
 
 .dashboardKicker {
   margin: 0 0 0.3rem;
-  color: #8d0de4;
+  color: #ffffff;
   font-family: var(--portfolio-label-font);
   font-size: 0.65rem;
   font-weight: 700;
@@ -2050,7 +2050,7 @@
 
 .metricValue {
   margin: 0;
-  color: #8d0de4;
+  color: #ffffff;
   font-size: clamp(1.15rem, 2.2vw, 1.8rem);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -2150,7 +2150,7 @@
 }
 
 .dashboardModule > span:last-child {
-  color: #8d0de4;
+  color: #ffffff;
 }
 
 .dashboardCompact {
@@ -2427,7 +2427,7 @@
 
 .caseStudyPage .overviewCard .cardLabel {
   border: 0;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   background: var(--button-primary);
 }
 
@@ -2794,7 +2794,7 @@
 }
 
 .caseStudyPage .storySummary {
-  color: #341434;
+  color: #141314;
 }
 
 .caseStudyPage .storySummary .eyebrow,
@@ -2891,7 +2891,7 @@
   min-height: 28rem;
   overflow: hidden;
   padding: 3.5rem 1rem 3rem;
-  color: #8d0de4;
+  color: #ffffff;
   background: #ffffff;
   font-family: var(--portfolio-label-font);
   font-size: clamp(0.68rem, 1vw, 0.9rem);
@@ -2902,8 +2902,8 @@
 .priorityAxis {
   position: absolute;
   inset: 4.3rem 1.5rem 3rem;
-  border-top: 3px solid #8d0de4;
-  border-left: 3px solid #8d0de4;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
 }
 
 .priorityAxis::before,
@@ -2912,8 +2912,8 @@
   content: "";
   width: 0.75rem;
   height: 0.75rem;
-  border-top: 3px solid #8d0de4;
-  border-left: 3px solid #8d0de4;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
 }
 
 .priorityAxis::before {
@@ -2952,7 +2952,7 @@
   top: 3.35rem;
   padding: 0.75rem 1rem;
   color: #090909;
-  background: #8d0de4;
+  background: #ffffff;
   font-size: clamp(0.75rem, 1.35vw, 1rem);
   text-transform: uppercase;
 }
@@ -2967,7 +2967,7 @@
 .priorityItemsInternal span,
 .priorityOutcomes span {
   padding: 0.6rem 0.8rem;
-  border: 3px solid #8d0de4;
+  border: 3px solid #ffffff;
   border-radius: 0.8rem;
   background: #ffffff;
   white-space: nowrap;
@@ -2988,7 +2988,7 @@
 .priorityConnectors i {
   display: block;
   height: 3px;
-  background: #8d0de4;
+  background: #ffffff;
   transform-origin: left center;
 }
 
@@ -3008,7 +3008,7 @@
 }
 
 .caseStudyPage .storySummary {
-  color: #341434;
+  color: #141314;
 }
 
 .caseStudyPage .storySummary .storyLead,

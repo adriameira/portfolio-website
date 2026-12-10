@@ -80,7 +80,7 @@
 .iconButton:focus-visible,
 .card:focus-visible,
 .summary:focus-visible {
-  outline: 2px solid #c58bf5;
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
@@ -249,7 +249,7 @@
   flex: none;
   width: 22px;
   height: 22px;
-  color: #c58bf5;
+  color: #ffffff;
   transition: transform 0.2s ease;
 }
 
@@ -324,7 +324,7 @@
 
 .back {
   align-self: flex-start;
-  color: #c58bf5;
+  color: #ffffff;
   font-size: 16px;
   font-weight: 500;
   text-decoration: none;
@@ -500,7 +500,7 @@
 
 .aboutLinks a,
 .aboutInline {
-  color: #c58bf5;
+  color: #ffffff;
   text-decoration: none;
 }
 

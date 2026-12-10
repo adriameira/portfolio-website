@@ -101,7 +101,7 @@
 
 .pagerButton:focus-visible,
 .subLink:focus-visible {
-  outline: 2px solid #c58bf5;
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
@@ -138,14 +138,14 @@
 
 .content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]) {
   padding: 48px 40px !important;
-  margin-bottom: 16px;
-  border-radius: 24px;
+  margin-bottom: 0;
+  border-radius: 0;
 }
 
 .content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]):nth-of-type(odd) {
-  background: #1b1b1c;
+  background: #232325;
 }
 
 .content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]):nth-of-type(even) {
-  background: #232225;
+  background: var(--background);
 }

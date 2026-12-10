@@ -9,7 +9,7 @@
   --portfolio-accent: var(--primary);
   --portfolio-header-scrolled-background: #000;
   --portfolio-header-scrolled-foreground: #fff;
-  --portfolio-hero-gradient: linear-gradient(102deg, #8d0de4 0%, #8d0de4 100%);
+  --portfolio-hero-gradient: linear-gradient(102deg, #ffffff 0%, #ffffff 100%);
   --portfolio-label-font: var(--font-sans);
   --portfolio-header-height: 5.25rem;
   --portfolio-gutter: clamp(1.5rem, 8.64vw, 7.5rem);
@@ -179,7 +179,7 @@
 .portfolio-nav .portfolio-nav-cta {
   border-radius: 999px;
   background: var(--button-primary);
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   padding: 0.75rem 1rem;
   font-size: 0.8rem;
   letter-spacing: 0.08em;
@@ -207,7 +207,7 @@
   display: flex;
   min-height: clamp(37rem, 80svh, 45rem);
   overflow: hidden;
-  background: #100d1b;
+  background: #141314;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
@@ -239,9 +239,9 @@
   --blend-wave-x: 38%;
   --blend-wave-y: 76%;
   background:
-    radial-gradient(ellipse 92% 76% at var(--pink-wave-x) var(--pink-wave-y), rgba(232, 82, 232, 0.58) 0%, rgba(190, 73, 223, 0.32) 36%, rgba(128, 75, 190, 0.1) 62%, transparent 80%),
-    radial-gradient(ellipse 98% 82% at var(--purple-wave-x) var(--purple-wave-y), rgba(104, 112, 250, 0.55) 0%, rgba(76, 87, 226, 0.32) 36%, rgba(76, 65, 180, 0.11) 62%, transparent 80%),
-    radial-gradient(ellipse 140% 66% at var(--blend-wave-x) var(--blend-wave-y), rgba(164, 84, 224, 0.24) 0%, rgba(126, 68, 202, 0.08) 42%, transparent 78%);
+    radial-gradient(ellipse 92% 76% at var(--pink-wave-x) var(--pink-wave-y), rgba(255, 255, 255, 0.28) 0%, rgba(200, 200, 200, 0.14) 36%, rgba(150, 150, 150, 0.05) 62%, transparent 80%),
+    radial-gradient(ellipse 98% 82% at var(--purple-wave-x) var(--purple-wave-y), rgba(255, 255, 255, 0.22) 0%, rgba(180, 180, 180, 0.12) 36%, rgba(120, 120, 120, 0.05) 62%, transparent 80%),
+    radial-gradient(ellipse 140% 66% at var(--blend-wave-x) var(--blend-wave-y), rgba(255, 255, 255, 0.1) 0%, rgba(160, 160, 160, 0.04) 42%, transparent 78%);
   content: "";
   filter: blur(24px) saturate(1.12);
   opacity: 0.86;
@@ -1079,7 +1079,7 @@
   align-self: flex-start;
   margin-top: 1.25rem;
   border-radius: 20px;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
 }
 
 .section-divider {
