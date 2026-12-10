@@ -78,13 +78,24 @@
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: -33px;
+  margin-bottom: -20px;
   padding: 0 40px;
   position: relative;
   z-index: 1;
 }
 
-.pager {
+  .topBar::after {
+  content: "";
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 47px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+  }
+
+  .pager {
   display: flex;
   gap: 8px;
 }
