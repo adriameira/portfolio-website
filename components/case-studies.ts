@@ -13,6 +13,7 @@ export const caseStudies: CaseStudyEntry[] = [
     company: "Eddi",
     href: "/case-studies/eddi",
     sections: [
+      { id: "eddi-story-title", label: "Overview" },
       { id: "eddi-context-title", label: "Context" },
       { id: "eddi-research-title", label: "Research" },
       { id: "eddi-findings-title", label: "Findings" },
@@ -28,6 +29,7 @@ export const caseStudies: CaseStudyEntry[] = [
     company: "Pyxos",
     href: "/case-studies/ai-agent",
     sections: [
+      { id: "overview-title", label: "Overview" },
       { id: "context-title", label: "Context" },
       { id: "insights-title", label: "Research" },
       { id: "iterations-title", label: "Design" },
@@ -39,6 +41,7 @@ export const caseStudies: CaseStudyEntry[] = [
     company: "OKX",
     href: "/case-studies/okx",
     sections: [
+      { id: "overview-title", label: "Overview" },
       { id: "okx-context-title", label: "Context" },
       { id: "okx-problem-title", label: "Problem" },
       { id: "okx-handoff-title", label: "Handoff" },
