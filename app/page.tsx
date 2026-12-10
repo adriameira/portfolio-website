@@ -1,153 +1,171 @@
-import { Mail } from "lucide-react"
 import type { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
+import { civicWorks } from "../components/civic-work-data"
+import { SiteSidebar } from "../components/site-sidebar"
+import styles from "../components/site-shell.module.css"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 }
-import { CaseStudyGrid } from "../components/case-study-grid"
-import { CivicDesignSection } from "../components/civic-design-section"
-import { WordRevealObserver, WordRevealText } from "../components/word-reveal"
 
-type CompanyLogo =
-  | { name: string; kind: "text" }
-  | { name: string; kind: "icon" | "wordmark"; src: string; wide?: boolean; showLabel?: boolean }
-  | { name: string; kind: "designlab"; src: string }
-  | { name: string; kind: "eddi"; src: string }
-  | { name: string; kind: "city-boston"; src: string }
-  | { name: string; kind: "bkc"; src: string }
+type Work = {
+  label: string
+  title: string
+  description: string
+  href: string
+  thumbnail: string
+  thumbnailAlt: string
+  background: string
+  color: string
+  muted: string
+}
 
-const companyLogos: CompanyLogo[] = [
-  { name: "OKX", kind: "wordmark", src: "/logos/okx.svg" },
-  { name: "OKCoin", kind: "wordmark", src: "/logos/logotype.svg" },
-  { name: "Pyxos AI", kind: "wordmark", src: "/logos/logo-white.svg" },
-  { name: "Orderful", kind: "icon", src: "https://admin.orderful.com/static/media/orderful-logo-asterisk.1abffb6cb8b75aa4b51d426cd921d25a.svg", showLabel: true },
-  { name: "Harvard University", kind: "wordmark", src: "/logos/harvard-university-white.svg", wide: true },
-  { name: "MIT", kind: "wordmark", src: "/logos/mit.svg" },
-  { name: "Berkman Klein Center", kind: "bkc", src: "/logos/berkman-klein-center.svg" },
-  { name: "United Nations", kind: "icon", src: "https://thesvg.org/icons/united-nations/mono.svg", showLabel: true },
-  { name: "Designlab", kind: "designlab", src: "/logos/designlab.png" },
-  { name: "Eddi", kind: "eddi", src: "/logos/eddi.svg" },
-  { name: "City of Boston", kind: "city-boston", src: "/logos/city-of-boston.png" },
-  { name: "Nike", kind: "wordmark", src: "/logos/nike.svg?v=2" },
-  { name: "L'Occitane en Provence", kind: "wordmark", src: "https://www.loccitane.com/on/demandware.static/Sites-OCC-Site/-/default/dwd9d33844/img/logo.svg" },
-  { name: "IORQ", kind: "wordmark", src: "/logos/logo.svg" },
+const eddi: Work = {
+  label: "Eddi · Senior Product Designer",
+  title: "From \"you're a match\" to \"ready to submit\"",
+  description: "Redesigned an AI grant matching and built the company's first design system along the way.",
+  href: "/case-studies/eddi",
+  thumbnail:
+    "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
+  thumbnailAlt: "Eddi grants dashboard shown on a laptop",
+  background: "#fbdd5e",
+  color: "#141314",
+  muted: "#141314",
+}
+
+const halfWorks: Work[] = [
+  {
+    label: "Pyxos · Product Designer",
+    title: "Compliance at the speed of AI",
+    description: "Took Pyxos’s first AI feature from concept to launch: a risk-analysis agent for privacy policies.",
+    href: "/case-studies/ai-agent",
+    thumbnail: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",
+    thumbnailAlt: "Pyxos policy risk analysis dashboard displayed on a laptop",
+    background: "#0684ff",
+    color: "#141314",
+    muted: "#141314",
+  },
+  {
+    label: "OKX · Product Designer",
+    title: "Fiat in, crypto on",
+    description: "Designed a single, modular deposit flow that launched bank transfers in USD, GBP, EUR, and BRL.",
+    href: "/case-studies/okx",
+    thumbnail: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",
+    thumbnailAlt: "OKX domestic wire transfer screen on a phone",
+    background: "#262526",
+    color: "#f4f4f4",
+    muted: "#b8b8b8",
+  },
 ]
 
+const civicDisplay: Record<string, { title: string; place: string }> = {
+  "cerro-de-pasco-development-framework": { title: "A development plan for Cerro de Pasco", place: "Peru" },
+  "boston-story-swap-civic-engagement": { title: "Story Swap: a civic engagement card game", place: "Boston" },
+  "trellick-tower-resident-led-procurement": { title: "A resident-led procurement process", place: "London" },
+  "samia-bomfim-participatory-campaign": { title: "A participatory campaign for Brazil’s Congress", place: "São Paulo" },
+  "rio-de-janeiro-participatory-platform": { title: "A digital platform to shape policy in Rio", place: "Rio de Janeiro" },
+}
+
+const civicRows = civicWorks
+  .map((work) => ({
+    slug: work.slug,
+    year: work.year,
+    title: civicDisplay[work.slug]?.title ?? work.title,
+    place: civicDisplay[work.slug]?.place ?? work.location,
+  }))
+  .sort((a, b) => Number(b.year) - Number(a.year))
+
 export default function Home() {
-  const companyLogoItems = companyLogos.map((company) => (
-    <li className="company-logo-item" key={company.name}>
-      {company.kind === "bkc" ? (
-        <span className="company-logo-bkc">
-          <img src={company.src} alt={company.name} />
-        </span>
-      ) : company.kind === "designlab" ? (
-        <span className="company-logo-designlab">
-          <img src={company.src} alt={company.name} />
-        </span>
-      ) : company.kind === "eddi" ? (
-        <span className="company-logo-eddi">
-          <img src={company.src} alt={`${company.name} logo`} />
-        </span>
-      ) : company.kind === "wordmark" && company.name === "MIT" ? (
-        <span className="company-logo-mit">
-          <img src={company.src} alt={`${company.name} logo`} />
-        </span>
-      ) : company.kind === "city-boston" ? (
-        <span className="company-logo-city-boston">
-          <img src={company.src} alt={company.name} />
-        </span>
-      ) : company.kind === "text" ? (
-        <span className="company-logo-wordmark">{company.name}</span>
-      ) : company.kind === "icon" && company.showLabel ? (
-        <span className="company-logo-brand">
-          <img className="company-logo-image" src={company.src} alt="" aria-hidden="true" />
-          <span className="company-logo-wordmark">{company.name}</span>
-        </span>
-      ) : (
-        <img
-          className={`company-logo-image${company.wide ? " company-logo-image--wide" : ""}`}
-          src={company.src}
-          alt={company.name}
-        />
-      )}
-    </li>
-  ))
-
   return (
-    <div className="portfolio-page">
-      <header className="portfolio-header portfolio-header--over-hero" data-appear>
-        <a className="wordmark" href="#top" aria-label="Adi Meira, home">
-          ADI MEIRA
-        </a>
-        <nav className="portfolio-nav" aria-label="About, CV and contact navigation">
-          <a className="portfolio-nav-about" href="/about">ABOUT</a>
-          <a className="portfolio-nav-cv" href="/adria-meira-cv.pdf" download aria-label="Download Adria Meira CV">CV <svg className="portfolio-nav-download-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1.75v8.5m0 0 3-3m-3 3-3-3M2.5 10.75v2.75h11v-2.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
-          <a className="portfolio-nav-cta" href="mailto:adria_meira@gsd.harvard.edu">CONTACT</a>
-        </nav>
-      </header>
-
-      <main id="top" className="portfolio-main">
-        <section className="portfolio-hero" aria-labelledby="portfolio-hero-title">
-          <div className="portfolio-hero-main">
-            <h1 className="portfolio-hero-title" id="portfolio-hero-title" data-word-reveal>
-              <span className="portfolio-hero-title-visual" aria-hidden="true">
-                <span className="contact-title-word portfolio-hero-title-line">
-                  <span className="portfolio-hero-title-word--light">Adi designs products where</span>
-                </span>
-                <span className="contact-title-word contact-title-word--second portfolio-hero-title-line portfolio-hero-title-line--nowrap">
-                  <span className="portfolio-hero-title-word--bold">regulation, money &amp; trust</span>
-                  <span className="portfolio-hero-title-word--light"> meet</span>
-                </span>
-              </span>
-              <span className="sr-only">Adi designs products where regulation, money &amp; trust meet</span>
-            </h1>
-            <div className="portfolio-hero-copy">
-              <p className="portfolio-hero-bio">
-                <WordRevealText text="Senior Product Designer & Harvard University alumna" />
-                <br />
-                <WordRevealText text="Available to work in the US, Brazil and worldwide" />
-              </p>
-            </div>
+    <div className={styles.shell}>
+      <SiteSidebar />
+      <main className={styles.main}>
+        <section id="work" aria-labelledby="work-title">
+          <div className={styles.sectionHead}>
+            <h2 className={styles.h2} id="work-title">
+              Selected works
+            </h2>
+            <p className={styles.sub}>Fintech · AI · Compliance</p>
           </div>
-        </section>
-        <section className="company-strip" aria-label="Companies Adi has worked with">
-          <div className="company-strip-inner">
-            <p className="company-strip-tag"><WordRevealText text="teams i've worked with" /></p>
-            <div className="logo-marquee" data-appear>
-              <div className="logo-marquee-track">
-                <ul className="company-logo-list">{companyLogoItems}</ul>
-                <ul className="company-logo-list" aria-hidden="true">{companyLogoItems}</ul>
+          <div className={styles.workGrid}>
+            <Link
+              className={`${styles.card} ${styles.cardWide}`}
+              href={eddi.href}
+              style={{ background: eddi.background, color: eddi.color }}
+            >
+              <div className={styles.cardCopy}>
+                <p className={styles.label} style={{ color: eddi.muted }}>
+                  {eddi.label}
+                </p>
+                <h3 className={styles.cardTitle}>{eddi.title}</h3>
+                <p className={styles.cardText}>{eddi.description}</p>
               </div>
-            </div>
+              <div className={styles.shotWide}>
+                <Image
+                  className={styles.shot}
+                  src={eddi.thumbnail}
+                  alt={eddi.thumbnailAlt}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 400px"
+                />
+              </div>
+            </Link>
+            {halfWorks.map((work) => (
+              <Link
+                className={`${styles.card} ${styles.cardHalf}`}
+                href={work.href}
+                key={work.href}
+                style={{ background: work.background, color: work.color }}
+              >
+                <div className={styles.shotHalf}>
+                  <Image
+                    className={styles.shot}
+                    src={work.thumbnail}
+                    alt={work.thumbnailAlt}
+                    fill
+                    sizes="(max-width: 900px) 100vw, 400px"
+                  />
+                </div>
+                <div className={styles.cardCopy}>
+                  <p className={styles.label} style={{ color: work.muted }}>
+                    {work.label}
+                  </p>
+                  <h3 className={`${styles.cardTitle} ${styles.cardTitleSmall}`}>{work.title}</h3>
+                  <p className={styles.cardText} style={{ color: work.muted }}>
+                    {work.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
-        <CaseStudyGrid />
-        <CivicDesignSection />
-      </main>
 
-      <footer className="contact-section" id="contact" aria-label="Contact and social links">
-        <div className="contact-bottomline">
-          <nav className="contact-social-links" aria-label="Email and social links">
-            <a
-              href="mailto:adria_meira@gsd.harvard.edu"
-              className="contact-social-link"
-              aria-label="Email Adria Meira"
-            >
-              <Mail aria-hidden="true" size={20} strokeWidth={1.8} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/adriameira"
-              className="contact-social-link"
-              aria-label="Adria Meira on LinkedIn"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/logos/linkedin-white.svg" alt="" aria-hidden="true" />
-            </a>
-          </nav>
-        </div>
-      </footer>
-      <WordRevealObserver />
+        <section id="civic" aria-labelledby="civic-title">
+          <div className={styles.sectionHead}>
+            <h2 className={styles.h2} id="civic-title">
+              Civic design &amp; tech
+            </h2>
+            <p className={styles.sub}>Designing with cities, communities &amp; campaigns</p>
+          </div>
+          <ul className={styles.civicList}>
+            {civicRows.map((row) => (
+              <li key={row.slug}>
+                <Link className={styles.civicRow} href={`/civic-work/${row.slug}`}>
+                  <span className={styles.civicYear}>{row.year}</span>
+                  <span className={styles.civicTitle}>{row.title}</span>
+                  <span className={styles.civicPlace}>{row.place}</span>
+                  <span className={styles.civicArrow} aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p className={styles.footer}>© 2026 Adria Meira</p>
+      </main>
     </div>
   )
 }
