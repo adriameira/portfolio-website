@@ -278,3 +278,33 @@
 .content :global(.portfolio-page) h1 {
   margin-top: 0 !important;
 }
+
+.content :global(.portfolio-page) [class*="__sectionBody"] {
+  display: grid !important;
+  width: 100% !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  align-items: start !important;
+  text-align: left !important;
+}
+
+.content :global(.portfolio-page) [class*="__sectionBody"] > :not(p) {
+  grid-column: 1 / -1;
+}
+
+.content :global(.portfolio-page) [class*="__sectionBody"] > p {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.content :global(.portfolio-page) :is([class*="__heroIntro"], [class*="__heroIntro"] p) {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.content :global(.portfolio-page) [class*="__heroIntro"] p {
+  margin: 0;
+  column-count: 2;
+  column-gap: 40px;
+}
