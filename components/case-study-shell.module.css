@@ -135,3 +135,17 @@
 .subLinkActive {
   color: #f5f5f5;
 }
+
+.content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]) {
+  padding: 48px 40px !important;
+  margin-bottom: 16px;
+  border-radius: 24px;
+}
+
+.content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]):nth-of-type(odd) {
+  background: #1b1b1c;
+}
+
+.content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]):nth-of-type(even) {
+  background: #232225;
+}
