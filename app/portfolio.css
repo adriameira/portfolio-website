@@ -91,7 +91,7 @@
   align-items: start;
   column-gap: 2rem;
   row-gap: 1.25rem;
-  padding: 2rem var(--portfolio-gutter);
+  padding: 2rem max(var(--portfolio-gutter), calc((100% - 1000px) / 2));
 }
 
 .portfolio-header.is-scrolled {
@@ -209,10 +209,11 @@
   overflow: hidden;
   background: #100d1b;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: 2.5rem;
-  padding: clamp(2rem, 3.8svh, 3.25rem) var(--portfolio-gutter) 1.75rem;
+  padding-block: clamp(2rem, 3.8svh, 3.25rem) 1.75rem;
+  padding-inline: max(var(--portfolio-gutter), calc((100% - 1000px) / 2));
 }
 
 .portfolio-hero::before {
@@ -259,28 +260,28 @@
   display: flex;
   width: 100%;
   flex-direction: column;
-  align-items: center;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: flex-start;
+  gap: 16px;
   margin-block: auto;
-  text-align: center;
+  text-align: left;
   transform: translateY(10px);
 }
 
 .portfolio-hero-title {
   width: 100%;
   margin: 0;
-  font-size: clamp(2.4rem, 6.6vw, 6rem);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
   font-weight: 700;
-  text-align: center;
+  text-align: left;
   letter-spacing: -0.06em;
-  line-height: 0.94;
+  line-height: 0.98;
   text-transform: none;
 }
 
 .portfolio-hero-title-visual {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.04em;
 }
 
@@ -288,6 +289,12 @@
   display: block;
   width: fit-content;
   max-width: 100%;
+}
+
+@media (min-width: 701px) {
+  .portfolio-hero-title .portfolio-hero-title-line--nowrap {
+    white-space: nowrap;
+  }
 }
 
 .portfolio-hero-title-line--third {
@@ -311,10 +318,10 @@
   width: 100%;
   max-width: 56rem;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.65rem;
-  margin-inline: auto;
-  text-align: center;
+  margin-inline: 0;
+  text-align: left;
 }
 
 .portfolio-hero-bio,
@@ -628,11 +635,11 @@
   display: flex;
   align-items: center;
   gap: clamp(1.25rem, 2.5vw, 2.25rem);
-  padding-inline: var(--portfolio-gutter);
+  padding-inline: max(var(--portfolio-gutter), calc((100% - 1000px) / 2));
 }
 
 .company-strip-tag {
-  flex: 0 0 15rem;
+  flex: 0 0 auto;
   margin: 0;
   padding-right: 1.5rem;
   border-right: 1px solid var(--border);
@@ -642,7 +649,7 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.45;
-  text-align: right;
+  text-align: left;
   text-transform: uppercase;
 }
 
@@ -1174,10 +1181,6 @@
     padding-block: calc(var(--portfolio-header-height) + 2rem) 1.5rem;
   }
 
-  .portfolio-hero-title {
-    font-size: clamp(1.35rem, 6.8vw, 3.2rem);
-  }
-
   .portfolio-hero-footer {
     align-items: center;
     flex-direction: column;
@@ -1439,8 +1442,10 @@
 
 .contact-bottomline {
   display: flex;
+  width: min(1000px, 100%);
+  margin-inline: auto;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .contact-social-links {
