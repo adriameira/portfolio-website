@@ -1,4 +1,6 @@
+import Image from "next/image"
 import Link from "next/link"
+import { education, extra, trainings, workExperience } from "./about-page"
 import { LogoStrip } from "./company-logos"
 import { WorkMedia } from "./work-media"
 import styles from "./site-shell.module.css"
@@ -51,6 +53,13 @@ const civicRows = [
     title: "A digital platform to shape policy in Rio de Janeiro",
     body: "Connected in-person meetings with online forums by theme and neighborhood. The mayoral program reached the runoff with 40.6% of the vote.",
   },
+]
+
+const resumeSections = [
+  { title: "Education", entries: education },
+  { title: "Work Experience", entries: workExperience },
+  { title: "Trainings", entries: trainings },
+  { title: "Extra", entries: extra },
 ]
 
 const stats = [
@@ -125,9 +134,18 @@ export function CivicPanel() {
 export function AboutPanel() {
   return (
     <section className={styles.panel} aria-labelledby="about-title">
-      <h2 className={styles.h2} id="about-title">
-        Oi, I&apos;m Adi!
-      </h2>
+      <div className={styles.aboutHeader}>
+        <h2 className={styles.h2} id="about-title">
+          Oi, I&apos;m Adi!
+        </h2>
+        <p className={styles.aboutDescriptor}>Boston, MA · Harvard GSD &apos;26 · Ex-fintech, AI, politics</p>
+        <nav className={styles.aboutLinks} aria-label="Contact Adi">
+          <a href="mailto:adria_meira@gsd.harvard.edu">E-mail</a>
+          <a href="https://www.linkedin.com/in/adriameira/" target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+        </nav>
+      </div>
       <div className={styles.aboutCopy}>
         <p>
           I’m Adria Meira (but please call me Adi!), a Brazilian senior product designer in Boston with 7+ years of
@@ -144,6 +162,48 @@ export function AboutPanel() {
           as tennis or basketball). I&apos;m also a big fan of live music, puzzles, and public services.
         </p>
       </div>
+      <div className={styles.photos}>
+        <figure className={styles.photo}>
+          <div className={styles.photoFrame}>
+            <Image
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-1-MSYfEWS0W4HMPF2551wLtwgLJDgdpt.png"
+              alt="Adi's cat relaxing on the floor"
+              fill
+              sizes="(max-width: 700px) 100vw, 30vw"
+            />
+          </div>
+          <figcaption>In loving memory of Ted, the cat.</figcaption>
+        </figure>
+        <figure className={styles.photo}>
+          <div className={styles.photoFrame}>
+            <Image
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_5242-KTZM2qRHj4GCgg6xBPeiMO9EjHs8xg.jpg"
+              alt="Adi standing beneath the Harvard University banner"
+              fill
+              sizes="(max-width: 700px) 100vw, 30vw"
+            />
+          </div>
+        </figure>
+        <figure className={styles.photo}>
+          <div className={styles.photoFrame}>
+            <Image
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-2-jXkjKfrIhH8EpLxRTlocURSV2g9WOn.png"
+              alt="Adi's bicycle parked on a wooden dock beside the water"
+              fill
+              sizes="(max-width: 700px) 100vw, 30vw"
+            />
+          </div>
+        </figure>
+      </div>
+      <div className={styles.aboutCopy}>
+        <p>
+          I mentor designers through ADPList, helping them grow their craft, sharpen their storytelling, and navigate
+          their careers.{" "}
+          <a className={styles.aboutInline} href="https://adplist.org/mentors/adria" target="_blank" rel="noreferrer">
+            Book a time with me →
+          </a>
+        </p>
+      </div>
       <dl className={styles.stats}>
         {stats.map((stat) => (
           <div className={styles.stat} key={stat.label}>
@@ -154,6 +214,29 @@ export function AboutPanel() {
           </div>
         ))}
       </dl>
+      <div className={styles.resume}>
+        {resumeSections.map((section) => (
+          <section key={section.title} aria-labelledby={`resume-${section.title.replaceAll(" ", "-")}`}>
+            <h3 className={styles.resumeTitle} id={`resume-${section.title.replaceAll(" ", "-")}`}>
+              {section.title}
+            </h3>
+            <ul className={styles.resumeList}>
+              {section.entries.map((entry) => (
+                <li className={styles.resumeRow} key={`${entry.period}-${entry.title}-${entry.organization}`}>
+                  <span className={styles.resumePeriod}>{entry.period.trim()}</span>
+                  <div>
+                    <p className={styles.resumeRole}>{entry.title}</p>
+                    <p className={styles.resumeOrg}>
+                      {entry.organizationPrefix ?? "@ "}
+                      {entry.organization}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </section>
   )
 }
