@@ -190,7 +190,7 @@
 }
 
 .content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]) {
-  padding: 48px 40px !important;
+  padding: 48px max(40px, calc((100% - 800px) / 2)) !important;
   margin-bottom: 0;
   border-radius: 0;
 }
@@ -212,8 +212,8 @@
 }
 
 .content :global(.portfolio-page) main > section {
-  padding-left: 40px !important;
-  padding-right: 40px !important;
+  padding-left: max(40px, calc((100% - 800px) / 2)) !important;
+  padding-right: max(40px, calc((100% - 800px) / 2)) !important;
   box-sizing: border-box;
 }
 
@@ -293,8 +293,8 @@
 .content :global(.portfolio-page) [class*="__sectionBody"] {
   display: grid !important;
   width: 100% !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 40px;
+  grid-template-columns: minmax(0, 600px);
+  row-gap: 16px;
   align-items: start !important;
   text-align: left !important;
 }
@@ -311,11 +311,31 @@
 
 .content :global(.portfolio-page) :is([class*="__heroIntro"], [class*="__heroIntro"] p) {
   width: 100% !important;
-  max-width: none !important;
+  max-width: 600px !important;
 }
 
 .content :global(.portfolio-page) [class*="__heroIntro"] p {
   margin: 0;
-  column-count: 2;
-  column-gap: 40px;
+}
+
+.content :global(.portfolio-page) :is(h1, h2, h3, h4, p, ul, ol, dl, blockquote):not([class*="abel" i], [class*="adge" i], [class*="ill" i]) {
+  max-width: 600px !important;
+}
+
+.content :global(.portfolio-page) :is(img, video, figure, picture) {
+  max-width: 800px;
+}
+
+.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 600px) !important;
+  row-gap: 32px !important;
+}
+
+.content :global(.portfolio-page) [class*="__projectMeta"] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 24px 40px !important;
+  max-width: 600px !important;
+  margin: 0 !important;
 }
