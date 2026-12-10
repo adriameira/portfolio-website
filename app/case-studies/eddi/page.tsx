@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function EddiCaseStudyPage() {
   return (
-    <CaseStudyShell company="Eddi">
+    <CaseStudyShell slug="eddi">
       <EddiCaseStudy />
     </CaseStudyShell>
   )

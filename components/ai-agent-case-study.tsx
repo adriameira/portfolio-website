@@ -148,14 +148,6 @@ export function AiAgentCaseStudy() {
 
       <main className={styles.caseStudyMain} id="top">
         <section className={styles.hero} data-appear aria-labelledby="ai-agent-title">
-          <Image
-            className={styles.pyxosHeroLogo}
-            src="/logos/logo-white.svg"
-            alt="Pyxos logo"
-            width={117}
-            height={39}
-            priority
-          />
           <h1 className={styles.heroTitle} id="ai-agent-title">
             An AI agent for privacy risk with 78% task success
           </h1>

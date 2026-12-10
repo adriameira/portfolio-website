@@ -52,14 +52,6 @@ export function OkxCaseStudy() {
       </header>
       <main className={styles.caseStudyMain} id="top">
         <section className={styles.hero} data-appear aria-labelledby="okx-title">
-          <Image
-            className={styles.heroLogo}
-            src="/logos/okx.svg"
-            alt="OKX logo"
-            width={72}
-            height={38}
-            priority
-          />
       <h1 className={styles.heroTitle} id="okx-title">
             One deposit flow, four currencies, $7M+ in revenue
           </h1>

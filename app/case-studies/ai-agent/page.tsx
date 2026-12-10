@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function AiAgentPage() {
   return (
-    <CaseStudyShell company="Pyxos">
+    <CaseStudyShell slug="ai-agent">
       <AiAgentCaseStudy />
     </CaseStudyShell>
   )

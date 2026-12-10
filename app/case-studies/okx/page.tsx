@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function OkxPage() {
   return (
-    <CaseStudyShell company="OKX">
+    <CaseStudyShell slug="okx">
       <OkxCaseStudy />
     </CaseStudyShell>
   )

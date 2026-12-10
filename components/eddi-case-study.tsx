@@ -164,7 +164,6 @@ export function EddiCaseStudy() {
 
       <main className={caseStyles.caseStudyMain} id="top">
         <section className={caseStyles.hero} data-appear aria-labelledby="eddi-title">
-          <Image className={`${caseStyles.heroLogo} ${styles.fullHeroLogo}`} src="/logos/eddi.svg" alt="Eddi logo" width={114} height={33} priority />
           <h1 className={caseStyles.heroTitle} id="eddi-title">{"40% fewer steps from AI match to submission"}</h1>
           <div className={caseStyles.heroIntro}>
             <p>Eddi is an early-stage AI startup that helps institutions find and apply for grants. Its AI was able to match an organization to funding and draft application documents. But the core workflow wasn&apos;t converting: people saw their matches and stopped there.</p>
