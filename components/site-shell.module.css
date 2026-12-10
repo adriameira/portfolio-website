@@ -174,6 +174,11 @@
   object-fit: contain;
 }
 
+/* The Eddi video has 1-2px off-color rows at its top and bottom edges; scaling slightly clips them. */
+.mediaContain video.mediaFill {
+  transform: scale(1.015);
+}
+
 .cardCopy {
   display: flex;
   flex-direction: column;
@@ -434,16 +439,19 @@
   .works {
     flex: 1 1 0;
     min-height: 0;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 
   .card {
-    flex: 1 1 0;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
     min-height: 0;
   }
 
   .media {
-    flex: 1 1 0;
     min-height: 0;
     aspect-ratio: auto;
   }

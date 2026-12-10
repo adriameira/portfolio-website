@@ -13,7 +13,7 @@ const works = [
     alt: "Eddi grants dashboard shown on a laptop",
     video: "/case-studies/eddi-home-loop.mp4",
     fit: "contain",
-    background: "#fbdd5e",
+    background: "#f8d755",
   },
   {
     title: "Compliance at the speed of AI",
