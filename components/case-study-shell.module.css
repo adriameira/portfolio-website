@@ -347,3 +347,16 @@
   max-width: 600px !important;
   margin: 0 auto !important;
 }
+
+.content :global(.portfolio-page) main > section[class*="__overview"] :is([class*="__sectionHeading"], [class*="__eyebrow"], [class*="__storySummary"] > h2) {
+  display: none !important;
+}
+
+.content :global(.portfolio-page) main > section[class*="__hero"]:first-of-type {
+  padding-bottom: 0 !important;
+}
+
+.content :global(.portfolio-page) main > section[class*="__overview"] {
+  padding-top: 8px !important;
+  background: transparent !important;
+}
