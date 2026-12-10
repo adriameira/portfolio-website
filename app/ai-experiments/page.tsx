@@ -12,13 +12,13 @@ export const metadata: Metadata = {
 export default function AiExperimentsPage() {
   return (
     <div className={styles.shell}>
-      <SiteSidebar />
+      <SiteSidebar active="ai" />
       <main className={styles.main}>
-        <div className={styles.page}>
-          <h2 className={styles.h2} style={{ fontSize: 40 }}>
-            AI Experiments
-          </h2>
-          <p className={styles.sub}>Coming soon: prototypes and experiments built with AI.</p>
+        <div className={styles.panel}>
+          <h2 className={styles.h2}>AI Experiments</h2>
+          <p className={styles.cardText} style={{ fontSize: 16 }}>
+            Coming soon: prototypes and experiments built with AI.
+          </p>
           <Link className={styles.back} href="/#work">
             ← Back to selected works
           </Link>
