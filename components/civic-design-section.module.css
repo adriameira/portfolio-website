@@ -2,17 +2,37 @@
   width: min(1000px, calc(100% - var(--portfolio-gutter) - var(--portfolio-gutter)));
   margin-inline: auto;
   scroll-margin-top: calc(var(--portfolio-header-height) + 1rem);
-  border-top: 0;
-  padding-top: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 3.75rem;
   padding-bottom: 80px;
 }
 
 .inner {
-  display: flex;
+  display: grid;
   width: 100%;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.header {
+  position: sticky;
+  top: calc(var(--portfolio-header-height) + 2rem);
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(2rem, 4vw, 3.25rem);
+  gap: 1rem;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .header {
+    position: static;
+  }
 }
 
 .eyebrow {
