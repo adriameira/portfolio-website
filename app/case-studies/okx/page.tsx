@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { CaseStudyShell } from "../../../components/case-study-shell"
 import { OkxCaseStudy } from "../../../components/okx-case-study"
 
 export const metadata: Metadata = {
@@ -16,5 +17,9 @@ export const metadata: Metadata = {
 }
 
 export default function OkxPage() {
-  return <OkxCaseStudy />
+  return (
+    <CaseStudyShell company="OKX">
+      <OkxCaseStudy />
+    </CaseStudyShell>
+  )
 }

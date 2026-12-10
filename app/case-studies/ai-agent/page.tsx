@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { CaseStudyShell } from "../../../components/case-study-shell"
 import { AiAgentCaseStudy } from "../../../components/ai-agent-case-study"
 
 export const metadata: Metadata = {
@@ -16,5 +17,9 @@ export const metadata: Metadata = {
 }
 
 export default function AiAgentPage() {
-  return <AiAgentCaseStudy />
+  return (
+    <CaseStudyShell company="Pyxos">
+      <AiAgentCaseStudy />
+    </CaseStudyShell>
+  )
 }

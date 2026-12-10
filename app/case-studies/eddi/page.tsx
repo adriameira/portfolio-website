@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { CaseStudyShell } from "../../../components/case-study-shell"
 import { EddiCaseStudy } from "../../../components/eddi-case-study"
 
 export const metadata: Metadata = {
@@ -14,5 +15,9 @@ export const metadata: Metadata = {
 }
 
 export default function EddiCaseStudyPage() {
-  return <EddiCaseStudy />
+  return (
+    <CaseStudyShell company="Eddi">
+      <EddiCaseStudy />
+    </CaseStudyShell>
+  )
 }

@@ -1,0 +1,68 @@
+.crumbLink {
+  color: #b8b8b8;
+  text-decoration: none;
+}
+
+.crumbLink:hover {
+  color: #f5f5f5;
+}
+
+.crumbSeparator {
+  color: #b8b8b8;
+}
+
+.crumbCurrent {
+  color: #f5f5f5;
+}
+
+.content {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  --portfolio-gutter: 0px;
+}
+
+.content :global(.portfolio-page) section {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.content :global(.portfolio-page) :is([role="tablist"], [class*="tabs"], [class*="Tabs"]) {
+  justify-content: flex-start !important;
+  margin-left: 0 !important;
+}
+
+.content :global(.portfolio-page) :is(section, div)[class*="hero"] > * {
+  margin-left: 0 !important;
+}
+
+.content :global(.portfolio-page) {
+  min-height: 0;
+}
+
+.content :global(.portfolio-header),
+.content :global(.contact-section) {
+  display: none;
+}
+
+.content :global(.portfolio-page) :is(h1, h2, h3, h4, h5, p, li, figcaption, blockquote, section, div, span) {
+  text-align: left !important;
+}
+
+.content :global(.portfolio-page) :is(h1, h2, h3, h4, p, figure) {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.content :global(.portfolio-page) :is(section, header, div)[class*="hero"],
+.content :global(.portfolio-page) :is(section, div)[class*="sectionHeading"],
+.content :global(.portfolio-page) :is(section, div)[class*="caseSection"] {
+  align-items: flex-start !important;
+}
+
+.content :global(.portfolio-page) [class*="hero"]:is(section) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
