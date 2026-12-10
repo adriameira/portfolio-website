@@ -174,6 +174,14 @@
   object-fit: contain;
   }
 
+.mediaFill.mediaGifInset {
+  inset: 20px !important;
+  width: calc(100% - 40px) !important;
+  height: calc(100% - 40px) !important;
+  object-fit: contain;
+  border-radius: 8px;
+  }
+
 /* The Eddi video has 1-2px off-color rows at its top and bottom edges; scaling slightly clips them. */
 .mediaContain video.mediaFill {
   transform: scale(1.015);

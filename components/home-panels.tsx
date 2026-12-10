@@ -27,6 +27,8 @@ const works = [
     href: "/case-studies/ai-agent",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",
     alt: "Pyxos policy risk analysis dashboard displayed on a laptop",
+    gif: "/portfolio-thumbnails/pyxos-thumbnail.gif",
+    insetGif: true,
     fit: "contain",
     background: "#0684ff",
     company: "Pyxos",
@@ -95,7 +97,7 @@ export function WorkPanel() {
                 className={`${styles.media} ${work.fit === "contain" ? styles.mediaContain : ""} ${work.fit === "device" ? styles.mediaDevice : ""}`}
                 style={work.background ? { background: work.background } : undefined}
               >
-                <WorkMedia poster={work.poster} alt={work.alt} video={work.video} gif={work.gif} />
+                <WorkMedia poster={work.poster} alt={work.alt} video={work.video} gif={work.gif} insetGif={work.insetGif} />
                 <div className={styles.mediaOverlay} aria-hidden="true">
                   {work.logo && work.logoSize ? (
                     <span className={styles.overlayBrand}>
