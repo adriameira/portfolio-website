@@ -16,6 +16,10 @@ const works = [
     video: "/case-studies/eddi-home-loop.mp4",
     fit: "contain",
     background: "#f8d755",
+    company: "Eddi",
+    logo: "/logos/eddi.svg",
+    logoSize: { width: 114, height: 33 },
+    year: "2026",
   },
   {
     title: "An AI agent for privacy risk with 78% task success",
@@ -25,6 +29,8 @@ const works = [
     alt: "Pyxos policy risk analysis dashboard displayed on a laptop",
     fit: "contain",
     background: "#0684ff",
+    company: "Pyxos",
+    year: "2024",
   },
   {
     title: "One deposit flow, four currencies, $7M+ in revenue",
@@ -33,6 +39,10 @@ const works = [
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",
     alt: "OKX domestic wire transfer screen on a phone",
     video: "/case-studies/okx/okx_video.mp4",
+    company: "OKX",
+    logo: "/logos/okx.svg",
+    logoSize: { width: 120, height: 34 },
+    year: "2022 - 2024",
   },
 ]
 
@@ -84,6 +94,20 @@ export function WorkPanel() {
                 style={work.background ? { background: work.background } : undefined}
               >
                 <WorkMedia poster={work.poster} alt={work.alt} video={work.video} />
+                <div className={styles.mediaOverlay} aria-hidden="true">
+                  {work.logo && work.logoSize ? (
+                    <Image
+                      className={styles.overlayLogo}
+                      src={work.logo}
+                      alt=""
+                      width={work.logoSize.width}
+                      height={work.logoSize.height}
+                    />
+                  ) : (
+                    <span className={styles.overlayWordmark}>{work.company}</span>
+                  )}
+                  <span className={styles.overlayYear}>{work.year}</span>
+                </div>
               </div>
               <div className={styles.cardCopy}>
                 <h3 className={styles.cardTitle}>{work.title}</h3>

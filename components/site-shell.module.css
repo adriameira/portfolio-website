@@ -349,9 +349,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-}
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  }
 
 .logoCell {
   display: flex;
@@ -361,6 +362,7 @@
   height: 44px;
   min-width: 0;
   padding: 0 12px;
+  margin: 0 -1px -1px 0;
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -578,5 +580,53 @@
 
   .resumePeriod {
     flex-basis: auto;
+  }
+}
+
+.mediaOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.card:hover .mediaOverlay,
+.card:focus-visible .mediaOverlay {
+  opacity: 1;
+}
+
+.overlayLogo {
+  width: auto;
+  height: 34px;
+  filter: brightness(0) invert(1);
+}
+
+.overlayWordmark {
+  font-family: var(--font-bricolage-grotesque), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.overlayYear {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediaOverlay {
+    transition: none;
   }
 }
