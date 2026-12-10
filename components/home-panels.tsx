@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { LogoStrip } from "./company-logos"
 import { WorkMedia } from "./work-media"
 import styles from "./site-shell.module.css"
 
@@ -57,28 +58,27 @@ const stats = [
 
 export function WorkPanel() {
   return (
-    <section className={styles.panel} aria-labelledby="work-title">
-      <h2 className={styles.h2} id="work-title">
-        Selected works
-      </h2>
-      <div className={styles.works}>
-        {works.map((work, index) => (
-          <Link
-            key={work.href}
-            href={work.href}
-            className={`${styles.card} ${index % 2 === 1 ? styles.cardReverse : ""}`}
-          >
-            <div className={styles.media}>
-              <WorkMedia poster={work.poster} alt={work.alt} video={work.video} />
-            </div>
-            <div className={styles.cardCopy}>
-              <h3 className={styles.cardTitle}>{work.title}</h3>
-              <p className={styles.cardText}>{work.description}</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </section>
+    <>
+      <section className={styles.panel} aria-labelledby="work-title">
+        <h2 className={styles.h2} id="work-title">
+          Selected works
+        </h2>
+        <div className={styles.works}>
+          {works.map((work) => (
+            <Link key={work.href} href={work.href} className={styles.card}>
+              <div className={styles.media}>
+                <WorkMedia poster={work.poster} alt={work.alt} video={work.video} />
+              </div>
+              <div className={styles.cardCopy}>
+                <h3 className={styles.cardTitle}>{work.title}</h3>
+                <p className={styles.cardText}>{work.description}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <LogoStrip />
+    </>
   )
 }
 
