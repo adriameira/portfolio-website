@@ -15,7 +15,7 @@ export function SiteSidebar({ active, onSelect }: SiteSidebarProps) {
         <div className={styles.intro}>
           <p>Senior Product Designer</p>
           <p>Harvard University Alumna</p>
-          <p>Available to work in the US, Brazil, and worldwide</p>
+          <p>Available to work 🇺🇸 🇧🇷 🌍</p>
         </div>
         <nav className={styles.nav} aria-label="Primary">
           {tabs.map((tab) => {
