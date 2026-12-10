@@ -46,7 +46,7 @@ const works = [
     gif: "/portfolio-thumbnails/okx-thumbnail.gif",
     insetGif: true,
     fit: "contain",
-    background: "#1a1a1a",
+    background: "#bcff2f",
     company: "OKX",
     logo: "/logos/okx.svg",
     logoSize: { width: 120, height: 34 },
