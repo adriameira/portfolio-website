@@ -170,9 +170,14 @@
   object-fit: cover;
 }
 
-.mediaContain .mediaFill {
+  .mediaContain .mediaFill {
   object-fit: contain;
-}
+  }
+
+  .mediaContain img.mediaFill {
+  box-sizing: border-box;
+  padding: 20px;
+  }
 
 /* The Eddi video has 1-2px off-color rows at its top and bottom edges; scaling slightly clips them. */
 .mediaContain video.mediaFill {
