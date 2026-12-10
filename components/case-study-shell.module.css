@@ -247,7 +247,7 @@
 }
 
 .content :global(.portfolio-page) [class*="__contributions"] h3 {
-  margin: 0 0 12px;
+  margin: 0 0 4px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -257,8 +257,16 @@
 
 .content :global(.portfolio-page) [class*="__contributions"] {
   margin-top: 24px !important;
-  padding-top: 24px !important;
-  border-top: 1px solid #3a393a !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+.content :global(.portfolio-page) [class*="__projectMeta"] :is(dt, dd) {
+  margin: 0 !important;
+}
+
+.content :global(.portfolio-page) [class*="__projectMeta"] dt + dd {
+  margin-top: 4px !important;
 }
 
 .content :global(.portfolio-page) [class*="__contributions"] ul {
