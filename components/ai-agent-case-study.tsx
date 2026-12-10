@@ -167,24 +167,21 @@ export function AiAgentCaseStudy() {
             aria-labelledby="story-title"
           >
             <div className={styles.storySummary}>
-              <p className={styles.eyebrow}>The story</p>
+              <p className={styles.eyebrow}>Overview</p>
               <h2 id="story-title">
                 I took Pyxos’s first AI feature from concept to launch: a risk analysis agent for privacy policies.
               </h2>
               <p>
                 In its first year, users ran 250+ analyses and finished 78% of them. Getting there meant cutting the feature users asked for most—AI editing—and investing in explainability instead. Every score shows its criteria, its sources, and the benchmark behind it.
               </p>
-              <details className={styles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={styles.contributionToggle} aria-hidden="true" />
-                </summary>
+              <div className={styles.contributions}>
+                <h3>My contributions</h3>
                 <ul>
                   {contributions.map((contribution) => (
                     <li key={contribution}>{contribution}</li>
                   ))}
                 </ul>
-              </details>
+              </div>
             </div>
             <dl className={`${styles.projectMeta} ${styles.aiAgentProjectMeta}`}>
               <div>

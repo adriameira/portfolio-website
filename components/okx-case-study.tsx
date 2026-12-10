@@ -71,7 +71,7 @@ export function OkxCaseStudy() {
           </div>
           <div className={styles.story}>
             <div className={styles.storySummary}>
-              <p className={styles.eyebrow}>The story</p>
+              <p className={styles.eyebrow}>Overview</p>
               <h2>I designed OKX’s fiat deposit experience from scratch.</h2>
               <p className={styles.storyLead}>
                 One modular template launched USD, GBP, and EUR transfers, then
@@ -81,17 +81,14 @@ export function OkxCaseStudy() {
                 Product, Global Management, and I each wanted a different MVP. In
                 its first three months, Brazil alone saw $7M+ deposited.
               </p>
-              <details className={styles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={styles.contributionToggle} aria-hidden="true" />
-                </summary>
+              <div className={styles.contributions}>
+                <h3>My contributions</h3>
                 <ul>
                   {contributions.map((contribution) => (
                     <li key={contribution}>{contribution}</li>
                   ))}
                 </ul>
-              </details>
+              </div>
             </div>
             <dl className={styles.projectMeta}>
               {projectDetails.map((detail) => (

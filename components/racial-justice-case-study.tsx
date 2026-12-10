@@ -92,7 +92,7 @@ export function RacialJusticeCaseStudy() {
           </div>
           <div className={styles.story}>
             <div className={styles.storySummary}>
-              <p className={styles.eyebrow}>The story</p>
+              <p className={styles.eyebrow}>Overview</p>
               <h2 id="story-title">
                 I turned a deed reviewer into an analytics dashboard.
               </h2>
@@ -102,17 +102,14 @@ export function RacialJusticeCaseStudy() {
               <p className={styles.storyLead}>
                 After running research with users, I designed a dashboard where confirmed flags build themselves into patterns. It cut a five-hour charting task to seconds and lifted weekly active use 63%.
               </p>
-              <details className={styles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={styles.contributionToggle} aria-hidden="true" />
-                </summary>
+              <div className={styles.contributions}>
+                <h3>My contributions</h3>
                 <ul>
                   {contributions.map((contribution) => (
                     <li key={contribution}>{contribution}</li>
                   ))}
                 </ul>
-              </details>
+              </div>
             </div>
             <dl className={styles.projectMeta}>
               {projectDetails.map((detail) => (

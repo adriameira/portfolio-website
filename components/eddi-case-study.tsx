@@ -175,18 +175,15 @@ export function EddiCaseStudy() {
           </div>
           <div className={caseStyles.story}>
             <div className={caseStyles.storySummary}>
-              <p className={caseStyles.eyebrow}>Less AI, more direction</p>
+              <p className={caseStyles.eyebrow}>Overview</p>
               <h2>I turned an AI match into a guided application.</h2>
               <p className={caseStyles.storyLead}>As Eddi&apos;s only designer, with no product manager, I owned grant matching end to end: problem framing, research, scope, design, and the foundations underneath it. The product had AI capability but lacked lacked direction.</p>
-              <details className={caseStyles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={caseStyles.contributionToggle} aria-hidden="true" />
-                </summary>
+              <div className={caseStyles.contributions}>
+                <h3>My contributions</h3>
                 <ul>
                   {contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
                 </ul>
-              </details>
+              </div>
             </div>
             <dl className={caseStyles.projectMeta}>
               {projectDetails.map((detail) => (
