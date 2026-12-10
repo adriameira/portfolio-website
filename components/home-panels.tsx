@@ -39,6 +39,8 @@ const works = [
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",
     alt: "OKX domestic wire transfer screen on a phone",
     video: "/case-studies/okx/okx_video.mp4",
+    fit: "device",
+    background: "#1a1a1a",
     company: "OKX",
     logo: "/logos/okx.svg",
     logoSize: { width: 120, height: 34 },
@@ -90,7 +92,7 @@ export function WorkPanel() {
           {works.map((work) => (
             <Link key={work.href} href={work.href} className={styles.card}>
               <div
-                className={`${styles.media} ${work.fit === "contain" ? styles.mediaContain : ""}`}
+                className={`${styles.media} ${work.fit === "contain" ? styles.mediaContain : ""} ${work.fit === "device" ? styles.mediaDevice : ""}`}
                 style={work.background ? { background: work.background } : undefined}
               >
                 <WorkMedia poster={work.poster} alt={work.alt} video={work.video} />
