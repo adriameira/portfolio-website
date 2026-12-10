@@ -179,6 +179,10 @@
   transform: scale(1.015);
   }
 
+  .mediaDevice {
+  background: #1d1d1d;
+  }
+
   .mediaDevice .mediaFill {
   transform: scale(0.5);
   }
