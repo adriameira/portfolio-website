@@ -170,6 +170,10 @@
   object-fit: cover;
 }
 
+.mediaContain .mediaFill {
+  object-fit: contain;
+}
+
 .cardCopy {
   display: flex;
   flex-direction: column;

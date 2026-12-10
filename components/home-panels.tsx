@@ -12,6 +12,8 @@ const works = [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
     alt: "Eddi grants dashboard shown on a laptop",
     video: "/case-studies/eddi-home-loop.mp4",
+    fit: "contain",
+    background: "#fbdd5e",
   },
   {
     title: "Compliance at the speed of AI",
@@ -19,6 +21,8 @@ const works = [
     href: "/case-studies/ai-agent",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",
     alt: "Pyxos policy risk analysis dashboard displayed on a laptop",
+    fit: "contain",
+    background: "#0684ff",
   },
   {
     title: "Fiat in, crypto on",
@@ -66,7 +70,10 @@ export function WorkPanel() {
         <div className={styles.works}>
           {works.map((work) => (
             <Link key={work.href} href={work.href} className={styles.card}>
-              <div className={styles.media}>
+              <div
+                className={`${styles.media} ${work.fit === "contain" ? styles.mediaContain : ""}`}
+                style={work.background ? { background: work.background } : undefined}
+              >
                 <WorkMedia poster={work.poster} alt={work.alt} video={work.video} />
               </div>
               <div className={styles.cardCopy}>
