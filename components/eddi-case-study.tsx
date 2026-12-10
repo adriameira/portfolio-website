@@ -71,7 +71,7 @@ const iterations = [
   {
     title: "Details on demand",
     copy: "The CEO pushed back. His argument was that people want to see what a grant offers before they invest effort in it, and that the award, agency and due date are what make someone decide to apply. So round 2 put eligibility and the grant's details on the same screen. I'd have kept the first step leaner, but his reasoning was about motivation, not just clarity, and the call was cheap to reverse if the data proved him wrong. I committed and made the combined screen as easy to scan as possible: eligibility stays the primary action, and the details support it.",
-    screen: "/case-studies/eddi-round-2.svg",
+    screen: "/case-studies/eddi-round-2.webp",
   },
   {
     title: "Make the AI accountable",
@@ -81,7 +81,7 @@ const iterations = [
   {
     title: "Make it ready to build",
     copy: "The last round focused on the document editor, where applications are actually won or abandoned. Long grant documents gave users no sense of where they were or how much was left. I proposed a vertical menu listing every section of the document and its subsections, each showing its progress. It turns a long document into a set of finishable parts: users can jump to any section, see what's done, and see what's left. That visible progress is also a conversion lever, because an application that looks 70% done is more likely to get finished than one that looks like a blank page.",
-    screen: "/case-studies/eddi-round-4.svg",
+    screen: "/case-studies/eddi-round-4.webp",
   },
 ]
 
@@ -287,7 +287,7 @@ export function EddiCaseStudy() {
           </div>
           <div className={styles.resultAnimationPlaceholder}>
             <video
-              src="/case-studies/eddi-result-video.mov"
+              src="/case-studies/eddi-result-video.mp4"
               autoPlay
               loop
               muted

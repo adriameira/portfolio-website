@@ -187,7 +187,7 @@ export function OkxHandoffSection() {
           >
             <Image
               className={okxStyles.handoffWireflowImage}
-              src="/case-studies/okx/handoff-wireflow-reference.svg"
+              src="/case-studies/okx/handoff-wireflow-reference.webp"
               alt="Deposit handoff wireflow showing bank transfer instructions and the final confirmation screen across mobile app screens"
               width={2113}
               height={1473}
@@ -216,7 +216,7 @@ export function OkxResearchSection() {
           couldn’t.
         </p>
         <SlideFigure
-          src="/case-studies/okx/research-deposit.svg"
+          src="/case-studies/okx/research-deposit.webp"
           alt="OKX deposit screen and banking details reviewed during the research phase"
           caption="Okcoin's deposit flow"
           width={5660}
@@ -258,7 +258,7 @@ export function OkxCollaborationSection() {
         <figure className={styles.caseMedia}>
           <Image
             className={okxStyles.amountInputWireframes}
-            src="/case-studies/okx/amount-input-wireframes.svg"
+            src="/case-studies/okx/amount-input-wireframes.webp"
             alt="Success-state wireframes for OKX’s deposit experience"
             width={1740}
             height={813}
@@ -395,7 +395,7 @@ export function OkxResultsSection() {
         <figure className={styles.caseMedia}>
           <video
             className={styles.originalVideo}
-            src="/case-studies/okx/okx_vid.mov"
+            src="/case-studies/okx/okx_vid.mp4"
             autoPlay
             loop
             muted
