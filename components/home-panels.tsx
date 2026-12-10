@@ -8,7 +8,7 @@ import styles from "./site-shell.module.css"
 const works = [
   {
     title: "40% fewer steps from AI match to submission",
-    description: "Redesigned an AI grant matching and built the company's first design system along the way.",
+    description: "Led research, prototyped with AI, and built Eddi's first design system to simplify grant applications end to end.",
     href: "/case-studies/eddi",
     poster:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
@@ -19,7 +19,7 @@ const works = [
   },
   {
     title: "An AI agent for privacy risk with 78% task success",
-    description: "Took Pyxos’s first AI feature from concept to launch: a risk-analysis agent for privacy policies.",
+    description: "Designed the feature from concept to launch, turning regulation into reviews people can trust and act on.",
     href: "/case-studies/ai-agent",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",
     alt: "Pyxos policy risk analysis dashboard displayed on a laptop",
@@ -28,7 +28,7 @@ const works = [
   },
   {
     title: "One deposit flow, four currencies, $7M+ in revenue",
-    description: "Designed a single, modular deposit flow that launched bank transfers in USD, GBP, EUR, and BRL.",
+    description: "Simplified how people move money from their bank to OKX, cutting friction on mobile and web.",
     href: "/case-studies/okx",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",
     alt: "OKX domestic wire transfer screen on a phone",
