@@ -190,7 +190,7 @@
 }
 
 .content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]) {
-  padding: 48px max(40px, calc((100% - 800px) / 2)) !important;
+  padding: 48px max(40px, calc((100% - 1200px) / 2)) !important;
   margin-bottom: 0;
   border-radius: 0;
 }
@@ -212,8 +212,8 @@
 }
 
 .content :global(.portfolio-page) main > section {
-  padding-left: max(40px, calc((100% - 800px) / 2)) !important;
-  padding-right: max(40px, calc((100% - 800px) / 2)) !important;
+  padding-left: max(40px, calc((100% - 1200px) / 2)) !important;
+  padding-right: max(40px, calc((100% - 1200px) / 2)) !important;
   box-sizing: border-box;
 }
 
@@ -294,6 +294,7 @@
   display: grid !important;
   width: 100% !important;
   grid-template-columns: minmax(0, 600px);
+  justify-content: center;
   row-gap: 16px;
   align-items: start !important;
   text-align: left !important;
@@ -312,23 +313,30 @@
 .content :global(.portfolio-page) :is([class*="__heroIntro"], [class*="__heroIntro"] p) {
   width: 100% !important;
   max-width: 600px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 .content :global(.portfolio-page) [class*="__heroIntro"] p {
-  margin: 0;
+  margin: 0 auto !important;
 }
 
 .content :global(.portfolio-page) :is(h1, h2, h3, h4, p, ul, ol, dl, blockquote):not([class*="abel" i], [class*="adge" i], [class*="ill" i]) {
   max-width: 600px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 .content :global(.portfolio-page) :is(img, video, figure, picture) {
-  max-width: 800px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) {
   display: grid !important;
   grid-template-columns: minmax(0, 600px) !important;
+  justify-content: center;
   row-gap: 32px !important;
 }
 
@@ -337,5 +345,5 @@
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 24px 40px !important;
   max-width: 600px !important;
-  margin: 0 !important;
+  margin: 0 auto !important;
 }
