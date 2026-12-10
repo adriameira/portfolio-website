@@ -84,7 +84,7 @@ const iterationRounds = [
     label: "Round 4",
     title: "Letting users choose the benchmark",
     copy: "Comparison came back, with the user in control this time. Users picked the companies they wanted to be measured against or uploaded a competitor’s policy. Each insight showed the benchmark policy’s exact language as evidence. Now, users could also provide feedback to the feature, giving a thumbs up or down whether the output was accurate.",
-    src: "/case-studies/pyxos-round-5.svg",
+    src: "/case-studies/pyxos-round-5.webp",
     alt: "Round 4 wireframe: AI compliance analysis and risk insights in the chat interface",
     width: 1280,
     height: 1048,
@@ -239,7 +239,7 @@ export function AiAgentCaseStudy() {
             </p>
             <Image
               className={styles.testingImage}
-              src="/case-studies/pyxos-context.png"
+              src="/case-studies/pyxos-context.webp"
               alt="Privacy policy analysis slide with a risk radar chart and scoring table beside a video call"
               width={1660}
               height={735}

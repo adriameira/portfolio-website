@@ -66,7 +66,7 @@ const iterations = [
   {
     title: "Explore the structure",
     copy: "In my first design proposal, users verified eligibility before seeing any of the grant's details. The logic was to keep the first step light. If an organization isn't eligible, a full grant overview is reading time spent on something they can't apply to, and the first screen should lead to one decision: start the application or dismiss the grant.",
-    screen: "/case-studies/eddi-round-1.svg",
+    screen: "/case-studies/eddi-round-1.webp",
   },
   {
     title: "Details on demand",
@@ -76,7 +76,7 @@ const iterations = [
   {
     title: "Make the AI accountable",
     copy: "Each application is made of several documents, each with its own sections and requirements. The question was how to show that detail without burying the user. The CEO wanted cards, so the team could reuse an existing pattern and ship faster. I argued for opening each section in a side drawer instead, and made the case on both fronts. For users, a drawer isolates one section at a time: they read what it needs, act on it, and close it, without the rest of the application competing for attention. For engineering, the cost was the same, because drawers were already used widely across the product. Same effort, less cognitive load. The drawer shipped.",
-    screen: "/case-studies/eddi-round-3.svg",
+    screen: "/case-studies/eddi-round-3.webp",
   },
   {
     title: "Make it ready to build",
@@ -217,7 +217,7 @@ export function EddiCaseStudy() {
           <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
             <Image
               className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
-              src="/case-studies/eddi-home.svg"
+              src="/case-studies/eddi-home.webp"
               alt="Eddi home dashboard bringing operational, financial, and staffing tools into one workspace"
               width={1280}
               height={1069}

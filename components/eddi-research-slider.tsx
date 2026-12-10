@@ -8,7 +8,7 @@ const researchSlides = [
   {
     heading: "My grants",
     body: "Everything looks equally important. Every card has the same weight and the same fields. There’s no primary action on the card and no sense of progress. The platform displays the grants found by the AI, but provides no guidance for users on what to do next.",
-    src: "/case-studies/eddi-research-audit.svg",
+    src: "/case-studies/eddi-research-audit.webp",
     alt: "My grants board showing the grant cards",
     width: 1710,
     height: 1157,
@@ -16,7 +16,7 @@ const researchSlides = [
   {
     heading: "Grant details",
     body: "The drawer shows the grant as a stack of editable fields, from name and type to approval, description and state. The only prominent action is a purple “Save” button, which reads like a bookmark, not the first step of an application.",
-    src: "/case-studies/eddi-research-listening.svg",
+    src: "/case-studies/eddi-research-listening.webp",
     alt: "Grant details drawer with editable grant fields and a Save action",
     width: 1710,
     height: 985,
