@@ -14,6 +14,7 @@ const works = [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
     alt: "Eddi grants dashboard shown on a laptop",
     gif: "/portfolio-thumbnails/eddi-thumbnail.gif",
+    insetGif: true,
     fit: "contain",
     background: "#fbdd5d",
     company: "Eddi",
