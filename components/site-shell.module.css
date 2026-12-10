@@ -109,7 +109,7 @@
 }
 
 .iconButton:hover {
-  background: #343334;
+  opacity: 0.8;
 }
 
 .iconButton svg {
