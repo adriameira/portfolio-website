@@ -16,18 +16,6 @@ type CaseStudy = {
 
 const caseStudies: CaseStudy[] = [
   {
-    organization: "MIT",
-    organizationLogo: "/logos/mit.svg",
-    position: "Senior Product Designer",
-    title: "Five hours of charting, now five seconds",
-    description: "Turned a deed review tool into an analytics dashboard with an AI that turns isolated data into patterns.",
-    href: "/case-studies/racial-justice",
-    thumbnail: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-TQC4EIp6IJVWnwospVxg7XjZTZtCe1.png",
-    thumbnailAlt: "Mass restrictive covenants dashboard shown on a laptop against a mint green background",
-    thumbnailClassName: "case-study-thumbnail-racial-justice",
-    layout: "vertical",
-  },
-  {
     organization: "\nEddi",
     organizationLogo: "/logos/eddi-mark.svg",
     position: "Senior Product Designer",
