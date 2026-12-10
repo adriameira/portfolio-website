@@ -19,6 +19,7 @@ const works = [
     company: "Eddi",
     logo: "/logos/eddi-overlay.svg",
     logoSize: { width: 34, height: 34 },
+    logoLabel: "Eddi",
   },
   {
     title: "An AI agent for privacy risk with 78% task success",
@@ -97,13 +98,18 @@ export function WorkPanel() {
                 <WorkMedia poster={work.poster} alt={work.alt} video={work.video} />
                 <div className={styles.mediaOverlay} aria-hidden="true">
                   {work.logo && work.logoSize ? (
-                    <Image
-                      className={styles.overlayLogo}
-                      src={work.logo}
-                      alt=""
-                      width={work.logoSize.width}
-                      height={work.logoSize.height}
-                    />
+                    <span className={styles.overlayBrand}>
+                      <Image
+                        className={styles.overlayLogo}
+                        src={work.logo}
+                        alt=""
+                        width={work.logoSize.width}
+                        height={work.logoSize.height}
+                      />
+                      {"logoLabel" in work && work.logoLabel ? (
+                        <span className={styles.overlayLabel}>{work.logoLabel}</span>
+                      ) : null}
+                    </span>
                   ) : (
                     <span className={styles.overlayWordmark}>{work.company}</span>
                   )}

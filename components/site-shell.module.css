@@ -612,6 +612,20 @@
   opacity: 1;
 }
 
+.overlayBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.overlayLabel {
+  font-family: var(--font-bricolage-grotesque), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
 .overlayLogo {
   width: auto;
   height: 34px;
