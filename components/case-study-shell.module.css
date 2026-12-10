@@ -340,20 +340,50 @@
   row-gap: 32px !important;
 }
 
-.content :global(.portfolio-page) [class*="__projectMeta"] {
+.content :global(.portfolio-page) [class*="__storySummary"] {
   display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 24px 40px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0;
+  width: 100% !important;
+}
+
+.content :global(.portfolio-page) [class*="__storySummary"] > :is(p, div, dl) {
+  grid-column: 1 / -1;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
   max-width: 600px !important;
-  margin: 0 auto !important;
+  order: 0;
+}
+
+.content :global(.portfolio-page) [class*="__projectMeta"] {
+  display: contents !important;
+}
+
+.content :global(.portfolio-page) [class*="__projectMeta"] > div {
+  margin: 0 !important;
+}
+
+.content :global(.portfolio-page) [class*="__projectMeta"] > div:nth-child(1),
+.content :global(.portfolio-page) [class*="__projectMeta"] > div:nth-child(2) {
+  grid-column: auto;
+  order: 1;
+  margin-top: 24px !important;
+  padding-top: 24px;
+  border-top: 1px solid #3a393a;
+}
+
+.content :global(.portfolio-page) [class*="__projectMeta"] > div:nth-child(2) {
+  padding-left: 40px;
 }
 
 .content :global(.portfolio-page) [class*="__projectMeta"] > div:nth-child(3) {
   grid-column: 1 / -1;
+  order: 3;
+  margin-top: 24px !important;
 }
 
-.content :global(.portfolio-page) [class*="__storySummary"] > [class*="__projectMeta"] {
-  margin: 24px 0 !important;
+.content :global(.portfolio-page) [class*="__storySummary"] > [class*="__contributions"] {
+  order: 2;
 }
 
 .content :global(.portfolio-page) main > section[class*="__overview"] :is([class*="__sectionHeading"], [class*="__eyebrow"], [class*="__storySummary"] > h2) {
