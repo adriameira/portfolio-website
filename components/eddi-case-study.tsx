@@ -167,16 +167,6 @@ export function EddiCaseStudy() {
           <div className={caseStyles.heroIntro}>
             <p>Eddi is an early-stage AI startup that helps institutions find and apply for grants. Its AI was able to match an organization to funding and draft application documents. But the core workflow wasn&apos;t converting: people saw their matches and stopped there.</p>
           </div>
-          <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
-            <Image
-              className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
-              src="/case-studies/eddi-hero.svg"
-              alt="Eddi grant-matching workspace overview"
-              width={1512}
-              height={1263}
-            />
-            <figcaption className={`${caseStyles.mediaCaption} ${styles.contextCaption}`}>Eddi grant-matching workspace</figcaption>
-          </figure>
         </section>
 
         <section className={caseStyles.overview} data-appear aria-labelledby="eddi-story-title">
@@ -207,6 +197,19 @@ export function EddiCaseStudy() {
               ))}
             </dl>
           </div>
+        </section>
+
+        <section className={caseStyles.hero} data-appear aria-label="Eddi workspace preview">
+          <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
+            <Image
+              className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
+              src="/case-studies/eddi-hero.svg"
+              alt="Eddi grant-matching workspace overview"
+              width={1512}
+              height={1263}
+            />
+            <figcaption className={`${caseStyles.mediaCaption} ${styles.contextCaption}`}>Eddi grant-matching workspace</figcaption>
+          </figure>
         </section>
 
         <CaseSection id="eddi-context-title" label="Context" title="An AI product with low conversion rates">

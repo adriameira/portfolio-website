@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import type { ReactNode } from "react"
 import { BackToTop } from "./back-to-top"
 import { caseStudies, type CaseStudySlug } from "./case-studies"
@@ -21,10 +22,10 @@ export function CaseStudyShell({ slug, children }: { slug: CaseStudySlug; childr
           </h2>
           <nav className={styles.pager} aria-label="Case study navigation">
             <Link className={styles.pagerButton} href={previous.href} aria-label={`Back to ${previous.company}`}>
-              <span aria-hidden="true">&larr;</span> Back
+              <ChevronLeft size={20} aria-hidden="true" />
             </Link>
             <Link className={styles.pagerButton} href={next.href} aria-label={`Next: ${next.company}`}>
-              Next <span aria-hidden="true">&rarr;</span>
+              <ChevronRight size={20} aria-hidden="true" />
             </Link>
           </nav>
         </div>

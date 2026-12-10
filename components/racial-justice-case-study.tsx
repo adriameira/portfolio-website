@@ -84,18 +84,6 @@ export function RacialJusticeCaseStudy() {
               Turned an AI-assisted deed review tool into a self-serve analytics dashboard, raising weekly active users 63% in its first months.
             </p>
           </div>
-          <div className={styles.heroDashboard}>
-            <video
-              className={styles.originalVideo}
-              src="/case-studies/racial-justice-overview.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-            />
-          </div>
         </section>
 
         <section className={styles.overview} data-appear aria-labelledby="overview-title">
@@ -134,6 +122,21 @@ export function RacialJusticeCaseStudy() {
                 </div>
               ))}
             </dl>
+          </div>
+        </section>
+
+        <section className={styles.hero} data-appear aria-label="Dashboard preview">
+          <div className={styles.heroDashboard}>
+            <video
+              className={styles.originalVideo}
+              src="/case-studies/racial-justice-overview.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+            />
           </div>
         </section>
 

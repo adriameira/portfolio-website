@@ -155,16 +155,6 @@ export function AiAgentCaseStudy() {
               Drafting and maintaining privacy policies is one of the most burdensome tasks for organizations. This project explores how AI can help people make more informed decisions by turning policy documents into concrete insights.
             </p>
           </div>
-          <div className={`${styles.heroDashboard} ${styles.aiHeroDashboard}`}>
-            <Image
-              className={styles.aiHeroImage}
-              src="/case-studies/pyxos-hero.svg"
-              alt="Pyxos privacy policy analysis dashboard with navigation and an analysis workspace"
-              width={1467}
-              height={1155}
-              sizes="(max-width: 700px) 100vw, 75vw"
-            />
-          </div>
         </section>
 
         <section className={styles.overview} data-appear aria-labelledby="overview-title">
@@ -217,6 +207,19 @@ export function AiAgentCaseStudy() {
               </div>
             </dl>
           </section>
+        </section>
+
+        <section className={styles.hero} data-appear aria-label="Pyxos dashboard preview">
+          <div className={`${styles.heroDashboard} ${styles.aiHeroDashboard}`}>
+            <Image
+              className={styles.aiHeroImage}
+              src="/case-studies/pyxos-hero.svg"
+              alt="Pyxos privacy policy analysis dashboard with navigation and an analysis workspace"
+              width={1467}
+              height={1155}
+              sizes="(max-width: 700px) 100vw, 75vw"
+            />
+          </div>
         </section>
 
         <section className={styles.caseSection} data-appear aria-labelledby="context-title">
