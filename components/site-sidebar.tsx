@@ -1,13 +1,16 @@
 import Link from "next/link"
 import { tabs, type TabId } from "./home-tabs"
+import { CaseStudyNav } from "./case-study-nav"
+import type { CaseStudySlug } from "./case-studies"
 import styles from "./site-shell.module.css"
 
 type SiteSidebarProps = {
   active?: TabId
   onSelect?: (id: TabId) => void
+  caseStudy?: CaseStudySlug
 }
 
-export function SiteSidebar({ active, onSelect }: SiteSidebarProps) {
+export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
   return (
     <aside className={styles.sidebar}>
       <div>
@@ -18,7 +21,7 @@ export function SiteSidebar({ active, onSelect }: SiteSidebarProps) {
   <p>Ex-fintech, AI, and politics</p>
   <p>🇺🇸 🇧🇷 🌍</p>
   </div>
-        <nav className={styles.nav} aria-label="Primary">
+        {caseStudy ? <CaseStudyNav slug={caseStudy} /> : <nav className={styles.nav} aria-label="Primary">
           {tabs.map((tab) => {
             const selected = active === tab.id
             const className = `${styles.tab} ${selected ? styles.tabActive : ""}`
@@ -41,7 +44,7 @@ export function SiteSidebar({ active, onSelect }: SiteSidebarProps) {
               </Link>
             )
           })}
-        </nav>
+        </nav>}
       </div>
       <div className={styles.actions}>
         <a

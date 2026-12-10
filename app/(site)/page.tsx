@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { HomeShell } from "../components/home-shell"
+import { HomeShell } from "../../components/home-shell"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

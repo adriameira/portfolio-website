@@ -1,0 +1,276 @@
+.crumbLink {
+  color: #b8b8b8;
+  text-decoration: none;
+}
+
+.crumbLink:hover {
+  color: #f5f5f5;
+}
+
+.crumbSeparator {
+  color: #b8b8b8;
+}
+
+.crumbCurrent {
+  color: #f5f5f5;
+}
+
+.content {
+  min-width: 0;
+  min-height: 0;
+  flex: none;
+  overflow: visible;
+  --portfolio-gutter: 0px;
+  --case-study-text-width: 100%;
+  --case-study-copy-width: 100%;
+  --case-study-visual-width: 100%;
+  --portfolio-section-width: 100%;
+  --portfolio-image-max-width: 100%;
+  --eddi-visual-radius: 8px;
+}
+
+.content :global(.portfolio-page) section {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.content :global(.portfolio-page) :is([role="tablist"], [class*="tabs"], [class*="Tabs"]) {
+  justify-content: flex-start !important;
+  margin-left: 0 !important;
+}
+
+.content :global(.portfolio-page) :is(section, div)[class*="hero"] > * {
+  margin-left: 0 !important;
+}
+
+.content :global(.portfolio-page) {
+  min-height: 0;
+}
+
+.content :global(.portfolio-header),
+.content :global(.contact-section) {
+  display: none;
+}
+
+.content :global(.portfolio-page) :is(h1, h2, h3, h4, h5, p, li, figcaption, blockquote, section, div, span) {
+  text-align: left !important;
+}
+
+.content :global(.portfolio-page) :is(h1, h2, h3, h4, p, figure) {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.content :global(.portfolio-page) :is(section, header, div)[class*="hero"],
+.content :global(.portfolio-page) :is(section, div)[class*="sectionHeading"],
+.content :global(.portfolio-page) :is(section, div)[class*="caseSection"] {
+  align-items: flex-start !important;
+}
+
+.content :global(.portfolio-page) [class*="hero"]:is(section) {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: -52px;
+  padding: 0 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.pager {
+  display: flex;
+  gap: 8px;
+}
+
+.pagerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #262526;
+  color: #f5f5f5;
+  text-decoration: none;
+}
+
+.backToTop {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: #262526;
+  color: #f5f5f5;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.backToTopVisible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.backToTop:hover {
+  background: #3a393a;
+}
+
+.backToTop:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.pagerButton:hover {
+  background: #3a393a;
+}
+
+.pagerButton:focus-visible,
+.subLink:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.subList {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0 0 0 14px;
+  border-left: 1px solid #3a393a;
+  display: flex;
+  flex-direction: column;
+}
+
+.subLink {
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: #8f8f8f;
+  text-align: left;
+  cursor: pointer;
+}
+
+.subLink:hover,
+.subLinkActive {
+  color: #f5f5f5;
+}
+
+.content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]) {
+  padding: 48px 40px !important;
+  margin-bottom: 0;
+  border-radius: 0;
+}
+
+.content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]):nth-of-type(odd) {
+  background: #232325;
+}
+
+.content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]):nth-of-type(even) {
+  background: var(--background);
+}
+
+.content :global(.portfolio-page) {
+  --portfolio-section-width: 100%;
+  --portfolio-image-max-width: 100%;
+  --case-study-text-width: 100%;
+  --case-study-copy-width: 100%;
+  --case-study-visual-width: 100%;
+}
+
+.content :global(.portfolio-page) main > section {
+  padding-left: 40px !important;
+  padding-right: 40px !important;
+  box-sizing: border-box;
+}
+
+.content :global(.portfolio-page) :is(h1, h2, h3, p):not([class*="abel" i], [class*="adge" i], [class*="ill" i]) {
+  max-width: none !important;
+}
+
+.content :global(.portfolio-page) :is(img, video, figure, picture) {
+  border-radius: 8px !important;
+}
+
+.content :global(.portfolio-page) main > section[class*="__hero"] {
+  margin-bottom: 0 !important;
+  padding-bottom: 24px !important;
+}
+
+.content :global(.portfolio-page) main > section[class*="__hero"] + section[class*="__hero"] {
+  padding-top: 0 !important;
+  padding-bottom: 48px !important;
+}
+
+.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #f5f5f5 !important;
+}
+
+.content :global(.portfolio-page) [class*="__contributions"] h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8f8f8f !important;
+}
+
+.content :global(.portfolio-page) [class*="__contributions"] {
+  margin-top: 24px !important;
+  padding-top: 24px !important;
+  border-top: 1px solid #3a393a !important;
+}
+
+.content :global(.portfolio-page) [class*="__contributions"] ul {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 !important;
+  padding: 0 0 0 20px !important;
+  list-style: disc;
+}
+
+.content :global(.portfolio-page) [class*="__contributions"] li {
+  margin: 0 !important;
+}
+
+.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) :is(h2, p, dd, li, summary) {
+  color: #f5f5f5 !important;
+}
+
+.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) :is(dt, [class*="__eyebrow"], [class*="__contributionToggle"]) {
+  color: #8f8f8f !important;
+}
+
+.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) :is([class*="__contributions"], [class*="__contributionToggle"]) {
+  border-color: #3a393a !important;
+}

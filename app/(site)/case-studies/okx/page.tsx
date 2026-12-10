@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { OkxCaseStudy } from "../../../components/okx-case-study"
+import { CaseStudyShell } from "../../../../components/case-study-shell"
+import { OkxCaseStudy } from "../../../../components/okx-case-study"
 
 export const metadata: Metadata = {
   title: "One deposit flow, four currencies, $7M+ in revenue — Adria Meira",
@@ -16,5 +17,9 @@ export const metadata: Metadata = {
 }
 
 export default function OkxPage() {
-  return <OkxCaseStudy />
+  return (
+    <CaseStudyShell slug="okx">
+      <OkxCaseStudy />
+    </CaseStudyShell>
+  )
 }

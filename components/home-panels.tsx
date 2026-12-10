@@ -13,12 +13,14 @@ const works = [
     poster:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
     alt: "Eddi grants dashboard shown on a laptop",
-    video: "/case-studies/eddi-home-loop.mp4",
+    gif: "/portfolio-thumbnails/eddi-thumbnail.gif",
+    insetGif: true,
     fit: "contain",
-    background: "#f8d755",
+    background: "#fbdd5d",
     company: "Eddi",
     logo: "/logos/eddi-hover.svg",
     logoSize: { width: 26, height: 26 },
+    logoLabel: "Eddi",
   },
   {
     title: "An AI agent for privacy risk with 78% task success",
@@ -26,6 +28,8 @@ const works = [
     href: "/case-studies/ai-agent",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",
     alt: "Pyxos policy risk analysis dashboard displayed on a laptop",
+    gif: "/portfolio-thumbnails/pyxos-thumbnail.gif",
+    insetGif: true,
     fit: "contain",
     background: "#0684ff",
     company: "Pyxos",
@@ -39,8 +43,10 @@ const works = [
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",
     alt: "OKX domestic wire transfer screen on a phone",
     video: "/case-studies/okx/okx_video.mp4",
-    fit: "device",
-    background: "#1a1a1a",
+    gif: "/portfolio-thumbnails/okx-thumbnail.gif",
+    insetGif: true,
+    fit: "contain",
+    background: "#bcff2f",
     company: "OKX",
     logo: "/logos/okx.svg",
     logoSize: { width: 120, height: 34 },
@@ -94,16 +100,21 @@ export function WorkPanel() {
                 className={`${styles.media} ${work.fit === "contain" ? styles.mediaContain : ""} ${work.fit === "device" ? styles.mediaDevice : ""}`}
                 style={work.background ? { background: work.background } : undefined}
               >
-                <WorkMedia poster={work.poster} alt={work.alt} video={work.video} />
+                <WorkMedia poster={work.poster} alt={work.alt} video={work.video} gif={work.gif} insetGif={work.insetGif} />
                 <div className={styles.mediaOverlay} aria-hidden="true">
                   {work.logo && work.logoSize ? (
-                    <Image
-                      className={styles.overlayLogo}
-                      src={work.logo}
-                      alt=""
-                      width={work.logoSize.width}
-                      height={work.logoSize.height}
-                    />
+                    <span className={styles.overlayBrand}>
+                      <Image
+                        className={styles.overlayLogo}
+                        src={work.logo}
+                        alt=""
+                        width={work.logoSize.width}
+                        height={work.logoSize.height}
+                      />
+                      {"logoLabel" in work && work.logoLabel ? (
+                        <span className={styles.overlayLabel}>{work.logoLabel}</span>
+                      ) : null}
+                    </span>
                   ) : (
                     <span className={styles.overlayWordmark}>{work.company}</span>
                   )}

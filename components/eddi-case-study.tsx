@@ -3,7 +3,6 @@ import Link from "next/link"
 import type { ReactNode } from "react"
 import { ArrowRight, Brain, Layers, Mail, MousePointerClick } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import caseStyles from "./racial-justice-case-study.module.css"
 import styles from "./eddi-case-study.module.css"
 import { ResearchSlider } from "./eddi-research-slider"
@@ -164,21 +163,10 @@ export function EddiCaseStudy() {
 
       <main className={caseStyles.caseStudyMain} id="top">
         <section className={caseStyles.hero} data-appear aria-labelledby="eddi-title">
-          <Image className={`${caseStyles.heroLogo} ${styles.fullHeroLogo}`} src="/logos/eddi.svg" alt="Eddi logo" width={114} height={33} priority />
           <h1 className={caseStyles.heroTitle} id="eddi-title">{"40% fewer steps from AI match to submission"}</h1>
           <div className={caseStyles.heroIntro}>
             <p>Eddi is an early-stage AI startup that helps institutions find and apply for grants. Its AI was able to match an organization to funding and draft application documents. But the core workflow wasn&apos;t converting: people saw their matches and stopped there.</p>
           </div>
-          <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
-            <Image
-              className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
-              src="/case-studies/eddi-hero.svg"
-              alt="Eddi grant-matching workspace overview"
-              width={1512}
-              height={1263}
-            />
-            <figcaption className={`${caseStyles.mediaCaption} ${styles.contextCaption}`}>Eddi grant-matching workspace</figcaption>
-          </figure>
         </section>
 
         <section className={caseStyles.overview} data-appear aria-labelledby="eddi-story-title">
@@ -187,18 +175,15 @@ export function EddiCaseStudy() {
           </div>
           <div className={caseStyles.story}>
             <div className={caseStyles.storySummary}>
-              <p className={caseStyles.eyebrow}>Less AI, more direction</p>
+              <p className={caseStyles.eyebrow}>Overview</p>
               <h2>I turned an AI match into a guided application.</h2>
               <p className={caseStyles.storyLead}>As Eddi&apos;s only designer, with no product manager, I owned grant matching end to end: problem framing, research, scope, design, and the foundations underneath it. The product had AI capability but lacked lacked direction.</p>
-              <details className={caseStyles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={caseStyles.contributionToggle} aria-hidden="true" />
-                </summary>
+              <div className={caseStyles.contributions}>
+                <h3>My contributions</h3>
                 <ul>
                   {contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
                 </ul>
-              </details>
+              </div>
             </div>
             <dl className={caseStyles.projectMeta}>
               {projectDetails.map((detail) => (
@@ -209,6 +194,19 @@ export function EddiCaseStudy() {
               ))}
             </dl>
           </div>
+        </section>
+
+        <section className={caseStyles.hero} data-appear aria-label="Eddi workspace preview">
+          <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
+            <Image
+              className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
+              src="/case-studies/eddi-hero.svg"
+              alt="Eddi grant-matching workspace overview"
+              width={1512}
+              height={1263}
+            />
+            <figcaption className={`${caseStyles.mediaCaption} ${styles.contextCaption}`}>Eddi grant-matching workspace</figcaption>
+          </figure>
         </section>
 
         <CaseSection id="eddi-context-title" label="Context" title="An AI product with low conversion rates">
@@ -297,11 +295,6 @@ export function EddiCaseStudy() {
           </div>
 
         </CaseSection>
-
-        <NextCaseStudy
-          href="/case-studies/ai-agent"
-          title="An AI agent for privacy risk with 78% task success"
-        />
       </main>
 
       <footer className="contact-section" id="contact" aria-label="Contact and social links">

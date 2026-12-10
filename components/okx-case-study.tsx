@@ -2,7 +2,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { Mail } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import {
   OkxBrazilSection,
   OkxCollaborationSection,
@@ -52,14 +51,6 @@ export function OkxCaseStudy() {
       </header>
       <main className={styles.caseStudyMain} id="top">
         <section className={styles.hero} data-appear aria-labelledby="okx-title">
-          <Image
-            className={styles.heroLogo}
-            src="/logos/okx.svg"
-            alt="OKX logo"
-            width={72}
-            height={38}
-            priority
-          />
       <h1 className={styles.heroTitle} id="okx-title">
             One deposit flow, four currencies, $7M+ in revenue
           </h1>
@@ -72,6 +63,46 @@ export function OkxCaseStudy() {
           users who were about to lose the exchange they knew.
         </p>
       </div>
+        </section>
+
+        <section className={styles.overview} data-appear aria-labelledby="overview-title">
+          <div className={styles.sectionHeading}>
+            <h2 id="overview-title">Overview</h2>
+          </div>
+          <div className={styles.story}>
+            <div className={styles.storySummary}>
+              <p className={styles.eyebrow}>Overview</p>
+              <h2>I designed OKX’s fiat deposit experience from scratch.</h2>
+              <p className={styles.storyLead}>
+                One modular template launched USD, GBP, and EUR transfers, then
+                Brazil’s Pix. The hardest problems weren’t on the screen. The
+                flow ended inside a bank app we didn’t control. Four designers
+                had to make four money flows feel like one. And in Brazil,
+                Product, Global Management, and I each wanted a different MVP. In
+                its first three months, Brazil alone saw $7M+ deposited.
+              </p>
+              <div className={styles.contributions}>
+                <h3>My contributions</h3>
+                <ul>
+                  {contributions.map((contribution) => (
+                    <li key={contribution}>{contribution}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <dl className={styles.projectMeta}>
+              {projectDetails.map((detail) => (
+                <div key={detail.label}>
+                  <dt>{detail.label}</dt>
+                  <dd>{detail.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+        </section>
+
+        <section className={styles.hero} data-appear aria-label="OKX fiat deposit flow preview">
           <div className={styles.heroDashboard}>
             <video
               className={okxStyles.heroVideo}
@@ -88,46 +119,6 @@ export function OkxCaseStudy() {
           </div>
         </section>
 
-        <section className={styles.overview} data-appear aria-labelledby="overview-title">
-          <div className={styles.sectionHeading}>
-            <h2 id="overview-title">Overview</h2>
-          </div>
-          <div className={styles.story}>
-            <div className={styles.storySummary}>
-              <p className={styles.eyebrow}>The story</p>
-              <h2>I designed OKX’s fiat deposit experience from scratch.</h2>
-              <p className={styles.storyLead}>
-                One modular template launched USD, GBP, and EUR transfers, then
-                Brazil’s Pix. The hardest problems weren’t on the screen. The
-                flow ended inside a bank app we didn’t control. Four designers
-                had to make four money flows feel like one. And in Brazil,
-                Product, Global Management, and I each wanted a different MVP. In
-                its first three months, Brazil alone saw $7M+ deposited.
-              </p>
-              <details className={styles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={styles.contributionToggle} aria-hidden="true" />
-                </summary>
-                <ul>
-                  {contributions.map((contribution) => (
-                    <li key={contribution}>{contribution}</li>
-                  ))}
-                </ul>
-              </details>
-            </div>
-            <dl className={styles.projectMeta}>
-              {projectDetails.map((detail) => (
-                <div key={detail.label}>
-                  <dt>{detail.label}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-        </section>
-
         <OkxContextSection />
 
         <OkxResearchSection />
@@ -135,11 +126,6 @@ export function OkxCaseStudy() {
         <OkxHandoffSection />
         <OkxBrazilSection />
         <OkxResultsSection />
-
-        <NextCaseStudy
-          href="/case-studies/racial-justice"
-          title="Five hours of charting, now five seconds"
-        />
       </main>
 
       <footer className="contact-section" id="contact" aria-label="Contact and social links">

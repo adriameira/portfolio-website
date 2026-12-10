@@ -15,7 +15,7 @@ const researchSlides = [
   },
   {
     heading: "Grant details",
-    body: "The drawer shows the grant as a stack of editable fields, from name and type to approval, description and state. The only prominent action is a purple “Save” button, which reads like a bookmark, not the first step of an application.",
+    body: "The drawer shows the grant as a stack of editable fields, from name and type to approval, description and state. The only prominent action is a “Save” button, which reads like a bookmark, not the first step of an application.",
     src: "/case-studies/eddi-research-listening.svg",
     alt: "Grant details drawer with editable grant fields and a Save action",
     width: 1710,

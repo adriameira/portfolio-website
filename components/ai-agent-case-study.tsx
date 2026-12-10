@@ -6,7 +6,6 @@ import Link from "next/link"
 import { Eye, LockKeyhole, Mail, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import styles from "./racial-justice-case-study.module.css"
 
 const contributions = [
@@ -148,14 +147,6 @@ export function AiAgentCaseStudy() {
 
       <main className={styles.caseStudyMain} id="top">
         <section className={styles.hero} data-appear aria-labelledby="ai-agent-title">
-          <Image
-            className={styles.pyxosHeroLogo}
-            src="/logos/logo-white.svg"
-            alt="Pyxos logo"
-            width={117}
-            height={39}
-            priority
-          />
           <h1 className={styles.heroTitle} id="ai-agent-title">
             An AI agent for privacy risk with 78% task success
           </h1>
@@ -163,16 +154,6 @@ export function AiAgentCaseStudy() {
             <p>
               Drafting and maintaining privacy policies is one of the most burdensome tasks for organizations. This project explores how AI can help people make more informed decisions by turning policy documents into concrete insights.
             </p>
-          </div>
-          <div className={`${styles.heroDashboard} ${styles.aiHeroDashboard}`}>
-            <Image
-              className={styles.aiHeroImage}
-              src="/case-studies/pyxos-hero.svg"
-              alt="Pyxos privacy policy analysis dashboard with navigation and an analysis workspace"
-              width={1467}
-              height={1155}
-              sizes="(max-width: 700px) 100vw, 75vw"
-            />
           </div>
         </section>
 
@@ -186,24 +167,21 @@ export function AiAgentCaseStudy() {
             aria-labelledby="story-title"
           >
             <div className={styles.storySummary}>
-              <p className={styles.eyebrow}>The story</p>
+              <p className={styles.eyebrow}>Overview</p>
               <h2 id="story-title">
                 I took Pyxos’s first AI feature from concept to launch: a risk analysis agent for privacy policies.
               </h2>
               <p>
                 In its first year, users ran 250+ analyses and finished 78% of them. Getting there meant cutting the feature users asked for most—AI editing—and investing in explainability instead. Every score shows its criteria, its sources, and the benchmark behind it.
               </p>
-              <details className={styles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={styles.contributionToggle} aria-hidden="true" />
-                </summary>
+              <div className={styles.contributions}>
+                <h3>My contributions</h3>
                 <ul>
                   {contributions.map((contribution) => (
                     <li key={contribution}>{contribution}</li>
                   ))}
                 </ul>
-              </details>
+              </div>
             </div>
             <dl className={`${styles.projectMeta} ${styles.aiAgentProjectMeta}`}>
               <div>
@@ -226,6 +204,19 @@ export function AiAgentCaseStudy() {
               </div>
             </dl>
           </section>
+        </section>
+
+        <section className={styles.hero} data-appear aria-label="Pyxos dashboard preview">
+          <div className={`${styles.heroDashboard} ${styles.aiHeroDashboard}`}>
+            <Image
+              className={styles.aiHeroImage}
+              src="/case-studies/pyxos-hero.svg"
+              alt="Pyxos privacy policy analysis dashboard with navigation and an analysis workspace"
+              width={1467}
+              height={1155}
+              sizes="(max-width: 700px) 100vw, 75vw"
+            />
+          </div>
         </section>
 
         <section className={styles.caseSection} data-appear aria-labelledby="context-title">
@@ -376,11 +367,6 @@ export function AiAgentCaseStudy() {
             </div>
           </div>
         </section>
-
-        <NextCaseStudy
-          href="/case-studies/okx"
-          title="One deposit flow, four currencies, $7M+ in revenue"
-        />
       </main>
 
       <hr className="section-divider" />

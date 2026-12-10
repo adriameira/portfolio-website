@@ -80,7 +80,7 @@
 .iconButton:focus-visible,
 .card:focus-visible,
 .summary:focus-visible {
-  outline: 2px solid #c58bf5;
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
@@ -170,9 +170,17 @@
   object-fit: cover;
 }
 
-.mediaContain .mediaFill {
+  .mediaContain .mediaFill {
   object-fit: contain;
-}
+  }
+
+.mediaFill.mediaGifInset {
+  inset: 20px !important;
+  width: calc(100% - 40px) !important;
+  height: calc(100% - 40px) !important;
+  object-fit: contain;
+  border-radius: 4px;
+  }
 
 /* The Eddi video has 1-2px off-color rows at its top and bottom edges; scaling slightly clips them. */
 .mediaContain video.mediaFill {
@@ -241,7 +249,7 @@
   flex: none;
   width: 22px;
   height: 22px;
-  color: #c58bf5;
+  color: #ffffff;
   transition: transform 0.2s ease;
 }
 
@@ -316,7 +324,7 @@
 
 .back {
   align-self: flex-start;
-  color: #c58bf5;
+  color: #ffffff;
   font-size: 16px;
   font-weight: 500;
   text-decoration: none;
@@ -427,6 +435,15 @@
 }
 
 @media (min-width: 900px) {
+  .sidebar {
+    border-right: 1px solid #2e2d2e;
+  }
+
+  .main[data-case-study] {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   .shell {
     flex-wrap: nowrap;
     align-items: stretch;
@@ -492,7 +509,7 @@
 
 .aboutLinks a,
 .aboutInline {
-  color: #c58bf5;
+  color: #ffffff;
   text-decoration: none;
 }
 
@@ -610,6 +627,20 @@
 .card:hover .mediaOverlay,
 .card:focus-visible .mediaOverlay {
   opacity: 1;
+}
+
+.overlayBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.overlayLabel {
+  font-family: var(--font-bricolage-grotesque), sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .overlayLogo {

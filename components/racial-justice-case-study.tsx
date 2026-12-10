@@ -5,7 +5,6 @@ import { MetricsExplorer } from "./metrics-explorer"
 import { PrototypeSlider } from "./prototype-slider"
 import { ResultMetrics } from "./result-metrics"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import styles from "./racial-justice-case-study.module.css"
 
 const projectDetails = [
@@ -85,6 +84,45 @@ export function RacialJusticeCaseStudy() {
               Turned an AI-assisted deed review tool into a self-serve analytics dashboard, raising weekly active users 63% in its first months.
             </p>
           </div>
+        </section>
+
+        <section className={styles.overview} data-appear aria-labelledby="overview-title">
+          <div className={styles.sectionHeading}>
+            <h2 id="overview-title">Overview</h2>
+          </div>
+          <div className={styles.story}>
+            <div className={styles.storySummary}>
+              <p className={styles.eyebrow}>Overview</p>
+              <h2 id="story-title">
+                I turned a deed reviewer into an analytics dashboard.
+              </h2>
+              <p className={styles.storyLead}>
+                MIT’s pipeline used AI to read scanned deeds and flag restrictive language, one deed at a time. While the reading worked, nobody could see what the flags added up to. When did exclusion happen, where, against whom, and who wrote it in?
+              </p>
+              <p className={styles.storyLead}>
+                After running research with users, I designed a dashboard where confirmed flags build themselves into patterns. It cut a five-hour charting task to seconds and lifted weekly active use 63%.
+              </p>
+              <div className={styles.contributions}>
+                <h3>My contributions</h3>
+                <ul>
+                  {contributions.map((contribution) => (
+                    <li key={contribution}>{contribution}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <dl className={styles.projectMeta}>
+              {projectDetails.map((detail) => (
+                <div key={detail.label}>
+                  <dt>{detail.label}</dt>
+                  <dd>{detail.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section className={styles.hero} data-appear aria-label="Dashboard preview">
           <div className={styles.heroDashboard}>
             <video
               className={styles.originalVideo}
@@ -96,45 +134,6 @@ export function RacialJusticeCaseStudy() {
               preload="auto"
               aria-hidden="true"
             />
-          </div>
-        </section>
-
-        <section className={styles.overview} data-appear aria-labelledby="overview-title">
-          <div className={styles.sectionHeading}>
-            <h2 id="overview-title">Overview</h2>
-          </div>
-          <div className={styles.story}>
-            <div className={styles.storySummary}>
-              <p className={styles.eyebrow}>The story</p>
-              <h2 id="story-title">
-                I turned a deed reviewer into an analytics dashboard.
-              </h2>
-              <p className={styles.storyLead}>
-                MIT’s pipeline used AI to read scanned deeds and flag restrictive language, one deed at a time. While the reading worked, nobody could see what the flags added up to. When did exclusion happen, where, against whom, and who wrote it in?
-              </p>
-              <p className={styles.storyLead}>
-                After running research with users, I designed a dashboard where confirmed flags build themselves into patterns. It cut a five-hour charting task to seconds and lifted weekly active use 63%.
-              </p>
-              <details className={styles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={styles.contributionToggle} aria-hidden="true" />
-                </summary>
-                <ul>
-                  {contributions.map((contribution) => (
-                    <li key={contribution}>{contribution}</li>
-                  ))}
-                </ul>
-              </details>
-            </div>
-            <dl className={styles.projectMeta}>
-              {projectDetails.map((detail) => (
-                <div key={detail.label}>
-                  <dt>{detail.label}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 
@@ -278,11 +277,6 @@ export function RacialJusticeCaseStudy() {
             />
           </div>
         </section>
-
-        <NextCaseStudy
-          href="/case-studies/eddi"
-          title="40% fewer steps from AI match to submission"
-        />
       </main>
 
       <footer className="contact-section" id="contact" aria-label="Contact and social links">
