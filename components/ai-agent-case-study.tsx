@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Eye, LockKeyhole, Mail, ShieldCheck, UsersRound } from "lucide-react"
@@ -10,10 +10,25 @@ import { ToolLogos } from "./tool-logos"
 import styles from "./racial-justice-case-study.module.css"
 
 const contributions = [
-  "Led product design from concept to launch as the sole designer, spanning research, information architecture, interaction design, and prototyping.",
-  "Ran 10+ interviews with people who write and maintain privacy policies.",
-  "Facilitated prioritization and rapid design reviews to shape a shippable first version and cut AI policy editing.",
-  "Worked with Product, Data Science, and Engineering.",
+  "Took Pyxos's first AI feature from concept to launch as its only product designer.",
+  "Found that trust, not capability, was the gate on adoption, through 10+ interviews with policy owners and a benchmark of action-led products. Proposed three conditions for trust, drawn from UX research, which the team adopted as the bar for every design decision.",
+  "Split the work into what could ship now and a vision for a dashboard across compliance documents, after ideation with Product, Data and Design leadership.",
+  "When the PM cut AI editing to protect the MVP, redirected the design toward explainability.",
+]
+
+const problemLayers = [
+  {
+    label: "For users",
+    copy: "every policy went through slow, siloed review loops, and one regulatory change could ripple into dozens of documents.",
+  },
+  {
+    label: "For the product",
+    copy: "an AI score on its own wouldn't be acted on, or trusted, by the compliance officers accountable for the result.",
+  },
+  {
+    label: "For Pyxos",
+    copy: "without trust, even a sophisticated AI feature would fail to win adoption or retain users, and the company's core bet rested on it.",
+  },
 ]
 
 const insights = [
@@ -102,11 +117,30 @@ const iterationRounds = [
 
 function AnimatedMetric({ value, suffix = "" }: { value: number; suffix?: string }) {
   const [count, setCount] = useState(0)
+  const [inView, setInView] = useState(false)
+  const ref = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.6 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!inView) return
     let frame = 0
     const start = performance.now()
-    const duration = 1200
+    const duration = 1400
     const animate = (now: number) => {
       const progress = Math.min((now - start) / duration, 1)
       setCount(Math.round(value * (1 - Math.pow(1 - progress, 3))))
@@ -114,9 +148,9 @@ function AnimatedMetric({ value, suffix = "" }: { value: number; suffix?: string
     }
     frame = requestAnimationFrame(animate)
     return () => cancelAnimationFrame(frame)
-  }, [value])
+  }, [inView, value])
 
-  return <>{count}{suffix}</>
+  return <span ref={ref}>{count}{suffix}</span>
 }
 
 const collaborationDecisions = [
@@ -149,7 +183,7 @@ export function AiAgentCaseStudy() {
       <main className={styles.caseStudyMain} id="top">
         <section className={styles.hero} data-appear aria-labelledby="ai-agent-title">
           <ul className={styles.heroChips} aria-label="Project themes">
-            {["AI", "AGENTS", "B2B SAAS", "END-TO-END OWNERSHIP"].map((chip) => (
+            {["AI", "B2B SAAS", "0→1", "END-TO-END OWNERSHIP"].map((chip) => (
               <li key={chip} className={styles.heroChip}>{chip}</li>
             ))}
           </ul>
@@ -178,7 +212,10 @@ export function AiAgentCaseStudy() {
                 I took Pyxos’s first AI feature from concept to launch: a risk analysis agent for privacy policies.
               </h2>
               <p>
-                In its first year, users ran 250+ analyses and finished 78% of them. Getting there meant cutting the feature users asked for most—AI editing—and investing in explainability instead. Every score shows its criteria, its sources, and the benchmark behind it.
+                Drafting and maintaining privacy policies is one of the most burdensome tasks for organizations. Pyxos bet that AI could carry that load by turning policy documents into trustworthy insights. As one of the company&apos;s first features, this one had to prove the product had a future.
+              </p>
+              <p>
+                In its first year, users completed 78% of the analyses they started. Getting there meant cutting the feature users asked for most, AI editing, and investing in explainability instead. The PM cut editing to keep the MVP shippable, and I redirected the design toward explainability. Every score shows its criteria, its sources, and the benchmark behind it.
               </p>
               <div data-project-frame>
               <dl className={`${styles.projectMeta} ${styles.aiAgentProjectMeta}`}>
@@ -189,12 +226,12 @@ export function AiAgentCaseStudy() {
                 <div>
                   <dt>Tools</dt>
                   <dd>
-                    <ToolLogos tools={["Figma", "FigJam"]} />
+                    <ToolLogos tools={["Figma"]} />
                   </dd>
                 </div>
                 <div>
                   <dt>Team</dt>
-                  <dd>Me &amp; Data Scientist &amp; Head of Product &amp; Head of Design &amp; Head of Engineering</dd>
+                  <dd>01 Data Scientist, 01 Head of Product</dd>
                 </div>
               </dl>
               <div className={styles.contributions}>
@@ -219,6 +256,9 @@ export function AiAgentCaseStudy() {
             <p>
               Every new privacy law—from GDPR to CCPA to LGPD—adds obligations, and most companies keep up through manual reviews, scattered documents, and knowledge held by a few people. Pyxos’s bet was an AI that maps overlapping regulations, surfaces inconsistencies across a company’s policies, and keeps that knowledge in the product instead of people’s inboxes.
             </p>
+            <p>
+              As one of the company&apos;s first features, this was where that bet met real users. It had to prove the product had a future: that compliance teams would trust an AI with their policies and act on what it found.
+            </p>
             <Image
               className={styles.testingImage}
               src="/case-studies/pyxos-context.png"
@@ -236,7 +276,7 @@ export function AiAgentCaseStudy() {
             <span>research</span>
           </div>
           <div className={styles.sectionBody}>
-            <h2 id="insights-title">What users told us, and what the best products do</h2>
+            <h2 id="insights-title">What users told me, and what the best products do</h2>
             <p className={styles.researchLead}>
               Research ran on two tracks. Interviews showed how compliance work actually happens and where it breaks down. A benchmark of action-led products showed how other tools turn information into action. Both pointed the same way: a report alone wouldn’t change anything. Users needed to know what was at stake, what to do next, and why to trust the answer.
             </p>
@@ -286,15 +326,24 @@ export function AiAgentCaseStudy() {
             </div>
 
 
+            <div className={styles.researchCopy}>
+              <h3 className={styles.researchSubheading}>The problem, in three layers</h3>
+              {problemLayers.map((layer) => (
+                <p key={layer.label}>
+                  <strong>{layer.label}:</strong> {layer.copy}
+                </p>
+              ))}
+            </div>
+
             <div className={styles.trustConditions}>
-              <h3>Three conditions for trust</h3>
+              <h3>Conditions for trust</h3>
               <p className={styles.trustIntro}>
-                Trust turned out to be the real gate on adoption. Without it, the most sophisticated AI feature would still fail to retain users. I brought the findings to a strategy session with the Head of Product, the Head of Design, and the Data Scientist, and together we defined three conditions every design decision had to meet.
+                Trust turned out to be the real gate on adoption. Without it, the most sophisticated AI feature would still fail to retain users. I brought the findings to a strategy session with the Head of Product, the Head of Design, and the Data Scientist, and proposed three conditions, drawn from my research, that the team adopted as the bar every design decision had to meet.
               </p>
               <div className={styles.trustGrid}>
                 {trustConditions.map((condition) => (
   <article className={styles.trustCard} key={condition.title}>
-  <div className={styles.trustIcon} aria-hidden="true"><condition.icon size={28} strokeWidth={2} /></div>
+  <div className={styles.trustIcon} aria-hidden="true"><condition.icon size={24} strokeWidth={2} /></div>
   <h4>{condition.title}</h4>
                     <p>{condition.copy}</p>
                   </article>
@@ -305,12 +354,24 @@ export function AiAgentCaseStudy() {
           </div>
         </section>
 
+        <section className={styles.caseSection} data-appear aria-labelledby="cut-title">
+          <div className={styles.sectionIndex}>
+            <span>The cut</span>
+          </div>
+          <div className={styles.sectionBody}>
+            <h2 id="cut-title">The cut: explainability over AI editing</h2>
+            <p>
+              AI editing was what users asked for most. But changing the document itself took too much bandwidth for an MVP, and the PM cut it. I redirected the design toward explainability, so users could check the AI instead of having it rewrite their policies: each insight shows the benchmark policy&apos;s exact language as evidence, each category lists the questions it was scored against, users can confirm the AI read the right section, and a thumbs up or down tells the team when an output is wrong. It also kept the second condition for trust intact: compliance officers stay the decision-makers, and the AI shows its work.
+            </p>
+          </div>
+        </section>
+
         <section className={styles.caseSection} data-appear aria-labelledby="iterations-title">
           <div className={styles.sectionIndex}>
             <span>Iterations</span>
           </div>
           <div className={styles.sectionBody}>
-            <h2 id="iterations-title">Designing the AI experience</h2>
+            <h2 id="iterations-title">Five rounds where the screens reshaped the flow</h2>
             <p>
               After the research stage, I mapped the core flow at low fidelity: Users start an analysis, upload their policy and choose who to be benchmarked against. They get two things back: an overall risk level and insights in six categories. 
             </p>
@@ -323,7 +384,7 @@ export function AiAgentCaseStudy() {
               unoptimized
             />
             <p>
-              This flow became the backbone of the final product. The rounds below show how each step was worked out, and how far the first designs were from it.
+              That first flow didn&apos;t survive contact with the screens. Seeing the interfaces made the PM rethink what the MVP needed, so the flow changed alongside them: the document view was cut, comparison left and came back under the user&apos;s control, and history, evidence and feedback were added. The rounds below show how the flow and the screens shaped each other.
             </p>
             <IterationTabs rounds={iterationRounds} />
           </div>
@@ -338,11 +399,10 @@ export function AiAgentCaseStudy() {
             <p>
               The final product is a policy risk analysis that evaluates a privacy policy against industry standards and best practices. Users upload a policy, choose benchmarks, and get an overall low, medium, or high risk profile with insights across six categories: data collection, data sharing, third-party sharing, security measures, user rights and control, and children’s privacy. Each category has its own risk level and a suggested fix.
             </p>
+            <p>
+              For Pyxos, the first AI feature gave its core bet real-world evidence: in its first year, users completed 78% of the analyses they started, setting the baseline for everything built after it.
+            </p>
             <div className={`${styles.resultsGrid} ${styles.aiAgentResultsGrid}`}>
-              <article>
-                <strong><AnimatedMetric value={250} suffix="+" /></strong>
-                <span className={styles.resultMetricDescription}>Analyses</span>
-              </article>
               <article>
                 <strong><AnimatedMetric value={78} suffix="%" /></strong>
                 <span className={styles.resultMetricDescription}>Completion rate</span>

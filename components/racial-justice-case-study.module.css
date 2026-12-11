@@ -3555,3 +3555,24 @@
   line-height: 1.4;
 }
 
+
+.resultsGrid.aiAgentResultsGrid {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.resultsGrid.aiAgentResultsGrid article {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.trustGrid .trustIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--portfolio-ink);
+}

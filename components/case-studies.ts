@@ -30,11 +30,12 @@ export const caseStudies: CaseStudyEntry[] = [
     slug: "ai-agent",
     company: "Pyxos",
     href: "/case-studies/ai-agent",
-    logo: { src: "/logos/pyxos-overlay.svg", href: "https://www.pyxos.com" },
+    logo: { src: "/logos/pyxos-overlay.svg", href: "https://pyxos.ai" },
     sections: [
       { id: "overview-title", label: "Overview" },
       { id: "context-title", label: "Context" },
       { id: "insights-title", label: "Research" },
+      { id: "cut-title", label: "The cut" },
       { id: "iterations-title", label: "Design" },
       { id: "result-title", label: "Result" },
     ],
