@@ -24,7 +24,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://a-meira.com'),
-  title: 'Adria Meira – Senior Product Designer | Fintech & AI Products | Boston',
+  title: "Adria Meira – Senior Product Designer",
   description:
     'Adria Meira is a Senior Product Designer in Boston specializing in fintech, AI and compliance UX. Ex-OKX, Harvard GSD. Case studies in KYC, AI agents and design systems.',
   keywords: ['Adria Meira', 'Senior Product Designer', 'fintech', 'AI', 'compliance UX', 'Boston'],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   openGraph: {
-    title: 'Adria Meira – Senior Product Designer | Fintech & AI Products | Boston',
+    title: "Adria Meira – Senior Product Designer",
     description:
       'Adria Meira is a Senior Product Designer in Boston specializing in fintech, AI and compliance UX. Ex-OKX, Harvard GSD. Case studies in KYC, AI agents and design systems.',
     siteName: 'Adria Meira',
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Adria Meira – Senior Product Designer | Fintech & AI Products | Boston',
+    title: "Adria Meira – Senior Product Designer",
     description:
       'Adria Meira is a Senior Product Designer in Boston specializing in fintech, AI and compliance UX. Ex-OKX, Harvard GSD. Case studies in KYC, AI agents and design systems.',
     images: ['/og-image.png'],

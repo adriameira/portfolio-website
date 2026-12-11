@@ -267,13 +267,48 @@ export function AboutPanel() {
   )
 }
 
+const experiments = [
+  {
+    title: "Lucas & Davi in the World",
+    description:
+      "A flag-guessing game I built with AI for my two nephews, with levels by region, streaks and progress for each explorer.",
+    href: "https://lucas-davi-world.vercel.app",
+    media: "/lucas-davi-world.gif",
+    mediaAlt: "Walkthrough of the Lucas & Davi in the World game: start screen, player select, level select and a flag question",
+  },
+  {
+    title: "NYC 311",
+    description: "An experiment exploring New York City 311 service requests, built with AI.",
+    href: "https://meiradania.github.io/nyc311",
+    media: null,
+    mediaAlt: "",
+  },
+]
+
 export function AiPanel() {
   return (
     <section className={styles.dashed} aria-labelledby="ai-title">
       <h2 className={`${styles.h2} ${styles.sectionTitle}`} id="ai-title">
         AI Experiments
       </h2>
-      <p>Coming soon: prototypes and experiments built with AI.</p>
+      <div className={styles.experimentCards}>
+        {experiments.map((experiment) => (
+          <a
+            className={styles.experimentCard}
+            href={experiment.href}
+            key={experiment.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {experiment.media ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className={styles.experimentMedia} src={experiment.media} alt={experiment.mediaAlt} />
+            ) : null}
+            <h3 className={styles.civicCardTitle}>{experiment.title}</h3>
+            <p className={styles.civicCardBody}>{experiment.description}</p>
+          </a>
+        ))}
+      </div>
     </section>
   )
 }

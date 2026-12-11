@@ -3,7 +3,7 @@ import Link from "next/link"
 import styles from "../../../components/site-shell.module.css"
 
 export const metadata: Metadata = {
-  title: "AI Experiments | Adria Meira",
+  title: "Adria Meira – Senior Product Designer",
   description: "Coming soon: prototypes and experiments built with AI by Adria Meira.",
   alternates: { canonical: "/ai-experiments" },
 }

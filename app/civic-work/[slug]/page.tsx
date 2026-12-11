@@ -20,11 +20,11 @@ export async function generateMetadata({ params }: CivicWorkRouteProps): Promise
   if (!work) notFound()
 
   return {
-    title: `${work.title} — Civic Design | Adria Meira`,
+    title: "Adria Meira – Senior Product Designer",
     description: work.metaDescription,
     alternates: { canonical: `/civic-work/${work.slug}` },
     openGraph: {
-      title: `${work.title} — Civic Design | Adria Meira`,
+      title: "Adria Meira – Senior Product Designer",
       description: work.metaDescription,
       url: `https://a-meira.com/civic-work/${work.slug}`,
       type: "article",
