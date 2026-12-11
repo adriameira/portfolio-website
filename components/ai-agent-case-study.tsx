@@ -213,10 +213,7 @@ export function AiAgentCaseStudy() {
                 I took Pyxos’s first AI feature from concept to launch: a risk analysis agent for privacy policies.
               </h2>
               <p>
-                Drafting and maintaining privacy policies is one of the most burdensome tasks for organizations. Pyxos bet that AI could carry that load by turning policy documents into trustworthy insights. As one of the company&apos;s first features, this one had to prove the product had a future.
-              </p>
-              <p>
-                In its first year, users completed 78% of the analyses they started. Getting there meant cutting the feature users asked for most, AI editing, and investing in explainability instead. The PM cut editing to keep the MVP shippable, and I redirected the design toward explainability. Every score shows its criteria, its sources, and the benchmark behind it.
+                Drafting and maintaining privacy policies is one of the most burdensome tasks for organizations. Pyxos bet that AI could carry that load by turning policy documents into concrete, trustworthy insights. As one of the company&apos;s first features, this one had to prove the product had a future.
               </p>
               <div data-project-frame>
               <dl className={`${styles.projectMeta} ${styles.aiAgentProjectMeta}`}>
@@ -325,10 +322,16 @@ export function AiAgentCaseStudy() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
 
-
+        <section className={`${styles.caseSection} ${styles.researchInsights}`} data-appear aria-labelledby="problem-title">
+          <div className={styles.sectionIndex}>
+            <span>The problem</span>
+          </div>
+          <div className={styles.sectionBody}>
             <div className={styles.researchCopy}>
-              <h3 className={styles.researchSubheading}>The problem, in three layers</h3>
+              <h2 id="problem-title">The problem, in three layers</h2>
               <div className={styles.problemLayers}>
                 {problemLayers.map((layer) => (
                   <article className={styles.problemCard} key={layer.label}>
@@ -338,9 +341,16 @@ export function AiAgentCaseStudy() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
 
+        <section className={`${styles.caseSection} ${styles.researchInsights}`} data-appear aria-labelledby="trust-title">
+          <div className={styles.sectionIndex}>
+            <span>Trust</span>
+          </div>
+          <div className={styles.sectionBody}>
             <div className={styles.trustConditions}>
-              <h3>Conditions for trust</h3>
+              <h2 id="trust-title">Conditions for trust</h2>
               <p className={styles.trustIntro}>
                 Trust turned out to be the real gate on adoption. Without it, the most sophisticated AI feature would still fail to retain users. I brought the findings to a strategy session with the Head of Product, the Head of Design, and the Data Scientist, and proposed three conditions, drawn from my research, that the team adopted as the bar every design decision had to meet.
               </p>
