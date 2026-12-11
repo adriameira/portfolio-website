@@ -169,30 +169,28 @@ export function CivicPanel() {
 
 export function AboutPanel() {
   return (
-    <section className={styles.panel} aria-labelledby="about-title">
-      <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>About</h2>
-      <div className={styles.aboutHeader}>
-        <h1 className={`${styles.h1} ${styles.aboutTitle}`} id="about-title">
-          Oi, I&apos;m Adi!
-        </h1>
-        <p className={styles.aboutDescriptor}>Boston, MA · Harvard GSD &apos;26 · Ex-fintech, AI, politics</p>
-      </div>
-      <div className={styles.aboutCopy}>
-        <p>
-          I’m Adria Meira (but please call me Adi!), a Brazilian senior product designer in Boston with 7+ years of
-          experience shipping fintech, AI, compliance, and B2B SaaS products. I earned my Master in Design Studies from
-          Harvard University.
-        </p>
-        <p>
-          I started in graphic and web design, which gave me a strong visual foundation. Over time, I transitioned into
-          product design. I believe research has the ability to give us insights on how products actually work – and,
-          therefore, it is my favorite stage of the design process.
-        </p>
-        <p>
-          In my free time I enjoy being outdoors, whether by riding my bike, kayaking, or playing any team sports (such
-          as tennis or basketball). I&apos;m also a big fan of live music, puzzles, and public services.
-        </p>
-      </div>
+      <section className={styles.panel} aria-labelledby="about-title">
+        <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>About</h2>
+        <div className={styles.aboutHeader}>
+          <h1 className={`${styles.h1} ${styles.aboutTitle}`} id="about-title">
+            Oi, I&apos;m Adi!
+          </h1>
+        </div>
+        <div className={styles.aboutCopy}>
+          <p>
+            I&apos;m a Brazilian senior product designer based in Boston with 7+ years of experience shipping fintech, AI,
+            compliance, and B2B SaaS products. I earned my Master in Design Studies from Harvard University.
+          </p>
+          <p>
+            I started in graphic and web design, which gave me a strong visual foundation. Over time, I transitioned into
+            product design. I believe research has the ability to give us insights on how products actually work – and,
+            therefore, it is my favorite stage of the design process.
+          </p>
+          <p>
+            In my free time I enjoy being outdoors, whether by riding my bike, kayaking, or playing any team sports (such
+            as tennis or basketball). I&apos;m also a big fan of live music, puzzles, and public services.
+          </p>
+        </div>
       <div className={styles.photos}>
         <figure className={styles.photo}>
           <div className={styles.photoFrame}>
@@ -203,7 +201,6 @@ export function AboutPanel() {
               sizes="(max-width: 700px) 100vw, 30vw"
             />
           </div>
-          <figcaption>In loving memory of Ted, the cat.</figcaption>
         </figure>
         <figure className={styles.photo}>
           <div className={styles.photoFrame}>
@@ -226,15 +223,6 @@ export function AboutPanel() {
           </div>
         </figure>
       </div>
-      <div className={styles.aboutCopy}>
-        <p>
-          I mentor designers through ADPList, helping them grow their craft, sharpen their storytelling, and navigate
-          their careers.{" "}
-          <a className={styles.aboutInline} href="https://adplist.org/mentors/adria" target="_blank" rel="noreferrer">
-            Book a time with me →
-          </a>
-        </p>
-      </div>
       <dl className={styles.stats}>
         {stats.map((stat) => (
           <div className={styles.stat} key={stat.label}>
@@ -246,11 +234,9 @@ export function AboutPanel() {
         ))}
       </dl>
       <div className={styles.resume}>
-        {resumeSections.map((section) => (
-          <section key={section.title} aria-labelledby={`resume-${section.title.replaceAll(" ", "-")}`}>
-            <h3 className={styles.resumeTitle} id={`resume-${section.title.replaceAll(" ", "-")}`}>
-              {section.title}
-            </h3>
+        {resumeSections.map((section) => {
+          const titleId = `resume-${section.title.replaceAll(" ", "-")}`
+          const entries = (
             <ul className={styles.resumeList}>
               {section.entries.map((entry) => (
                 <li className={styles.resumeRow} key={`${entry.period}-${entry.title}-${entry.organization}`}>
@@ -265,8 +251,26 @@ export function AboutPanel() {
                 </li>
               ))}
             </ul>
-          </section>
-        ))}
+          )
+
+          return section.title === "Education" ? (
+            <details className={styles.resumeAccordion} key={section.title} open>
+              <summary className={styles.resumeSummary}>
+                <span className={styles.resumeTitle} id={titleId}>
+                  {section.title}
+                </span>
+              </summary>
+              {entries}
+            </details>
+          ) : (
+            <section key={section.title} aria-labelledby={titleId}>
+              <h3 className={styles.resumeTitle} id={titleId}>
+                {section.title}
+              </h3>
+              {entries}
+            </section>
+          )
+        })}
       </div>
     </section>
   )
