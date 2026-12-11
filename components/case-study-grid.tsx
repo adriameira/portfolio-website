@@ -19,7 +19,7 @@ const caseStudies: CaseStudy[] = [
     organization: "\nEddi",
     organizationLogo: "/logos/eddi-mark.svg",
     position: "Senior Product Designer",
-    title: "40% fewer steps from AI match to submission",
+    title: "Turning AI matches into applications, with 40% fewer steps",
     description: "Redesigned an AI grant matching and built the company's first design system along the way.",
     href: "/case-studies/eddi",
     thumbnail: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",

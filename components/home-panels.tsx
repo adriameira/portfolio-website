@@ -7,7 +7,7 @@ import styles from "./site-shell.module.css"
 
 const works = [
   {
-    title: "40% fewer steps from AI match to submission",
+    title: "Turning AI matches into applications, with 40% fewer steps",
     description: "Led research, prototyped with AI, and built Eddi's first design system to simplify grant applications end to end.",
     href: "/case-studies/eddi",
     poster:
