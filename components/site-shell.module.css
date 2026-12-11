@@ -423,9 +423,9 @@
 }
 
 .experimentCard .experimentFrame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  display: block;
+  overflow: hidden;
   width: calc(100% + 48px);
   aspect-ratio: 1200 / 608;
   margin: 0 -24px 24px;
@@ -433,10 +433,12 @@
 }
 
 .experimentFramedMedia {
-  display: block;
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
   height: 70%;
   width: auto;
-  max-width: 70%;
   object-fit: contain;
 }
 
@@ -478,8 +480,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0;
-  margin: 12px 0 0;
-  padding: 0;
+  margin: auto 0 0;
+  padding: 12px 0 0;
   list-style: none;
   font-size: 14px;
   line-height: 1.5;
