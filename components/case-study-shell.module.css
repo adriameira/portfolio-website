@@ -195,12 +195,30 @@
   border-radius: 0;
 }
 
-.content :global(.portfolio-page) main > section:nth-of-type(odd) {
+.content :global(.portfolio-page) main > section:nth-of-type(-n + 2) {
   background: var(--background);
 }
 
-.content :global(.portfolio-page) main > section:nth-of-type(even) {
+.content :global(.portfolio-page) main > section:nth-of-type(n + 3):nth-of-type(odd) {
   background: #232325;
+}
+
+.content :global(.portfolio-page) main > section:nth-of-type(n + 3):nth-of-type(even) {
+  background: var(--background);
+}
+
+.content :global(.portfolio-page) main > section:first-of-type {
+  padding-top: 40px !important;
+}
+
+.content :global(.portfolio-page) main > section:first-of-type [class*="__heroChips"] {
+  color: #8c8c91;
+}
+
+.content :global(.portfolio-page) main > section:first-of-type [class*="__heroChip"]:not([class*="__heroChips"]) {
+  font-size: 12px !important;
+  font-weight: 400;
+  letter-spacing: 2px;
 }
 
 .content :global(.portfolio-page) main > section [class*="__sectionIndex"] {

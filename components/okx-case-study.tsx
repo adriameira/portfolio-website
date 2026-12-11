@@ -47,6 +47,11 @@ export function OkxCaseStudy() {
       </header>
       <main className={styles.caseStudyMain} id="top">
         <section className={styles.hero} data-appear aria-labelledby="okx-title">
+      <ul className={styles.heroChips} aria-label="Project themes">
+        {["FINTECH", "CRYPTO", "LOCALIZATION", "DESIGN SYSTEMS"].map((chip) => (
+          <li key={chip} className={styles.heroChip}>{chip}</li>
+        ))}
+      </ul>
       <h1 className={styles.heroTitle} id="okx-title">
             One deposit flow, four currencies, $7M+ in revenue
           </h1>

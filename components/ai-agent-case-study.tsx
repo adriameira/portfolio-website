@@ -148,6 +148,11 @@ export function AiAgentCaseStudy() {
 
       <main className={styles.caseStudyMain} id="top">
         <section className={styles.hero} data-appear aria-labelledby="ai-agent-title">
+          <ul className={styles.heroChips} aria-label="Project themes">
+            {["AI", "AGENTS", "B2B SAAS", "END-TO-END OWNERSHIP"].map((chip) => (
+              <li key={chip} className={styles.heroChip}>{chip}</li>
+            ))}
+          </ul>
           <h1 className={styles.heroTitle} id="ai-agent-title">
             An AI agent for privacy risk with 78% task success
           </h1>

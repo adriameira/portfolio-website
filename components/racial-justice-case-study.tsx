@@ -76,6 +76,11 @@ export function RacialJusticeCaseStudy() {
               priority
             />
           </span>
+          <ul className={styles.heroChips} aria-label="Project themes">
+            {["AI", "ANALYTICS", "SELF-SERVE", "END-TO-END OWNERSHIP"].map((chip) => (
+              <li key={chip} className={styles.heroChip}>{chip}</li>
+            ))}
+          </ul>
           <h1 className={styles.heroTitle} id="racial-justice-title">
             Five hours of charting, now five seconds
           </h1>

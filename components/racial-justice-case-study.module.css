@@ -91,8 +91,9 @@
   flex-wrap: wrap;
   gap: 8px;
   width: min(100%, var(--case-study-text-width));
-  margin: 0;
+  margin: 0 0 24px;
   padding: 0;
+  color: #8c8c91;
   list-style: none;
 }
 
@@ -100,10 +101,14 @@
   padding: 4px 12px;
   border: 1px solid currentColor;
   border-radius: 32px;
-  font-size: 12px;
+  font-size: 12px !important;
   font-weight: 400;
   letter-spacing: 2px;
   line-height: 1.4;
+}
+
+.heroChips + .heroTitle {
+  margin-top: 0;
 }
 
 .heroTitle {
@@ -2430,7 +2435,7 @@
 
 .caseStudyPage .hero[aria-labelledby="eddi-title"] .heroTitle {
   text-wrap: wrap;
-  margin-top: 24px !important;
+  margin-top: 0 !important;
 }
 
 .caseStudyPage .hero[aria-labelledby="eddi-title"] {
