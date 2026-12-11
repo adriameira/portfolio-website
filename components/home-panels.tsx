@@ -64,13 +64,13 @@ const civicRows = [
   {
     image: "/civic-thumbnails/aurora.png",
     alt: "Illustration of colored waves above a setting sun beside a map with location pins and a house",
-    title: "Support for immigrant survivors of DV in Boston",
+    title: "Support for immigrant survivors of DV",
     body: "Capstone, Harvard GSD. A Portuguese-language platform that maps Greater Boston’s existing support services, from emergency shelter to legal help, and explains how to reach them and what rights survivors have. Help exists, but language, fear and fragmented systems keep it out of reach.",
   },
   {
     image: "/civic-thumbnails/story-swap.png",
     alt: "Illustration of a fan of playing cards beside two chat bubbles",
-    title: "A game to spark trust between the City of Boston and residents",
+    title: "Sparking trust between the City of Boston and residents",
     body: "I worked with Boston’s Planning Department, community leaders and a historian to co-design a card game for intergenerational conversations about planning.",
   },
   {
