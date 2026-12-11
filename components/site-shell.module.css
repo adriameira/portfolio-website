@@ -338,6 +338,10 @@
   background: #262526;
 }
 
+.civicThumbCropBottom {
+  object-view-box: inset(0 0 13.34% 0);
+}
+
 .civicThumb {
   display: block;
   width: 100%;

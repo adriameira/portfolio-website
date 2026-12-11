@@ -57,6 +57,7 @@ const works = [
 const civicRows = [
   {
     image: "/civic-thumbnails/taiwan-governance.png",
+    cropBottom: true,
     alt: "Illustration of colored speech bubbles flowing through a funnel into a document with a check mark",
     title: "Researcching Participatory governance in Taiwan",
     body: "Field research in Taiwan on how the Ministry of Digital Affairs brings citizens into policymaking. I interviewed government officials and mapped the ministry’s teams, its digital service standards, and the platforms where the public takes part.",
@@ -174,7 +175,7 @@ export function CivicPanel() {
         {civicRows.map((row) => (
           <article className={styles.civicCard} key={row.title}>
             <Image
-              className={styles.civicThumb}
+              className={`${styles.civicThumb} ${row.cropBottom ? styles.civicThumbCropBottom : ""}`}
               src={row.image}
               alt={row.alt}
               width={1200}
