@@ -3778,3 +3778,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+.caseStudyPage :is(h2, h3) {
+  text-wrap: pretty !important;
+}
