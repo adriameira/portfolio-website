@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function AiExperimentsPage() {
   return (
     <div className={styles.panel}>
-      <h2 className={styles.h2}>AI Experiments</h2>
+      <h2 className={`${styles.h2} ${styles.sectionTitle}`}>AI Experiments</h2>
       <p className={styles.cardText} style={{ fontSize: 16 }}>
         Coming soon: prototypes and experiments built with AI.
       </p>

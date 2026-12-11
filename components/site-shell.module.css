@@ -147,8 +147,13 @@
   line-height: 1.12;
 }
 
+.sectionTitle {
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .titleAbove {
-  margin-bottom: -4px;
+  margin-bottom: 0;
 }
 
 .panel {
@@ -522,20 +527,11 @@
   color: #b8b8b8;
 }
 
-.aboutLinks {
-  display: flex;
-  gap: 20px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.aboutLinks a,
 .aboutInline {
   color: #ffffff;
   text-decoration: none;
 }
 
-.aboutLinks a:hover,
 .aboutInline:hover {
   text-decoration: underline;
 }

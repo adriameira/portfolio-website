@@ -90,7 +90,7 @@ export function WorkPanel() {
   return (
     <>
       <section className={`${styles.panel} ${styles.workPanel}`} aria-labelledby="work-title">
-        <h2 className={styles.h2} id="work-title">
+        <h2 className={`${styles.h2} ${styles.sectionTitle}`} id="work-title">
           Selected works
         </h2>
         <div className={styles.works}>
@@ -136,7 +136,7 @@ export function WorkPanel() {
 export function CivicPanel() {
   return (
     <section className={styles.panel} aria-labelledby="civic-title">
-      <h2 className={`${styles.h2} ${styles.titleAbove}`}>Civic Design</h2>
+      <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>Civic Design</h2>
       <h1 className={styles.h1} id="civic-title">
         Designing with cities, communities &amp; campaigns
       </h1>
@@ -170,18 +170,12 @@ export function CivicPanel() {
 export function AboutPanel() {
   return (
     <section className={styles.panel} aria-labelledby="about-title">
-      <h2 className={`${styles.h2} ${styles.titleAbove}`}>About</h2>
+      <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>About</h2>
       <div className={styles.aboutHeader}>
         <h1 className={styles.h1} id="about-title">
           Oi, I&apos;m Adi!
         </h1>
         <p className={styles.aboutDescriptor}>Boston, MA · Harvard GSD &apos;26 · Ex-fintech, AI, politics</p>
-        <nav className={styles.aboutLinks} aria-label="Contact Adi">
-          <a href="mailto:adria_meira@gsd.harvard.edu">E-mail</a>
-          <a href="https://www.linkedin.com/in/adriameira/" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-        </nav>
       </div>
       <div className={styles.aboutCopy}>
         <p>
@@ -281,7 +275,7 @@ export function AboutPanel() {
 export function AiPanel() {
   return (
     <section className={styles.dashed} aria-labelledby="ai-title">
-      <h2 className={styles.h2} id="ai-title">
+      <h2 className={`${styles.h2} ${styles.sectionTitle}`} id="ai-title">
         AI Experiments
       </h2>
       <p>Coming soon: prototypes and experiments built with AI.</p>
