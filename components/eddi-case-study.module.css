@@ -1,5 +1,5 @@
 .eddiPage {
-  --eddi-visual-radius: 24px;
+  --eddi-visual-radius: 8px;
 }
 
 .eddiPage .fullHeroLogo {
@@ -656,7 +656,7 @@
   min-height: 260px;
   margin: 40px auto 0;
   place-items: center;
-  border-radius: 24px;
+  border-radius: 8px;
   background: var(--portfolio-surface);
   overflow: hidden;
 }

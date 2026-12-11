@@ -255,7 +255,7 @@
   max-width: none !important;
 }
 
-.content :global(.portfolio-page) :is(img, video, figure, picture) {
+.content :global(.portfolio-page) :is(img, video, figure, picture, [class*="Visual"], [class*="visual"], [class*="Image"], [class*="Frame"]):not([class*="Grid"], [class*="Section"], [class*="Slider"]) {
   border-radius: 8px !important;
 }
 
@@ -515,6 +515,10 @@
 
 .content :global(.portfolio-page) main > section[class*="__hero"]:first-of-type {
   padding-bottom: 0 !important;
+}
+
+.content :global(.portfolio-page) main > section[class*="__hero"][aria-labelledby="eddi-title"] {
+  margin-top: -17px !important;
 }
 
 .content :global(.portfolio-page) main > section[class*="__overview"] {
