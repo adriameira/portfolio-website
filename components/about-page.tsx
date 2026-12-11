@@ -16,7 +16,7 @@ export const education: ResumeEntry[] = [
   {
     period: "May 2026",
     title: "Master in Design Studies",
-    organization: "Harvard University\nGraduate School of Design",
+    organization: "Harvard University Graduate School of Design",
   },
   {
     period: "May 2024",
@@ -25,7 +25,7 @@ export const education: ResumeEntry[] = [
   },
   {
     period: "Aug 2016 ",
-    title: "Bachelor of Arts, Communications &\nMedia Studies",
+    title: "Bachelor of Arts, Communications & Media Studies",
     organization: "Universidade Estadual de Campinas, Brazil",
   },
 ]
@@ -33,8 +33,8 @@ export const education: ResumeEntry[] = [
 export const workExperience: ResumeEntry[] = [
   {
     period: "2025 - Present",
-    title: "Research Assistant",
-    organization: "Harvard University\nGraduate School of Design",
+    title: "Research Assistant, UX & Information Design",
+    organization: "Harvard University Graduate School of Design",
   },
   {
     period: "2026",
@@ -104,16 +104,6 @@ export const trainings: ResumeEntry[] = [
     period: "2021",
     title: "Digital Accessibility",
     organization: "Mergo",
-  },
-  {
-    period: "2021",
-    title: "UX Lab",
-    organization: "Hyper Island",
-  },
-  {
-    period: "2021",
-    title: "Enterprise Design Thinking Practitioner",
-    organization: "IBM",
   },
 ]
 
