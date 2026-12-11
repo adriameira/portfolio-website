@@ -138,16 +138,8 @@
 }
 
 .iconButton svg {
-  width: 24px;
-  height: 24px;
-}
-
-.actions .iconButton:nth-child(2) svg {
-  transform: scaleY(1.5);
-}
-
-.actions .iconButton:nth-child(3) svg {
-  transform: scaleY(1.2);
+  width: 20px;
+  height: 20px;
 }
 
 .main {
