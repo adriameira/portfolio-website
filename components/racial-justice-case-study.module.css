@@ -2604,6 +2604,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.researchInsights:has(.researchLead) .researchSubsection {
+  margin-top: 20px;
+}
+
 .researchInsights .researchSubsection:first-of-type {
   width: min(100%, 760px);
   grid-template-columns: minmax(0, 1fr);
