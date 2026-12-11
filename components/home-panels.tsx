@@ -59,7 +59,7 @@ const civicRows = [
     image: "/civic-thumbnails/taiwan-governance.png",
     cropBottom: true,
     alt: "Illustration of colored speech bubbles flowing through a funnel into a document with a check mark",
-    title: "Researcching Participatory governance in Taiwan",
+    title: "Researching participatory governance in Taiwan",
     body: "Field research in Taiwan on how the Ministry of Digital Affairs brings citizens into policymaking. I interviewed government officials and mapped the ministry’s teams, its digital service standards, and the platforms where the public takes part.",
   },
   {
