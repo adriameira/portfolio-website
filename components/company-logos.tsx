@@ -12,7 +12,7 @@ const companyLogos: CompanyLogo[] = [
   { name: "City of Boston", src: "/logos/city-of-boston-white.png", className: styles.logoCityBoston },
   { name: "OKX", src: "/logos/okx.svg", className: styles.logoImage },
   { name: "Nike", src: "/logos/nike.svg?v=2", className: `${styles.logoImage} ${styles.logoNike}` },
-  { name: "United Nations", src: "/logos/united-nations.svg", className: `${styles.logoImage} ${styles.logoUn}` },
+  { name: "United Nations", src: "/logos/united-nations-white.png", className: `${styles.logoImage} ${styles.logoUn}` },
   { name: "Designlab", src: "/logos/designlab-white.png", className: styles.logoDesignlab },
 ]
 
