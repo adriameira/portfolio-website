@@ -682,10 +682,21 @@
 .logoGrid {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 16px;
+  gap: 12px 8px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.logoGrid {
+  align-items: center;
+}
+
+.logoDot {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  line-height: 1;
 }
 
 .logoCell {

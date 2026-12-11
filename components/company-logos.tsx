@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react"
+import { Fragment, type CSSProperties } from "react"
 import styles from "./site-shell.module.css"
 
 type Crop = { x: number; y: number; w: number; h: number }
@@ -56,14 +56,21 @@ export function LogoStrip() {
     <div className={styles.logoBlock}>
       <p className={styles.logoTag}>Teams I&apos;ve worked with</p>
       <ul className={styles.logoGrid}>
-        {companyLogos.map((company) => (
-          <li key={company.name} className={styles.logoCell} style={logoStyle(company)}>
-            <img
-              className={`${styles.logoArt} ${company.crop ? styles.logoCropped : ""} ${company.invert ? styles.logoImage : ""}`}
-              src={company.src}
-              alt={company.name}
-            />
-          </li>
+        {companyLogos.map((company, index) => (
+          <Fragment key={company.name}>
+            {index > 0 && (
+              <li className={styles.logoDot} aria-hidden="true">
+                &bull;
+              </li>
+            )}
+            <li className={styles.logoCell} style={logoStyle(company)}>
+              <img
+                className={`${styles.logoArt} ${company.crop ? styles.logoCropped : ""} ${company.invert ? styles.logoImage : ""}`}
+                src={company.src}
+                alt={company.name}
+              />
+            </li>
+          </Fragment>
         ))}
       </ul>
     </div>
