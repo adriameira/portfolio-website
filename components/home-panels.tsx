@@ -58,13 +58,13 @@ const civicRows = [
   {
     image: "/civic-thumbnails/taiwan-governance.png",
     alt: "Illustration of colored speech bubbles flowing through a funnel into a document with a check mark",
-    title: "Participatory governance in Taiwan",
+    title: "Researcching Participatory governance in Taiwan",
     body: "Field research in Taiwan on how the Ministry of Digital Affairs brings citizens into policymaking. I interviewed government officials and mapped the ministry’s teams, its digital service standards, and the platforms where the public takes part.",
   },
   {
     image: "/civic-thumbnails/aurora.png",
     alt: "Illustration of colored waves above a setting sun beside a map with location pins and a house",
-    title: "Support for immigrant survivors of DV",
+    title: "Amplifying support for immigrant survivors of DV",
     body: "Capstone, Harvard GSD. A Portuguese-language platform that maps Greater Boston’s existing support services, from emergency shelter to legal help, and explains how to reach them and what rights survivors have. Help exists, but language, fear and fragmented systems keep it out of reach.",
   },
   {
