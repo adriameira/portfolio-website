@@ -6,7 +6,7 @@
   --portfolio-ink: #ffffff;
   --portfolio-stone: #d4d4d4;
   --portfolio-surface: #1c1b1d;
-  --portfolio-accent: #8d0de4;
+  --portfolio-accent: #ffffff;
   --portfolio-hero-gradient: var(--portfolio-background);
   --portfolio-mark-background: var(--portfolio-ink);
   --portfolio-border: rgba(255, 255, 255, 0.16);
@@ -86,10 +86,35 @@
   text-transform: uppercase;
 }
 
+.heroChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: min(100%, var(--case-study-text-width));
+  margin: 0 0 24px;
+  padding: 0;
+  color: #8c8c91;
+  list-style: none;
+}
+
+.heroChip {
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 32px;
+  font-size: 12px !important;
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.4;
+}
+
+.heroChips + .heroTitle {
+  margin-top: 0;
+}
+
 .heroTitle {
   width: min(100%, var(--case-study-text-width));
   max-width: var(--case-study-text-width);
-  margin: 1.5rem 0 0.75rem;
+  margin: 24px 0 0.75rem;
   font-size: clamp(2rem, 2.2vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.06em;
@@ -175,8 +200,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  padding-top: 0;
-  padding-bottom: 0;
+  padding-block: 0 !important;
   object-fit: cover;
   border-radius: 24px;
 }
@@ -344,7 +368,7 @@
   flex-direction: column;
   align-items: center;
   padding: 60px var(--portfolio-gutter);
-  background: linear-gradient(135deg, #8d0de4 0%, #a526e8 45%, #6f13c7 100%);
+  background: #ffffff;
   color: var(--portfolio-background);
   text-align: center;
 }
@@ -362,7 +386,7 @@
 
 .overview .sectionHeading h2 {
   margin-bottom: 24px;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   text-align: center;
 }
 
@@ -386,6 +410,13 @@
 .overviewGrid > .overviewCard,
 .insightGrid > .insightCard {
   margin: 0;
+}
+
+.insightGrid {
+  width: min(100%, 720px) !important;
+  max-width: 720px !important;
+  margin-right: auto !important;
+  margin-left: 0 !important;
 }
 
 .overviewCard,
@@ -433,7 +464,7 @@
 
 .testingCard .cardHeading .cardLabel {
   border: 0;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   background: var(--button-primary);
 }
 
@@ -466,7 +497,7 @@
 .overviewCard .cardLabel,
 .insightCard .cardLabel {
   border: 0;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   background: var(--button-primary);
 }
 
@@ -775,7 +806,7 @@
   margin-bottom: 1rem;
   border: 1px solid var(--button-primary);
   border-radius: 0.75rem;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   background: var(--button-primary);
 }
 
@@ -908,7 +939,7 @@
 
 .decisionTabPanel .jobsTable th span {
   background: var(--button-primary);
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
 }
 
 .decisionTabPanel .jobsTable td,
@@ -1992,7 +2023,7 @@
   height: 0.65rem;
   flex: none;
   border-radius: 50%;
-  background: #8d0de4;
+  background: #ffffff;
 }
 
 .dashboardUser {
@@ -2014,7 +2045,7 @@
 
 .dashboardKicker {
   margin: 0 0 0.3rem;
-  color: #8d0de4;
+  color: #ffffff;
   font-family: var(--portfolio-label-font);
   font-size: 0.65rem;
   font-weight: 700;
@@ -2050,7 +2081,7 @@
 
 .metricValue {
   margin: 0;
-  color: #8d0de4;
+  color: #ffffff;
   font-size: clamp(1.15rem, 2.2vw, 1.8rem);
   font-weight: 700;
   letter-spacing: -0.045em;
@@ -2150,7 +2181,7 @@
 }
 
 .dashboardModule > span:last-child {
-  color: #8d0de4;
+  color: #ffffff;
 }
 
 .dashboardCompact {
@@ -2396,8 +2427,23 @@
 }
 
 .caseStudyPage .hero[aria-labelledby="ai-agent-title"] .heroTitle,
-.caseStudyPage .hero[aria-labelledby="okx-title"] .heroTitle {
+.caseStudyPage .hero[aria-labelledby="okx-title"] .heroTitle,
+.caseStudyPage .hero[aria-labelledby="eddi-title"] .heroTitle {
   font-size: 48px !important;
+}
+
+.caseStudyPage .hero[aria-labelledby="eddi-title"] .heroTitle {
+  text-wrap: wrap;
+  margin-top: 0 !important;
+}
+
+.caseStudyPage .hero[aria-labelledby="eddi-title"] {
+  margin-top: -17px !important;
+  padding-top: 0 !important;
+}
+
+.caseStudyPage .hero .heroIntro {
+  display: none !important;
 }
 
 .caseStudyPage :is(h4, h5, h6) {
@@ -2427,7 +2473,7 @@
 
 .caseStudyPage .overviewCard .cardLabel {
   border: 0;
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   background: var(--button-primary);
 }
 
@@ -2548,55 +2594,83 @@
 
 .researchInsights .researchVisuals:has(.interviewInsightGrid),
 .researchInsights .researchSubsectionReverse .researchVisuals:has(.benchmarkGrid) {
-  width: 320px;
+  width: 100%;
   max-width: 100%;
 }
 
 .researchInsights .researchVisuals .interviewInsightGrid {
   width: 100%;
   max-width: 100%;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.researchInsights:has(.researchLead) .researchSubsection {
+  margin-top: 20px;
 }
 
 .researchInsights .researchSubsection:first-of-type {
   width: min(100%, 760px);
-  grid-template-columns: minmax(0, 360px) 320px;
-  justify-content: center;
-  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  justify-items: stretch;
+  gap: 1.5rem;
   margin-bottom: 0;
   min-height: 0;
 }
 
-.researchInsights .researchSubsection:first-of-type > .researchCopy {
+.researchInsights .researchSubsection:first-of-type > .researchCopy,
+.researchInsights .researchSubsectionReverse .researchCopy {
   width: 100%;
-  text-align: center;
+  align-self: start;
+  align-items: flex-start;
+  text-align: left !important;
 }
 
-.researchInsights .researchSubsection:first-of-type > .researchCopy > .researchSubheading {
-  text-align: left;
+.researchInsights .researchSubsection:first-of-type > .researchCopy > .researchSubheading,
+.researchInsights .researchSubsection:first-of-type > .researchCopy > p,
+.researchInsights .researchSubsectionReverse .researchCopy > .researchSubheading,
+.researchInsights .researchSubsectionReverse .researchCopy > p {
+  width: 100%;
+  text-align: left !important;
 }
 
 .researchInsights .researchSubsectionReverse {
   width: min(100%, 760px);
-  grid-template-columns: 320px minmax(0, 360px);
-  justify-content: center;
-}
-
-.researchInsights .researchSubsectionReverse .researchCopy {
-  width: 100%;
-  align-self: center;
-  text-align: center;
-}
-
-.researchInsights .researchSubsectionReverse .researchCopy > .researchSubheading {
-  text-align: left;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  justify-content: stretch;
+  gap: 1.5rem;
 }
 
 .researchInsights .researchVisuals .benchmarkGrid {
-  width: 320px;
+  width: 100%;
   max-width: 100%;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: start;
+}
+
+.researchInsights .researchVisuals .benchmarkGrid .insightCard {
+  background: var(--portfolio-surface);
+  color: var(--portfolio-ink);
+}
+
+.researchInsights .researchVisuals .benchmarkGrid .insightCard :is(h3, p) {
+  color: var(--portfolio-ink);
+}
+
+.researchInsights .researchVisuals .benchmarkGrid .insightCard .cardLabel,
+.researchInsights .researchVisuals .interviewInsightGrid .insightCard .cardLabel {
+  color: var(--portfolio-ink);
+  background: transparent;
+}
+
+.researchInsights .researchVisuals .interviewInsightGrid .insightCard {
+  background: var(--portfolio-surface);
+  color: var(--portfolio-ink);
+}
+
+.researchInsights .researchVisuals .interviewInsightGrid .insightCard :is(h3, p) {
+  color: var(--portfolio-ink);
 }
 
 .researchInsights .researchVisuals .insightCard {
@@ -2617,7 +2691,7 @@
 
 .trustConditions {
   width: min(100%, 720px);
-  margin: clamp(2.5rem, 5vw, 4.5rem) auto 0;
+  margin: 0 auto;
   text-align: center;
 }
 
@@ -2664,7 +2738,7 @@
 }
 
 .trustCard > h4 {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
@@ -2697,14 +2771,16 @@
     grid-row: 2;
   }
 
-  .trustGrid {
+  .trustGrid,
+  .problemLayers {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
   .researchInsights .researchVisuals .insightGrid,
-  .trustGrid {
+  .trustGrid,
+  .problemLayers {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2794,7 +2870,7 @@
 }
 
 .caseStudyPage .storySummary {
-  color: #341434;
+  color: #141314;
 }
 
 .caseStudyPage .storySummary .eyebrow,
@@ -2891,7 +2967,7 @@
   min-height: 28rem;
   overflow: hidden;
   padding: 3.5rem 1rem 3rem;
-  color: #8d0de4;
+  color: #ffffff;
   background: #ffffff;
   font-family: var(--portfolio-label-font);
   font-size: clamp(0.68rem, 1vw, 0.9rem);
@@ -2902,8 +2978,8 @@
 .priorityAxis {
   position: absolute;
   inset: 4.3rem 1.5rem 3rem;
-  border-top: 3px solid #8d0de4;
-  border-left: 3px solid #8d0de4;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
 }
 
 .priorityAxis::before,
@@ -2912,8 +2988,8 @@
   content: "";
   width: 0.75rem;
   height: 0.75rem;
-  border-top: 3px solid #8d0de4;
-  border-left: 3px solid #8d0de4;
+  border-top: 3px solid #ffffff;
+  border-left: 3px solid #ffffff;
 }
 
 .priorityAxis::before {
@@ -2952,7 +3028,7 @@
   top: 3.35rem;
   padding: 0.75rem 1rem;
   color: #090909;
-  background: #8d0de4;
+  background: #ffffff;
   font-size: clamp(0.75rem, 1.35vw, 1rem);
   text-transform: uppercase;
 }
@@ -2967,7 +3043,7 @@
 .priorityItemsInternal span,
 .priorityOutcomes span {
   padding: 0.6rem 0.8rem;
-  border: 3px solid #8d0de4;
+  border: 3px solid #ffffff;
   border-radius: 0.8rem;
   background: #ffffff;
   white-space: nowrap;
@@ -2988,7 +3064,7 @@
 .priorityConnectors i {
   display: block;
   height: 3px;
-  background: #8d0de4;
+  background: #ffffff;
   transform-origin: left center;
 }
 
@@ -3008,7 +3084,7 @@
 }
 
 .caseStudyPage .storySummary {
-  color: #341434;
+  color: #141314;
 }
 
 .caseStudyPage .storySummary .storyLead,
@@ -3508,3 +3584,339 @@
   line-height: 1.4;
 }
 
+
+.resultsGrid.aiAgentResultsGrid {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.resultsGrid.aiAgentResultsGrid article {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.aiAgentResultsGrid + .prototypeFrame {
+  container-type: inline-size;
+}
+
+.aiAgentResultsGrid + .prototypeFrame iframe {
+  width: 1280px;
+  height: 1048px;
+  transform: scale(calc(100cqw / 1280px));
+  transform-origin: top left;
+}
+
+
+.trustGrid .trustIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--portfolio-accent);
+}
+
+.trustGrid .trustIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.problemLayers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  width: min(100%, 720px);
+  margin: 12px auto 0;
+  text-align: left;
+}
+
+.problemCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start !important;
+  gap: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.problemIcon {
+  flex: none;
+  color: var(--portfolio-accent);
+}
+
+.problemCard > h3 {
+  width: 100%;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.problemCard > p {
+  margin: 0;
+  color: var(--portfolio-stone);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.annotatedInsight {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  margin: 1.5rem 0 0;
+}
+
+.annotatedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--portfolio-accent);
+  border-radius: 1.25rem;
+  text-align: left;
+}
+
+.annotatedCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.annotatedCardHeader h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.annotatedRisk {
+  padding: 4px 12px;
+  border: 1px solid var(--portfolio-accent);
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.annotatedBlock,
+.annotatedRow {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.annotatedBlock > .annotationMarker,
+.annotatedRow > .annotationMarker {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.annotatedBlock p,
+.annotatedBlock ul {
+  margin: 0;
+}
+
+.annotatedKicker {
+  margin-bottom: 4px !important;
+  color: var(--portfolio-stone);
+  font-size: 0.75rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.annotatedQuote {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.annotatedBlock ul {
+  padding-left: 1.1rem;
+  color: var(--portfolio-stone);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.annotatedRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.annotatedRow > .annotationMarker {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.annotatedPill {
+  padding: 2px 10px;
+  border: 1px solid var(--portfolio-accent);
+  border-radius: 40px;
+  font-size: 0.75rem;
+}
+
+.annotatedThumbs {
+  display: inline-flex;
+  gap: 12px;
+}
+
+.annotationMarker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--portfolio-accent);
+  color: var(--portfolio-background);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.annotatedInsight .annotatedCardHeader h3 {
+  margin: 0;
+  text-align: left;
+}
+
+.annotatedBlock ul {
+  list-style: disc;
+}
+
+.annotatedLegend {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.annotatedLegend li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.annotatedLegendText {
+  flex: 1 1 14rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.annotatedSlide {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 0;
+  padding: 1.25rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--portfolio-surface);
+  text-align: left;
+}
+
+.annotatedSlideHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.annotatedSlideTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.annotatedSlideTitle svg {
+  flex: none;
+  color: var(--portfolio-accent);
+}
+
+.annotatedSlideTitle h3 {
+  margin: 0 !important;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-align: left;
+}
+
+.annotatedSlideHeader .annotatedTag {
+  flex: none;
+  margin-left: auto;
+  text-align: right;
+}
+
+figure.annotatedInsight .annotatedSlide > p.annotatedSlideText {
+  width: calc(100% - 1.75rem) !important;
+  max-width: none !important;
+  margin: 0 0 0 1.75rem !important;
+  padding: 0;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.annotatedDots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.annotatedDot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid var(--portfolio-accent);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.annotatedDot[data-active="true"] {
+  background: var(--portfolio-accent);
+}
+
+.annotatedTag {
+  padding: 2px 10px;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 40px;
+  color: var(--portfolio-stone);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.caseStudyPage :is(h2, h3) {
+  text-wrap: pretty !important;
+}
+
+.caseStudyPage :global(#problem-title),
+.caseStudyPage :global(#trust-title) {
+  font-size: 36px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.065em !important;
+}
+
+.caseStudyPage :global(#problem-title) {
+  width: 100%;
+  max-width: none;
+  margin: 0 !important;
+  text-align: left;
+}

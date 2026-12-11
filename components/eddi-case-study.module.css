@@ -1,5 +1,5 @@
 .eddiPage {
-  --eddi-visual-radius: 24px;
+  --eddi-visual-radius: 8px;
 }
 
 .eddiPage .fullHeroLogo {
@@ -12,6 +12,11 @@
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   border-radius: 24px;
+}
+
+.contextMedia {
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 .contextCaption {
@@ -284,7 +289,7 @@
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   border: 1px solid var(--portfolio-border);
-  border-radius: 24px;
+  border-radius: 8px;
   box-sizing: border-box;
   object-fit: cover;
 }
@@ -391,7 +396,7 @@
 
 .userFlowSection .userFlowFigure .userFlowScroller > .userFlowImage {
   display: block;
-  width: 800px !important;
+  width: 720px !important;
   max-width: none !important;
   height: auto;
   padding: 0 !important;
@@ -416,14 +421,18 @@
 }
 
 .framingSection .goalGrid {
-  transform: scale(0.7);
-  transform-origin: top center;
-  margin-bottom: -30%;
+  width: 100%;
+  margin-bottom: 0;
 }
 
-.framingSection > div:nth-child(2) {
-  height: 622px;
-  padding-bottom: 110px;
+.framingSection .goalGrid article {
+  min-height: 0;
+  padding: 2rem;
+}
+
+.framingSection .goalGrid h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.25rem;
 }
 
 .framingSection > div:nth-child(2) > p {
@@ -450,13 +459,28 @@
 
 .goalIcon {
   display: grid;
-  width: 4.4rem;
-  height: 4.4rem;
+  width: 24px;
+  height: 24px;
   flex: none;
   place-items: center;
-  border-radius: 50%;
-  background: var(--portfolio-accent);
-  color: var(--portfolio-ink);
+  background: transparent;
+  color: #fff;
+}
+
+.goalIcon svg {
+  fill: none;
+}
+
+.goalGrid article,
+.goalGrid h3,
+.goalGrid p {
+  text-align: left;
+}
+
+.goalGrid h3 {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  padding-left: 0;
 }
 
 .iterationHeading > span {
@@ -485,7 +509,7 @@
 .framingSection .goalGrid > article > p {
   margin: 0;
   color: var(--portfolio-stone);
-  font-size: 18px !important;
+  font-size: 16px !important;
   line-height: 1.55;
 }
 
@@ -496,14 +520,14 @@
 }
 
 .iterationTabs {
-  width: min(100%, var(--case-study-visual-width, 880px));
+  width: min(100%, 720px);
   margin-top: 1.5rem;
   text-align: left;
 }
 
 .iterationTabList {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.5rem;
   border-bottom: 1px solid var(--portfolio-border);
 }
@@ -530,7 +554,7 @@
 
 .iterationPanel {
   padding: 1.5rem 0;
-  text-align: center;
+  text-align: left;
 }
 
 .iterationTitle {
@@ -539,7 +563,7 @@
 
 .iterationCopy {
   max-width: 720px;
-  margin: 0 auto;
+  margin: 0;
   color: var(--portfolio-stone);
   line-height: 1.6;
 }
@@ -548,9 +572,9 @@
 .iterationTabs .iterationScreenImage {
   display: block;
   width: 100%;
-  max-width: none !important;
+  max-width: 720px !important;
   height: auto;
-  margin: 30px auto 0;
+  margin: 30px 0 0;
   padding: 0 !important;
   border-radius: 24px;
   filter: grayscale(1);
@@ -631,20 +655,20 @@
   min-height: 260px;
   margin: 40px auto 0;
   place-items: center;
-  border-radius: 24px;
+  border-radius: 8px;
   background: var(--portfolio-surface);
   overflow: hidden;
 }
 
 .resultMetric {
   display: flex;
-  width: min(100%, var(--case-study-visual-width, 880px));
+  width: min(100%, 720px);
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 7px;
-  margin: 40px auto 0;
+  margin: 40px 0 0;
   padding: 0;
-  text-align: center;
+  text-align: left;
 }
 
 .resultMetric strong {
@@ -655,10 +679,17 @@
   line-height: 0.9;
 }
 
+.resultMetric strong span {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
 .resultMetric span {
-  width: 377px;
+  width: auto;
   max-width: none;
-  white-space: nowrap;
+  white-space: normal;
   font-size: 16px;
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -739,7 +770,7 @@
   }
 
   .userFlowSection .userFlowFigure .userFlowScroller > .userFlowImage {
-    width: 800px !important;
+    width: 720px !important;
   }
 
   .researchSlider {
@@ -798,3 +829,200 @@
     flex-direction: column;
   }
 }
+
+.goalCarousel {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 1.5rem;
+}
+
+.framingSection .goalGrid {
+  display: flex;
+  margin-top: 0;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.framingSection .goalGrid::-webkit-scrollbar {
+  display: none;
+}
+
+.framingSection .goalGrid:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.goalDots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.goalDot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: opacity 0.2s ease;
+}
+
+.goalDot[data-active="true"] {
+  opacity: 1;
+}
+
+.goalDot:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.framingSection .goalGrid > article {
+  display: grid;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  min-height: 0;
+  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 16px;
+  border: 1px solid #fff !important;
+  border-radius: 8px;
+}
+
+.framingSection .goalGrid > article > .goalIcon {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.framingSection .goalGrid > article > h3 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 !important;
+}
+
+.framingSection .goalGrid > article > p {
+  grid-column: 2;
+  grid-row: 2;
+  width: auto;
+  max-width: 100%;
+  margin: 0 !important;
+  }
+
+.framingSection .goalGrid > article:first-child {
+  border: 0 !important;
+  background: var(--portfolio-surface);
+  }
+
+.insightTrack {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.insightTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.insightTrack:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.insightSlide {
+  display: flex;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  scroll-snap-align: start;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--portfolio-background);
+  color: #fff;
+}
+
+.insightHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.insightHeading h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.insightLabel {
+  flex: none;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.insightCopy {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--portfolio-stone);
+  }
+
+.insightTrack .insightSlide {
+  align-items: stretch;
+  text-align: left;
+}
+
+.insightTrack .insightHeading {
+  width: 100%;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.insightTrack .insightLabel {
+  order: -1;
+  align-self: flex-start;
+}
+
+.insightTrack .insightHeading h3,
+.insightTrack .insightCopy {
+  text-align: left;
+}
+
+:global(.portfolio-page) .insightTrack .insightSlide .insightHeading h3,
+:global(.portfolio-page) .insightTrack .insightSlide .insightCopy {
+  margin-inline: 0 !important;
+  max-width: none !important;
+}
+
+:global(.portfolio-page) .insightTrack .insightSlide .insightLabel {
+  margin-inline: 0 !important;
+  padding: 4px 12px;
+  border: 1px solid #fff;
+  border-radius: 40px;
+  font-size: 12px;
+  text-align: right;
+  }

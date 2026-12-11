@@ -2,7 +2,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { Mail } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import {
   OkxBrazilSection,
   OkxCollaborationSection,
@@ -11,38 +10,36 @@ import {
   OkxResearchSection,
   OkxResultsSection,
 } from "./okx-case-study-sections"
+import { ToolLogos } from "./tool-logos"
 import styles from "./racial-justice-case-study.module.css"
 import okxStyles from "./okx-case-study.module.css"
 
 const projectDetails = [
-  { label: "Role", value: "Product Designer " },
+  { label: "Role", value: "Product Designer " },
+  { label: "Tools", value: <ToolLogos tools={["Figma"]} /> },
   {
     label: "Team",
-    value: "Me & 1 content designer & 2 PMs & 8 engineers",
+    value: "01 Content Designer, 02 PMs, 08 Engineers",
   },
-  {
-    label: "Scope",
-    value:
-      "Problem reframing, baseline audit, market analysis, flows, prototyping, cross-team pattern alignment, localization, stakeholder alignment, and success metrics",
-  },
-  { label: "Tools", value: "Figma" },
 ]
 
-
 const contributions = [
-  "Led Deposit design from problem framing and baseline audit through flows, localization, and launch QA.",
-  "Rewrote the product brief with the PM around market expansion, Okcoin migration, competitive parity, and the user’s path to buying crypto.",
-  "Designed and localized the deposit and withdrawal experience for global markets and Brazil’s Pix system.",
-  "Aligned patterns with Buy, Sell, and Withdraw designers and worked closely with content, product, and engineering.",
-  "Defined engagement, retention, and task-effectiveness measures and connected them to business ROI.",
+  "Rewrote the PRD's problem statement with the PM, adding the business and user outcomes it was missing.",
+  "Designed one modular deposit template that adapts to each country's currency, payment method and bank-detail conventions.",
+  "Set up and ran the convergence process that aligned four designers.",
+  "Won an honest closing screen the MVP didn't strictly require, to reduce drop-off at the step OKX can't control: the bank transfer.",
+  {
+    lead: "Made the case for Brazil's Pix MVP against two competing positions.",
+    continuation: " using QR expiry, a market analysis of ID-mismatch fees, and same-phone scanning friction.",
+  },
 ]
 
 export function OkxCaseStudy() {
   return (
     <div className={`portfolio-page ${styles.caseStudyPage}`}>
       <header className="portfolio-header">
-        <Link className="wordmark" href="/" aria-label="Adi Meira, home">
-          ADI MEIRA
+        <Link className="wordmark" href="/" aria-label="Adria Meira, home">
+          ADRIA MEIRA
         </Link>
         <nav className="portfolio-nav" aria-label="About, CV and contact navigation">
           <a className="portfolio-nav-about" href="/about">ABOUT</a>
@@ -52,16 +49,13 @@ export function OkxCaseStudy() {
       </header>
       <main className={styles.caseStudyMain} id="top">
         <section className={styles.hero} data-appear aria-labelledby="okx-title">
-          <Image
-            className={styles.heroLogo}
-            src="/logos/okx.svg"
-            alt="OKX logo"
-            width={72}
-            height={38}
-            priority
-          />
+      <ul className={styles.heroChips} aria-label="Project themes">
+        {["FINTECH", "END-TO-END OWNERSHIP", "LOCALIZATION", "DESIGN SYSTEMS"].map((chip) => (
+          <li key={chip} className={styles.heroChip}>{chip}</li>
+        ))}
+      </ul>
       <h1 className={styles.heroTitle} id="okx-title">
-            One deposit flow, four currencies, $7M+ in revenue
+            One flow, four currencies, $7M+ deposited
           </h1>
       <div className={styles.heroIntro}>
         <p>
@@ -72,20 +66,6 @@ export function OkxCaseStudy() {
           users who were about to lose the exchange they knew.
         </p>
       </div>
-          <div className={styles.heroDashboard}>
-            <video
-              className={okxStyles.heroVideo}
-              aria-label="Preview of the OKX fiat deposit flow"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            >
-              <source src="/case-studies/okx/okx_video.mp4" type="video/mp4" />
-              Your browser does not support this video format.
-            </video>
-          </div>
         </section>
 
         <section className={styles.overview} data-appear aria-labelledby="overview-title">
@@ -94,36 +74,37 @@ export function OkxCaseStudy() {
           </div>
           <div className={styles.story}>
             <div className={styles.storySummary}>
-              <p className={styles.eyebrow}>The story</p>
+              <p className={styles.eyebrow}>Overview</p>
               <h2>I designed OKX’s fiat deposit experience from scratch.</h2>
               <p className={styles.storyLead}>
-                One modular template launched USD, GBP, and EUR transfers, then
-                Brazil’s Pix. The hardest problems weren’t on the screen. The
-                flow ended inside a bank app we didn’t control. Four designers
-                had to make four money flows feel like one. And in Brazil,
-                Product, Global Management, and I each wanted a different MVP. In
-                its first three months, Brazil alone saw $7M+ deposited.
+                I designed OKX&apos;s fiat deposit experience from scratch. It launched bank transfers in USD, GBP and EUR on one modular template, then Brazil&apos;s Pix. The template turned each new market from a custom build into a configuration.
               </p>
-              <details className={styles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={styles.contributionToggle} aria-hidden="true" />
-                </summary>
+              <div data-project-frame>
+              <dl className={styles.projectMeta}>
+                {projectDetails.map((detail) => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className={styles.contributions}>
+                <h3>My contributions</h3>
                 <ul>
-                  {contributions.map((contribution) => (
-                    <li key={contribution}>{contribution}</li>
-                  ))}
+                  {contributions.map((contribution) =>
+                    typeof contribution === "string" ? (
+                      <li key={contribution}>{contribution}</li>
+                    ) : (
+                      <li key={contribution.lead}>
+                        <p>{contribution.lead}</p>
+                        {contribution.continuation}
+                      </li>
+                    ),
+                  )}
                 </ul>
-              </details>
+              </div>
+              </div>
             </div>
-            <dl className={styles.projectMeta}>
-              {projectDetails.map((detail) => (
-                <div key={detail.label}>
-                  <dt>{detail.label}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
         </section>
@@ -135,11 +116,6 @@ export function OkxCaseStudy() {
         <OkxHandoffSection />
         <OkxBrazilSection />
         <OkxResultsSection />
-
-        <NextCaseStudy
-          href="/case-studies/racial-justice"
-          title="Five hours of charting, now five seconds"
-        />
       </main>
 
       <footer className="contact-section" id="contact" aria-label="Contact and social links">
@@ -155,7 +131,7 @@ export function OkxCaseStudy() {
             <a
               href="https://www.linkedin.com/in/adriameira"
               className="contact-social-link"
-              aria-label="Adi Meira on LinkedIn"
+              aria-label="Adria Meira on LinkedIn"
               target="_blank"
               rel="noreferrer"
             >

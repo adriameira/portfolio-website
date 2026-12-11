@@ -216,7 +216,7 @@
   z-index: 1;
   content: "";
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(141, 13, 228, 0.12), rgba(141, 13, 228, 0.2));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.1));
   mix-blend-mode: soft-light;
 }
 

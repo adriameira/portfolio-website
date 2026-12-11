@@ -27,11 +27,21 @@
 .requirementColumn {
   position: relative;
   min-width: 0;
-  padding: 1.5rem;
+  padding: 1.5rem 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--portfolio-ink);
+}
+
+.requirementColumn:nth-child(2),
+.requirementColumn:nth-child(4) {
+  padding-left: 1.5rem;
+}
+
+.requirementColumn:nth-child(1),
+.requirementColumn:nth-child(3) {
+  padding-right: 1.5rem;
 }
 
 .requirementColumn:nth-child(odd)::after {
@@ -56,14 +66,14 @@
 
 .requirementIcon {
   display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 24px;
+  height: 24px;
   place-items: center;
   margin-bottom: 1.25rem;
   border: 0;
-  border-radius: 999px;
-  background: var(--button-primary);
-  color: var(--foreground);
+  border-radius: 0;
+  background: transparent;
+  color: var(--portfolio-ink);
 }
 
 .centeredHeading {
@@ -162,16 +172,40 @@
   text-align: left;
 }
 
+.framingHeading {
+  margin-top: 0;
+}
+
 .stakeholderGrid {
   display: grid;
   width: min(100%, var(--case-study-visual-width));
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-  margin: 1.25rem auto 0;
+  margin: 0 auto;
 }
 
 .stakeholderGridFirst {
   padding-top: 0;
+}
+
+.stakeholderColumn {
+  min-width: 0;
+  text-align: left;
+}
+
+.stakeholderColumn h4 {
+  margin: 0 0 0.5rem;
+  color: var(--portfolio-ink);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.stakeholderColumn p {
+  margin: 0;
+  color: var(--portfolio-stone);
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .argumentIntro {
@@ -218,8 +252,8 @@
   padding: 0.35rem 0.65rem;
   border: 0;
   border-radius: 999px;
-  background: #8d0de4;
-  color: #ffffff;
+  background: #ffffff;
+  color: #000000;
   font-size: 0.7rem;
   line-height: 1.3;
   text-align: center;
@@ -242,9 +276,9 @@
   --localization-icon-background: var(--button-primary);
 
   width: 100%;
-  margin: 1.5rem 0 0;
-  padding: clamp(1.5rem, 3.5vw, 2.5rem);
-  background: var(--background);
+  margin: 0;
+  padding: 20px 0;
+  background: transparent;
   text-align: left;
 }
 
@@ -254,18 +288,72 @@
   gap: 2.5rem 1.5rem;
 }
 
+.localizationSlider {
+  min-width: 0;
+}
+
+.localizationSlide {
+  min-height: 12rem;
+}
+
+.localizationSlideFitContent {
+  min-height: 0;
+}
+
+.localizationSliderControls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.localizationSliderControlsAtStart {
+  justify-content: center;
+}
+
+.localizationSliderDot:focus-visible {
+  outline: 2px solid var(--portfolio-ink);
+  outline-offset: 3px;
+}
+
+.localizationSliderDots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.localizationSliderDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--localization-copy);
+  cursor: pointer;
+}
+
+.localizationSliderDot[aria-current="true"] {
+  background: var(--localization-title);
+  transform: scale(1.25);
+}
+
 .localizationCard {
   display: flex;
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
-  padding: 0;
+  padding: 1.5rem;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: var(--portfolio-surface);
   color: var(--localization-title);
   text-align: left;
+}
+
+.localizationTextCard {
+  border-radius: 0.5rem;
 }
 
 .localizationIcon {
@@ -284,13 +372,16 @@
 }
 
 .localizationArguments .localizationIcon {
-  width: 38.4px;
-  height: 38.4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--portfolio-ink);
 }
 
 .localizationArguments .localizationIcon svg {
-  width: 28.8px;
-  height: 28.8px;
+  width: 24px;
+  height: 24px;
 }
 
 .localizationTeamLabel {
@@ -299,7 +390,7 @@
   padding: 0.35rem 0.6rem;
   border-radius: 999px;
   background: var(--button-primary);
-  color: var(--button-primary-foreground);
+  color: var(--button-primary-text);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -333,6 +424,14 @@
   text-align: center;
 }
 
+.localizationOutcome {
+  margin-top: 2rem !important;
+  color: var(--portfolio-ink) !important;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem) !important;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
 .decisionCallout {
   width: min(100%, var(--case-study-visual-width));
   margin: 2rem auto 0;
@@ -359,9 +458,9 @@
 .metricsGrid {
   display: flex;
   flex-direction: row;
-  gap: 43px;
+  gap: 0;
   margin-top: 0;
-  text-align: center;
+  text-align: left;
 }
 
 .metricCard {
@@ -370,9 +469,10 @@
   min-height: 9rem;
   flex: 1 1 0;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  background: var(--portfolio-surface);
+  background: transparent;
+  text-align: left;
 }
 
 .metricsGrid .metricValue {
@@ -404,8 +504,18 @@
 }
 
 .deckFigure {
-  background: var(--portfolio-surface);
-  }
+  background: transparent;
+}
+
+.deckFigure figcaption,
+.journeyFrame figcaption,
+.collaborationCaption {
+  padding-left: 0 !important;
+}
+
+.deckFigure figcaption {
+  text-align: center;
+}
 
 .deckFigure .mediaCaption {
   padding-top: 0;
@@ -419,7 +529,8 @@
   display: block;
   width: 100%;
   height: auto;
-  padding-top: 30px;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
   object-fit: contain;
 }
 
@@ -477,7 +588,7 @@
   display: block;
   width: 100%;
   height: auto;
-  padding-bottom: 16px !important;
+  padding-bottom: 0 !important;
 }
 
 .collaborationImage {
@@ -490,7 +601,7 @@
 }
 
 .collaborationWorkshopCaption {
-  padding-top: 16px !important;
+  padding-top: 0 !important;
   padding-bottom: 0 !important;
 }
 
@@ -524,7 +635,7 @@
 
 @media (max-width: 720px) {
   .localizationPanel {
-    padding: 1.5rem 1.25rem;
+    padding: 20px 0;
   }
 
   .localizationRows {
@@ -548,13 +659,15 @@
 }
 
 .localizationArguments .localizationIcon {
-  width: 38.4px;
-  height: 38.4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: transparent;
 }
 
 .localizationArguments .localizationIcon svg {
-  width: 28.8px;
-  height: 28.8px;
+  width: 24px;
+  height: 24px;
 }
 
 .localizationContent h3 {

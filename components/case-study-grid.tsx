@@ -19,7 +19,7 @@ const caseStudies: CaseStudy[] = [
     organization: "\nEddi",
     organizationLogo: "/logos/eddi-mark.svg",
     position: "Senior Product Designer",
-    title: "40% fewer steps from AI match to submission",
+    title: "Turning AI matches into applications, with 40% fewer steps",
     description: "Redesigned an AI grant matching and built the company's first design system along the way.",
     href: "/case-studies/eddi",
     thumbnail: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
@@ -43,7 +43,7 @@ const caseStudies: CaseStudy[] = [
     organization: "OKX",
     organizationLogo: "/logos/okx.svg",
     position: "Product Designer",
-    title: "One deposit flow, four currencies, $7M+ in revenue",
+    title: "One flow, four currencies, $7M+ deposited",
     description:
       "Designed a single, modular deposit flow that launched bank transfers in USD, GBP, EUR, and BRL.",
     href: "/case-studies/okx",

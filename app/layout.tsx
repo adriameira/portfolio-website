@@ -24,7 +24,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://a-meira.com'),
-  title: 'Adria Meira – Senior Product Designer | Fintech & AI Products | Boston',
+  title: "Adria Meira – Senior Product Designer",
   description:
     'Adria Meira is a Senior Product Designer in Boston specializing in fintech, AI and compliance UX. Ex-OKX, Harvard GSD. Case studies in KYC, AI agents and design systems.',
   keywords: ['Adria Meira', 'Senior Product Designer', 'fintech', 'AI', 'compliance UX', 'Boston'],
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
     apple: '/apple-icon.png',
   },
   openGraph: {
-    title: 'Adria Meira – Senior Product Designer | Fintech & AI Products | Boston',
+    title: "Adria Meira – Senior Product Designer",
     description:
       'Adria Meira is a Senior Product Designer in Boston specializing in fintech, AI and compliance UX. Ex-OKX, Harvard GSD. Case studies in KYC, AI agents and design systems.',
     siteName: 'Adria Meira',
     url: 'https://a-meira.com',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og/home.png',
         width: 1200,
         height: 630,
         alt: 'Adria Meira, Senior Product Designer in fintech and AI',
@@ -63,10 +63,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Adria Meira – Senior Product Designer | Fintech & AI Products | Boston',
+    title: "Adria Meira – Senior Product Designer",
     description:
       'Adria Meira is a Senior Product Designer in Boston specializing in fintech, AI and compliance UX. Ex-OKX, Harvard GSD. Case studies in KYC, AI agents and design systems.',
-    images: ['/og-image.png'],
+    images: ['/og/home.png'],
   },
 }
 
@@ -74,7 +74,7 @@ const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Adria Meira',
-  alternateName: 'Adi Meira',
+  alternateName: 'Adria Meira',
   jobTitle: 'Senior Product Designer',
   url: 'https://a-meira.com',
   address: {

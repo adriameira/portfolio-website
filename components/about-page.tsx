@@ -16,7 +16,7 @@ export const education: ResumeEntry[] = [
   {
     period: "May 2026",
     title: "Master in Design Studies",
-    organization: "Harvard University\nGraduate School of Design",
+    organization: "Harvard University Graduate School of Design",
   },
   {
     period: "May 2024",
@@ -25,7 +25,7 @@ export const education: ResumeEntry[] = [
   },
   {
     period: "Aug 2016 ",
-    title: "Bachelor of Arts, Communications &\nMedia Studies",
+    title: "Bachelor of Arts, Communications & Media Studies",
     organization: "Universidade Estadual de Campinas, Brazil",
   },
 ]
@@ -33,8 +33,8 @@ export const education: ResumeEntry[] = [
 export const workExperience: ResumeEntry[] = [
   {
     period: "2025 - Present",
-    title: "Research Assistant",
-    organization: "Harvard University\nGraduate School of Design",
+    title: "Research Assistant, UX & Information Design",
+    organization: "Harvard University Graduate School of Design",
   },
   {
     period: "2026",
@@ -104,16 +104,6 @@ export const trainings: ResumeEntry[] = [
     period: "2021",
     title: "Digital Accessibility",
     organization: "Mergo",
-  },
-  {
-    period: "2021",
-    title: "UX Lab",
-    organization: "Hyper Island",
-  },
-  {
-    period: "2021",
-    title: "Enterprise Design Thinking Practitioner",
-    organization: "IBM",
   },
 ]
 
@@ -209,8 +199,8 @@ export function AboutPage() {
   return (
     <div className={`portfolio-page ${styles.page}`}>
       <header className="portfolio-header">
-        <Link className="wordmark" href="/" aria-label="Adi Meira, home">
-          ADI MEIRA
+        <Link className="wordmark" href="/" aria-label="Adria Meira, home">
+          ADRIA MEIRA
         </Link>
         <nav className="portfolio-nav" aria-label="About, CV and contact navigation">
           <a className="portfolio-nav-about" href="/about" aria-current="page">ABOUT</a>
@@ -226,8 +216,8 @@ export function AboutPage() {
               Boston, MA<br />Harvard GSD &apos;26 · Ex-fintech, AI, politics
             </p>
             <div className={styles.introTitleColumn}>
-              <h1 id="about-title">Oi, I&apos;m Adi!</h1>
-              <nav className={styles.introLinks} aria-label="Contact Adi">
+              <h1 id="about-title">Oi, I&apos;m Adria!</h1>
+              <nav className={styles.introLinks} aria-label="Contact Adria">
                 <a href="mailto:adria_meira@gsd.harvard.edu">
                   <Mail aria-hidden="true" size={15} strokeWidth={2} />
                   E-MAIL
@@ -243,18 +233,18 @@ export function AboutPage() {
               </nav>
             </div>
             <div className={styles.introCopy}>
-              <p>I’m Adria Meira (but please call me Adi!), a Brazilian senior product designer in Boston with 7+ years of experience shipping fintech, AI, compliance, and B2B SaaS products. I earned my Master in Design Studies from Harvard University.</p>
+              <p>I’m Adria Meira (but you can call me Adi!), a Brazilian senior product designer in Boston with 7+ years of experience shipping fintech, AI, compliance, and B2B SaaS products. I earned my Master in Design Studies from Harvard University.</p>
               <p>I started in graphic and web design, which gave me a strong visual foundation. Over time, I transitioned into product design. I believe research has the ability to give us insights on how products actually work – and, therefore, it is my favorite stage of the design process.</p>
               <p>In my free time I enjoy being outdoors, whether by riding my bike, kayaking, or playing any team sports (such as tennis or basketball). I&apos;m also a big fan of live music, puzzles, and public services.</p>
                           </div>
           </header>
 
-          <div className={styles.photoGrid} aria-label="Photos from Adi&apos;s life">
+          <div className={styles.photoGrid} aria-label="Photos from Adria&apos;s life">
             <div className={`${styles.photoColumn} ${styles.firstColumn}`}>
               <figure className={`${styles.photo} ${styles.catPhoto}`}>
                 <Image
                   src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-1-MSYfEWS0W4HMPF2551wLtwgLJDgdpt.png"
-                  alt="Adi&apos;s cat relaxing on the floor"
+                  alt="Adria&apos;s cat relaxing on the floor"
                   fill
                   sizes="(max-width: 760px) 100vw, 33vw"
                 />
@@ -266,7 +256,7 @@ export function AboutPage() {
             <figure className={`${styles.photo} ${styles.adiPhoto}`}>
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_5242-KTZM2qRHj4GCgg6xBPeiMO9EjHs8xg.jpg"
-                alt="Adi standing beneath the Harvard University banner"
+                alt="Adria standing beneath the Harvard University banner"
                 fill
                 loading="eager"
                 sizes="(max-width: 760px) 100vw, 33vw"
@@ -280,7 +270,7 @@ export function AboutPage() {
               <figure className={`${styles.photo} ${styles.bikePhoto}`}>
                 <Image
                   src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-2-jXkjKfrIhH8EpLxRTlocURSV2g9WOn.png"
-                  alt="Adi&apos;s bicycle parked on a wooden dock beside the water"
+                  alt="Adria&apos;s bicycle parked on a wooden dock beside the water"
                   fill
                   sizes="(max-width: 760px) 100vw, 33vw"
                 />

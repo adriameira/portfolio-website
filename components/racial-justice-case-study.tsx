@@ -5,17 +5,16 @@ import { MetricsExplorer } from "./metrics-explorer"
 import { PrototypeSlider } from "./prototype-slider"
 import { ResultMetrics } from "./result-metrics"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
+import { ToolLogos } from "./tool-logos"
 import styles from "./racial-justice-case-study.module.css"
 
 const projectDetails = [
   { label: "Role", value: "Senior Product Designer" },
-  { label: "Team", value: "Me & 1 Engineer & 1 Product Manager" },
   {
-    label: "Scope",
-    value: "User research, workflow analysis, metric definition, prototyping, usability testing, data visualization",
+    label: "Tools",
+    value: <ToolLogos tools={["Figma", "Figma Make", "FigJam"]} />,
   },
-  { label: "Tools", value: "Figma, Figma Make, FigJam" },
+  { label: "Team", value: "Me & 1 Engineer & 1 Product Manager" },
 ]
 
 const contributions = [
@@ -55,8 +54,8 @@ export function RacialJusticeCaseStudy() {
   return (
     <div className={`portfolio-page ${styles.caseStudyPage}`}>
       <header className="portfolio-header">
-        <Link className="wordmark" href="/" aria-label="Adi Meira, home">
-          ADI MEIRA
+        <Link className="wordmark" href="/" aria-label="Adria Meira, home">
+          ADRIA MEIRA
         </Link>
         <nav className="portfolio-nav" aria-label="About, CV and contact navigation">
           <a className="portfolio-nav-about" href="/about">ABOUT</a>
@@ -77,6 +76,11 @@ export function RacialJusticeCaseStudy() {
               priority
             />
           </span>
+          <ul className={styles.heroChips} aria-label="Project themes">
+            {["AI", "ANALYTICS", "SELF-SERVE", "END-TO-END OWNERSHIP"].map((chip) => (
+              <li key={chip} className={styles.heroChip}>{chip}</li>
+            ))}
+          </ul>
           <h1 className={styles.heroTitle} id="racial-justice-title">
             Five hours of charting, now five seconds
           </h1>
@@ -84,18 +88,6 @@ export function RacialJusticeCaseStudy() {
             <p>
               Turned an AI-assisted deed review tool into a self-serve analytics dashboard, raising weekly active users 63% in its first months.
             </p>
-          </div>
-          <div className={styles.heroDashboard}>
-            <video
-              className={styles.originalVideo}
-              src="/case-studies/racial-justice-overview.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-            />
           </div>
         </section>
 
@@ -105,7 +97,7 @@ export function RacialJusticeCaseStudy() {
           </div>
           <div className={styles.story}>
             <div className={styles.storySummary}>
-              <p className={styles.eyebrow}>The story</p>
+              <p className={styles.eyebrow}>Overview</p>
               <h2 id="story-title">
                 I turned a deed reviewer into an analytics dashboard.
               </h2>
@@ -115,26 +107,25 @@ export function RacialJusticeCaseStudy() {
               <p className={styles.storyLead}>
                 After running research with users, I designed a dashboard where confirmed flags build themselves into patterns. It cut a five-hour charting task to seconds and lifted weekly active use 63%.
               </p>
-              <details className={styles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={styles.contributionToggle} aria-hidden="true" />
-                </summary>
+              <div data-project-frame>
+              <dl className={styles.projectMeta}>
+                {projectDetails.map((detail) => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className={styles.contributions}>
+                <h3>My contributions</h3>
                 <ul>
                   {contributions.map((contribution) => (
                     <li key={contribution}>{contribution}</li>
                   ))}
                 </ul>
-              </details>
+              </div>
+              </div>
             </div>
-            <dl className={styles.projectMeta}>
-              {projectDetails.map((detail) => (
-                <div key={detail.label}>
-                  <dt>{detail.label}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 
@@ -278,11 +269,6 @@ export function RacialJusticeCaseStudy() {
             />
           </div>
         </section>
-
-        <NextCaseStudy
-          href="/case-studies/eddi"
-          title="40% fewer steps from AI match to submission"
-        />
       </main>
 
       <footer className="contact-section" id="contact" aria-label="Contact and social links">

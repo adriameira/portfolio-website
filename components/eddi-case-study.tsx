@@ -1,26 +1,30 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { ArrowRight, Brain, Layers, Mail, MousePointerClick } from "lucide-react"
+import { Mail } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
-import { NextCaseStudy } from "./next-case-study"
 import caseStyles from "./racial-justice-case-study.module.css"
+import { ToolLogos } from "./tool-logos"
 import styles from "./eddi-case-study.module.css"
 import { ResearchSlider } from "./eddi-research-slider"
+import { EddiGoalCarousel } from "./eddi-goal-carousel"
+import { EddiInsightCarousel } from "./eddi-insight-carousel"
 import { EddiIterationTabs } from "./eddi-iteration-tabs"
+import { EddiResultCounter } from "./eddi-result-counter"
 
 const projectDetails = [
   { label: "Role", value: "Senior Product Designer" },
-    { label: "Team", value: "CEO & 3 Engineers (No PM)." },
-    { label: "Scope", value: "Product framing, flow audit, user interviews, ticket analysis, design goals, user flows, prototyping, design reviews, design system" },
-  { label: "Tools", value: "Figma, Claude Design, HeroUI" },
+  {
+    label: "Tools",
+    value: <ToolLogos tools={["Figma", "Claude Design"]} />,
+  },
+  { label: "Team", value: "01 CEO, 03 Engineers" },
 ]
 
 const contributions = [
-  "Framed the problem, established design goals, and set review criteria with the CEO and engineering team.",
-  "Audited the end-to-end grant-matching workflow, interviewed users, and analyzed support tickets with an AI bot connected to Slack.",
-  "Wrote the research protocol, facilitated sessions, synthesized findings, and translated them into user flows and prototypes.",
-  "Led four rounds of design reviews and built Eddi’s first design system on top of HeroUI.",
+  "Owned grant matching, Eddi's main feature, end to end. Framed the problem around stalled conversion, set the design goals the team used as review criteria, and made the scope calls with the CEO.",
+  "Combined user interviews, input from the team, and an analysis of support tickets into four breakdowns that set the redesign's priorities.",
+  "Started Eddi's first design system on the HeroUI library the engineers already used.",
 ]
 
 const applicationFlow = [
@@ -56,10 +60,10 @@ const findings = [
 ]
 
 const designGoals = [
-  { title: "Reduce cognitive load", copy: "Make it easy to know where to go and what to do next.", icon: Brain },
-  { title: "Reduce clicks", copy: "Shorten the distance between wanting a grant and acting on it.", icon: MousePointerClick },
-  { title: "Make next steps visible", copy: "Let the interface lead the workflow instead of waiting to be explored.", icon: ArrowRight },
-  { title: "Show less at once", copy: "Keep competing information from obscuring the next decision.", icon: Layers },
+  { title: "Reduce cognitive load", copy: "Make it easy to know where to go and what to do next.", icon: "brain" as const },
+  { title: "Reduce clicks", copy: "Shorten the distance between wanting a grant and acting on it.", icon: "click" as const },
+  { title: "Make next steps visible", copy: "Let the interface lead the workflow instead of waiting to be explored.", icon: "arrow" as const },
+  { title: "Show less at once", copy: "Keep competing information from obscuring the next decision.", icon: "layers" as const },
 ]
 
 const iterations = [
@@ -135,26 +139,14 @@ function WorkflowFigure({
 }
 
 function ResearchFindings() {
-  return (
-    <div className={caseStyles.insightGrid}>
-      {findings.map((finding) => (
-        <article className={caseStyles.insightCard} key={finding.title}>
-          <div className={caseStyles.cardHeading}>
-            <h3>{finding.title}</h3>
-            <p className={caseStyles.cardLabel}>{finding.source}</p>
-          </div>
-          <p>{finding.copy}</p>
-        </article>
-      ))}
-    </div>
-  )
+  return <EddiInsightCarousel insights={findings} />
 }
 
 export function EddiCaseStudy() {
   return (
     <div className={`portfolio-page ${caseStyles.caseStudyPage} ${styles.eddiPage}`}>
       <header className="portfolio-header">
-        <Link className="wordmark" href="/" aria-label="Adi Meira, home">ADI MEIRA</Link>
+        <Link className="wordmark" href="/" aria-label="Adria Meira, home">ADRIA MEIRA</Link>
         <nav className="portfolio-nav" aria-label="About, CV and contact navigation">
           <a className="portfolio-nav-about" href="/about">ABOUT</a>
           <a className="portfolio-nav-cv" href="/adria-meira-cv.pdf" download aria-label="Download Adria Meira CV">CV <svg className="portfolio-nav-download-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1.75v8.5m0 0 3-3m-3 3-3-3M2.5 10.75v2.75h11v-2.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
@@ -164,21 +156,15 @@ export function EddiCaseStudy() {
 
       <main className={caseStyles.caseStudyMain} id="top">
         <section className={caseStyles.hero} data-appear aria-labelledby="eddi-title">
-          <Image className={`${caseStyles.heroLogo} ${styles.fullHeroLogo}`} src="/logos/eddi.svg" alt="Eddi logo" width={114} height={33} priority />
-          <h1 className={caseStyles.heroTitle} id="eddi-title">{"40% fewer steps from AI match to submission"}</h1>
+          <ul className={caseStyles.heroChips} aria-label="Project themes">
+  {["AI", "B2B SAAS", "CONVERSION", "END-TO-END OWNERSHIP"].map((chip) => (
+  <li key={chip} className={caseStyles.heroChip}>{chip}</li>
+  ))}
+  </ul>
+  <h1 className={caseStyles.heroTitle} id="eddi-title">{"Turning AI matches into applications, with 40% fewer steps"}</h1>
           <div className={caseStyles.heroIntro}>
             <p>Eddi is an early-stage AI startup that helps institutions find and apply for grants. Its AI was able to match an organization to funding and draft application documents. But the core workflow wasn&apos;t converting: people saw their matches and stopped there.</p>
           </div>
-          <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
-            <Image
-              className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
-              src="/case-studies/eddi-hero.svg"
-              alt="Eddi grant-matching workspace overview"
-              width={1512}
-              height={1263}
-            />
-            <figcaption className={`${caseStyles.mediaCaption} ${styles.contextCaption}`}>Eddi grant-matching workspace</figcaption>
-          </figure>
         </section>
 
         <section className={caseStyles.overview} data-appear aria-labelledby="eddi-story-title">
@@ -187,33 +173,33 @@ export function EddiCaseStudy() {
           </div>
           <div className={caseStyles.story}>
             <div className={caseStyles.storySummary}>
-              <p className={caseStyles.eyebrow}>Less AI, more direction</p>
+              <p className={caseStyles.eyebrow}>Overview</p>
               <h2>I turned an AI match into a guided application.</h2>
-              <p className={caseStyles.storyLead}>As Eddi&apos;s only designer, with no product manager, I owned grant matching end to end: problem framing, research, scope, design, and the foundations underneath it. The product had AI capability but lacked lacked direction.</p>
-              <details className={caseStyles.contributions}>
-                <summary>
-                  <span>My contributions</span>
-                  <span className={caseStyles.contributionToggle} aria-hidden="true" />
-                </summary>
+              <p className={caseStyles.storyLead}>Eddi is an early-stage AI startup that helps institutions find and apply for grants. Its AI was able to match an organization to funding and draft application documents. But the core workflow wasn&apos;t converting, as people saw their matches and stopped there.</p>
+              <div data-project-frame>
+              <dl className={caseStyles.projectMeta}>
+                {projectDetails.map((detail) => (
+                  <div key={detail.label}>
+                    <dt>{detail.label}</dt>
+                    <dd>{detail.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className={caseStyles.contributions}>
+                <h3>My contributions</h3>
                 <ul>
                   {contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
                 </ul>
-              </details>
+              </div>
+              </div>
             </div>
-            <dl className={caseStyles.projectMeta}>
-              {projectDetails.map((detail) => (
-                <div key={detail.label}>
-                  <dt>{detail.label}</dt>
-                  <dd>{detail.value}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </section>
 
-        <CaseSection id="eddi-context-title" label="Context" title="An AI product with low conversion rates">
-          <p>Eddi&apos;s system brings operational, financial and staffing data into a single platform. Its AI help teams without technical expertise find grants, draft applications, manage funding and track outcomes.</p>
-          <p>I was the first design hire of the company, working directly with the CEO and engineers. With no product manager, product decisions defaulted to design: what problem we were solving, what success looked like, what to cut, and when a decision was final.</p>
+        <CaseSection id="eddi-context-title" label="Context" title="The main feature wasn't converting">
+          <p>Eddi&apos;s system brings operational, financial and staffing data into a single platform. Its AI helps teams without technical expertise find grants, draft applications, manage funding and track outcomes.</p>
+          <p>Grant matching was where that AI proved its value, and making it convert was the CEO&apos;s priority. Every match that stopped short of an application was AI work that never reached the customer.</p>
+          <p>I was the first design hire of the company, working directly with the CEO and engineers. With no product manager, product decisions defaulted to design: what problem Eddi was solving, what success looked like, what to cut, and when a decision was final.</p>
           <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
             <Image
               className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
@@ -227,28 +213,18 @@ export function EddiCaseStudy() {
         </CaseSection>
 
         <CaseSection id="eddi-research-title" label="Research" title="A flow with too much information, and not enough action" className={styles.researchSection}>
-          <p>My first step to understand how to redesign the grant matching feature was to map and analyze the current experience.&nbsp;</p>
+          <p>My first step was to audit the current experience to find where it lost people.</p>
           <ResearchSlider />
         </CaseSection>
 
         <CaseSection id="eddi-findings-title" label="user&apos;s perspective" title="The breakdowns ran through the whole journey">
-          <p>I interviewed users and Eddi&apos;s head of growth and implementation, who heard from customers every day. I also used an Slack AI bot to analyze the support tickets about the grant matching experience.&nbsp;These made me understand that people came to Eddi under pressure, looking for funding their organizations depended on. Dense screens added stress, unclear progress created anxiety, and too much information led to paralysis.&nbsp;</p>
+          <p>I interviewed users and Eddi&apos;s head of growth and implementation, who heard from customers every day. I also used an AI to analyze support tickets related to the grant matching experience.&nbsp;These made me understand that people came to Eddi under pressure, looking for funding their organizations depended on. Dense screens added stress, unclear progress created anxiety, and too much information led to paralysis.&nbsp;</p>
           <ResearchFindings />
         </CaseSection>
 
         <CaseSection id="eddi-framing-title" label="Framing" title="Setting the criteria before the screens" className={styles.framingSection}>
           <p>With no PM, someone had to define what “better” meant before the team started reacting to designs. I proposed four design goals to the team.</p>
-          <div className={styles.goalGrid}>
-            {designGoals.map(({ title, copy, icon: Icon }) => (
-              <article key={title}>
-                <span className={styles.goalIcon} aria-hidden="true">
-                  <Icon size={32} strokeWidth={1.8} />
-                </span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </article>
-            ))}
-          </div>
+          <EddiGoalCarousel goals={designGoals} />
         </CaseSection>
 
         <CaseSection id="eddi-flow-title" label="User flow" title="Every step became a decision with a clear outcome" className={styles.userFlowSection}>
@@ -267,13 +243,13 @@ export function EddiCaseStudy() {
   </figure>
         </CaseSection>
 
-        <CaseSection id="eddi-iterations-title" label="Iterations" title="Polishing the Design with the CEO" className={styles.iterationSection}>
-          <p>I used Claude Design to build and refine interactive prototype, so each round&apos;s feedback became a working version the CEO and engineers could click through by the next review. That kept discussion focused on how the flow behaved, not on how it might behave.</p>
+        <CaseSection id="eddi-iterations-title" label="Iterations" title="Four desicions with the CEO" className={styles.iterationSection}>
+          <p>I used Claude Design to build and refine interactive prototypes, so each round&apos;s feedback became a working version the CEO and engineers could click through by the next review. That kept discussion focused on how the flow behaved, not on how it might behave.</p>
   <EddiIterationTabs rounds={iterations} />
         </CaseSection>
 
         <CaseSection id="eddi-foundations-title" label="Foundations" title="Building Eddi’s first design system">
-          <p>Every screen had been assembled from scratch, so inconsistencies piled up and design and engineering kept rebuilding the same pieces. Since the engineers already used HeroUI, I used the available Figma kit as the base and added Eddi’s visual identity on top. Text input, card, and button came first because they appeared on almost every screen.</p>
+          <p>Every screen had been assembled from scratch, so inconsistencies piled up and design and engineering kept rebuilding the same pieces. Since the engineers already used HeroUI, I used the available Figma kit as the base and added Eddi’s visual identity on top. Text input, card, and button came first because they appeared on almost every screen. Building on the engineers&apos; own library meant no migration cost and faster delivery for every feature after this one.</p>
           <div className={styles.foundationAnimation}>
             <img src="/case-studies/eddi-foundations-animation.svg" alt="Animated Eddi button variants" />
           </div>
@@ -282,8 +258,8 @@ export function EddiCaseStudy() {
         <CaseSection id="eddi-result-title" label="Result" title="One path from match to application" className={styles.resultSection}>
           <p>The redesigned flow takes an organization from a matched grant to a finished application in one guided path. Grants are organized by status. Eligibility comes first. Each required document is listed with what it needs. The AI drafts, explains, and checks every document against the funder’s rubric. Shared components give the next features a foundation to reuse.</p>
           <div className={styles.resultMetric}>
-            <strong>40%</strong>
-            <span>fewer steps in the grant-matching experience</span>
+            <EddiResultCounter value={40} />
+            <span>less steps in the grant-matching experience</span>
           </div>
           <div className={styles.resultAnimationPlaceholder}>
             <video
@@ -297,11 +273,6 @@ export function EddiCaseStudy() {
           </div>
 
         </CaseSection>
-
-        <NextCaseStudy
-          href="/case-studies/ai-agent"
-          title="An AI agent for privacy risk with 78% task success"
-        />
       </main>
 
       <footer className="contact-section" id="contact" aria-label="Contact and social links">
