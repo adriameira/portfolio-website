@@ -422,6 +422,29 @@
   border-radius: 0;
 }
 
+.experimentTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.builtWith {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #b8b8b8;
+}
+
+.builtWithLogo {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
 .experimentCard:hover {
   background: #2e2d2e;
 }

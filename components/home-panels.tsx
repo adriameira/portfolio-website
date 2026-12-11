@@ -272,8 +272,14 @@ const experiments = [
     title: "NYC 311",
     description: "An experiment exploring New York City 311 service requests, built with data expert Dânia Meira.",
     href: "https://meiradania.github.io/nyc311",
-    media: "/nyc-311-explorer.webp",
+    media: "/nyc-311-explorer.mp4",
+    poster: "/nyc-311-poster.jpg",
     mediaAlt: "NYC 311 Explorer overview with a map of open service requests across New York City and a list of emerging issues",
+    builtWith: [
+      { name: "Claude", src: "/logos/tools/claude.svg" },
+      { name: "GitHub", src: "/logos/tools/github-white.svg" },
+      { name: "Vercel", src: "/logos/tools/vercel-white.svg" },
+    ],
   },
   {
     title: "Lucas & Davi in the World",
@@ -300,11 +306,34 @@ export function AiPanel() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {experiment.media ? (
+            {experiment.media?.endsWith(".mp4") ? (
+              <video
+                className={styles.experimentMedia}
+                src={experiment.media}
+                poster={experiment.poster}
+                aria-label={experiment.mediaAlt}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+              />
+            ) : experiment.media ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img className={styles.experimentMedia} src={experiment.media} alt={experiment.mediaAlt} />
             ) : null}
-            <h3 className={styles.civicCardTitle}>{experiment.title}</h3>
+            <div className={styles.experimentTitleRow}>
+              <h3 className={styles.civicCardTitle}>{experiment.title}</h3>
+              {experiment.builtWith ? (
+                <span className={styles.builtWith}>
+                  Built with
+                  {experiment.builtWith.map((tool) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className={styles.builtWithLogo} src={tool.src} alt={tool.name} key={tool.name} />
+                  ))}
+                </span>
+              ) : null}
+            </div>
             <p className={styles.civicCardBody}>{experiment.description}</p>
           </a>
         ))}
