@@ -3594,6 +3594,18 @@
   text-align: left;
 }
 
+.aiAgentResultsGrid + .prototypeFrame {
+  container-type: inline-size;
+}
+
+.aiAgentResultsGrid + .prototypeFrame iframe {
+  width: 1280px;
+  height: 1048px;
+  transform: scale(calc(100cqw / 1280px));
+  transform-origin: top left;
+}
+
+
 .trustGrid .trustIcon {
   width: 24px;
   height: 24px;
