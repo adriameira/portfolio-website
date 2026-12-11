@@ -269,20 +269,19 @@ export function AboutPanel() {
 
 const experiments = [
   {
-    title: "Lucas & Davi in the World",
-    description:
-      "A flag-guessing game I built with AI for my two nephews, with levels by region, streaks and progress for each explorer.",
-    href: "https://lucas-davi-world.vercel.app",
-    media: "/lucas-davi-world.gif",
-    portrait: true,
-    mediaAlt: "Walkthrough of the Lucas & Davi in the World game: start screen, player select, level select and a flag question",
-  },
-  {
     title: "NYC 311",
     description: "An experiment exploring New York City 311 service requests, built with data expert Dânia Meira.",
     href: "https://meiradania.github.io/nyc311",
     media: "/nyc-311-explorer.webp",
     mediaAlt: "NYC 311 Explorer overview with a map of open service requests across New York City and a list of emerging issues",
+  },
+  {
+    title: "Lucas & Davi in the World",
+    description:
+      "A flag-guessing game I built with AI for my two nephews, with levels by region, streaks and progress for each explorer.",
+    href: "https://lucas-davi-world.vercel.app",
+    media: "/lucas-davi-world.gif",
+    mediaAlt: "Mobile walkthrough of the Lucas & Davi in the World game: start screen, player select, level select and a flag question",
   },
 ]
 
@@ -303,9 +302,7 @@ export function AiPanel() {
           >
             {experiment.media ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img
-                className={`${styles.experimentMedia} ${experiment.portrait ? styles.experimentMediaPortrait : ""}`}
-                src={experiment.media} alt={experiment.mediaAlt} />
+              <img className={styles.experimentMedia} src={experiment.media} alt={experiment.mediaAlt} />
             ) : null}
             <h3 className={styles.civicCardTitle}>{experiment.title}</h3>
             <p className={styles.civicCardBody}>{experiment.description}</p>
