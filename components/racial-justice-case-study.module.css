@@ -2601,7 +2601,7 @@
 .researchInsights .researchVisuals .interviewInsightGrid {
   width: 100%;
   max-width: 100%;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .researchInsights .researchSubsection:first-of-type {
@@ -2618,12 +2618,16 @@
 .researchInsights .researchSubsectionReverse .researchCopy {
   width: 100%;
   align-self: start;
-  text-align: left;
+  align-items: flex-start;
+  text-align: left !important;
 }
 
 .researchInsights .researchSubsection:first-of-type > .researchCopy > .researchSubheading,
-.researchInsights .researchSubsectionReverse .researchCopy > .researchSubheading {
-  text-align: left;
+.researchInsights .researchSubsection:first-of-type > .researchCopy > p,
+.researchInsights .researchSubsectionReverse .researchCopy > .researchSubheading,
+.researchInsights .researchSubsectionReverse .researchCopy > p {
+  width: 100%;
+  text-align: left !important;
 }
 
 .researchInsights .researchSubsectionReverse {
@@ -2650,9 +2654,19 @@
   color: var(--portfolio-ink);
 }
 
-.researchInsights .researchVisuals .benchmarkGrid .insightCard .cardLabel {
+.researchInsights .researchVisuals .benchmarkGrid .insightCard .cardLabel,
+.researchInsights .researchVisuals .interviewInsightGrid .insightCard .cardLabel {
   color: var(--portfolio-ink);
   background: transparent;
+}
+
+.researchInsights .researchVisuals .interviewInsightGrid .insightCard {
+  background: var(--portfolio-surface);
+  color: var(--portfolio-ink);
+}
+
+.researchInsights .researchVisuals .interviewInsightGrid .insightCard :is(h3, p) {
+  color: var(--portfolio-ink);
 }
 
 .researchInsights .researchVisuals .insightCard {

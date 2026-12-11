@@ -6,27 +6,27 @@ import styles from "./racial-justice-case-study.module.css"
 
 const callouts = [
   {
-    text: "The benchmark policy's exact wording, shown as evidence",
-    condition: "Decision-making",
+    title: "Show the evidence",
+    text: "Each insight quotes the benchmark policy's exact language.",
   },
   {
-    text: "The questions this category was scored against",
-    condition: "Consistent outputs",
+    title: "Show the criteria",
+    text: "Each category lists the questions it was scored against.",
   },
   {
-    text: "Confirm the AI read the right section",
-    condition: "Decision-making",
+    title: "Check what the AI read",
+    text: "Users confirm the AI analyzed the right section of their policy.",
   },
   {
-    text: "A thumbs up or down when an output is wrong",
-    condition: "Consistent outputs",
+    title: "Flag wrong answers",
+    text: "A thumbs up or down on every output, so errors get caught and fixed.",
   },
 ]
 
 export function PyxosAnnotatedInsight() {
   const [active, setActive] = useState(0)
   const callout = callouts[active]
-  const title = callout.condition
+  const title = callout.title
 
   return (
     <figure className={styles.annotatedInsight}>
