@@ -270,42 +270,64 @@ export function AboutPanel() {
 const experiments = [
   {
     title: "NYC 311",
-    description: "An experiment exploring New York City 311 service requests, built with data expert Dânia Meira.",
+    description:
+      "An explorer that turns hundreds of thousands of New York City 311 service requests into what residents and city teams need to see: what's emerging, where, and how fast it gets resolved. Designed and built with Claude on NYC Open Data, with data expert Dânia Meira.",
     href: "https://meiradania.github.io/nyc311",
+    links: [
+      { label: "Claude", href: "https://claude.ai" },
+      { label: "NYC Open Data", href: "https://opendata.cityofnewyork.us" },
+      { label: "GitHub", href: "https://github.com/meiradania/nyc311" },
+      { label: "Case study coming soon" },
+    ] as { label: string; href?: string }[],
     media: "/nyc-311-explorer.mp4",
     poster: "/nyc-311-poster.jpg",
     mediaAlt: "NYC 311 Explorer overview with a map of open service requests across New York City and a list of emerging issues",
-    builtWith: [
-      { name: "Claude", src: "/logos/tools/claude.svg" },
-      { name: "GitHub", src: "/logos/tools/github-white.svg" },
-      { name: "Vercel", src: "/logos/tools/vercel-white.svg" },
-    ],
   },
   {
     title: "Lucas & Davi in the World",
     description:
-      "A flag-guessing game I built with AI for my two nephews, with levels by region, streaks and progress for each explorer.",
+      "A flag-guessing game designed, built and user-tested with its only two users: my nephews. Levels by region, streaks and progress for each explorer keep 195 countries from feeling endless. Built with AI and shipped on Vercel.",
     href: "https://lucas-davi-world.vercel.app",
+    links: [
+      { label: "Vercel", href: "https://vercel.com" },
+      { label: "GitHub", href: "https://github.com/adriameira" },
+      { label: "Read the story on Medium", href: "https://medium.com/@adriameira" },
+    ] as { label: string; href?: string }[],
     media: "/lucas-davi-world.gif",
     mediaAlt: "Mobile walkthrough of the Lucas & Davi in the World game: start screen, player select, level select and a flag question",
   },
 ]
 
+const builtWith = [
+  { name: "Claude", src: "/logos/tools/claude.svg" },
+  { name: "GitHub", src: "/logos/tools/github-white.svg" },
+  { name: "Vercel", src: "/logos/tools/vercel-white.svg" },
+]
+
 export function AiPanel() {
   return (
     <section className={styles.dashed} aria-labelledby="ai-title">
-      <h2 className={`${styles.h2} ${styles.sectionTitle}`} id="ai-title">
-        AI Experiments
-      </h2>
+      <div className={styles.aiHeader}>
+        <h2 className={styles.h2} id="ai-title">
+          AI Experiments
+        </h2>
+        <span className={styles.builtWith}>
+          Built with
+          {builtWith.map((tool) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className={styles.builtWithLogo} src={tool.src} alt={tool.name} key={tool.name} />
+          ))}
+        </span>
+      </div>
       <div className={styles.experimentCards}>
         {experiments.map((experiment) => (
-          <a
-            className={styles.experimentCard}
-            href={experiment.href}
-            key={experiment.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <div className={styles.experimentCard} key={experiment.href}>
+            <a
+              className={styles.experimentLink}
+              href={experiment.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
             {experiment.media?.endsWith(".mp4") ? (
               <video
                 className={styles.experimentMedia}
@@ -322,20 +344,23 @@ export function AiPanel() {
               // eslint-disable-next-line @next/next/no-img-element
               <img className={styles.experimentMedia} src={experiment.media} alt={experiment.mediaAlt} />
             ) : null}
-            <div className={styles.experimentTitleRow}>
               <h3 className={styles.civicCardTitle}>{experiment.title}</h3>
-              {experiment.builtWith ? (
-                <span className={styles.builtWith}>
-                  Built with
-                  {experiment.builtWith.map((tool) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img className={styles.builtWithLogo} src={tool.src} alt={tool.name} key={tool.name} />
-                  ))}
-                </span>
-              ) : null}
-            </div>
+            </a>
             <p className={styles.civicCardBody}>{experiment.description}</p>
-          </a>
+            <ul className={styles.experimentMeta}>
+              {experiment.links.map((link) => (
+                <li key={link.label}>
+                  {link.href ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <span>{link.label}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
     </section>

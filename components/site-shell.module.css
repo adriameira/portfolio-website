@@ -422,12 +422,14 @@
   border-radius: 0;
 }
 
-.experimentTitleRow {
+.aiHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px 16px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .builtWith {
@@ -443,9 +445,47 @@
   width: 16px;
   height: 16px;
   object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 
-.experimentCard:hover {
+.experimentLink {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+  }
+
+  .experimentMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #8a8a8a;
+  }
+
+  .experimentMeta li + li::before {
+  content: "\00b7";
+  margin: 0 8px;
+  color: #8a8a8a;
+  }
+
+  .experimentMeta a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+  }
+
+  .experimentMeta a:hover {
+  text-decoration-color: #ffffff;
+  }
+
+  .experimentCard:hover {
   background: #2e2d2e;
 }
 
