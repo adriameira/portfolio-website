@@ -45,6 +45,7 @@ export function BackToTop() {
         type="button"
         onClick={goTop}
         aria-label="Back to top"
+        suppressHydrationWarning
         tabIndex={visible ? 0 : -1}
         className={`${styles.backToTop} ${visible ? styles.backToTopVisible : ""}`}
       >
