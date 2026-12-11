@@ -3574,5 +3574,207 @@
   height: 24px;
   border-radius: 0;
   background: transparent;
-  color: var(--portfolio-ink);
+  color: var(--portfolio-accent);
+}
+
+.trustGrid .trustIcon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.problemLayers {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.problemCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--portfolio-accent);
+  border-radius: 1rem;
+  text-align: left;
+}
+
+.problemCard > span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.problemCard > p {
+  margin: 0;
+  color: var(--portfolio-stone);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.annotatedInsight {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  margin: 1.5rem 0 0;
+}
+
+.annotatedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--portfolio-accent);
+  border-radius: 1.25rem;
+  text-align: left;
+}
+
+.annotatedCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.annotatedCardHeader h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.annotatedRisk {
+  padding: 4px 12px;
+  border: 1px solid var(--portfolio-accent);
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.annotatedBlock,
+.annotatedRow {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.annotatedBlock > .annotationMarker,
+.annotatedRow > .annotationMarker {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.annotatedBlock p,
+.annotatedBlock ul {
+  margin: 0;
+}
+
+.annotatedKicker {
+  margin-bottom: 4px !important;
+  color: var(--portfolio-stone);
+  font-size: 0.75rem !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.annotatedQuote {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.annotatedBlock ul {
+  padding-left: 1.1rem;
+  color: var(--portfolio-stone);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.annotatedRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.annotatedRow > .annotationMarker {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.annotatedPill {
+  padding: 2px 10px;
+  border: 1px solid var(--portfolio-accent);
+  border-radius: 40px;
+  font-size: 0.75rem;
+}
+
+.annotatedThumbs {
+  display: inline-flex;
+  gap: 12px;
+}
+
+.annotationMarker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--portfolio-accent);
+  color: var(--portfolio-background);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.annotatedInsight .annotatedCardHeader h3 {
+  margin: 0;
+  text-align: left;
+}
+
+.annotatedBlock ul {
+  list-style: disc;
+}
+
+.annotatedLegend {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.annotatedLegend li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.annotatedLegendText {
+  flex: 1 1 14rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.annotatedTag {
+  padding: 2px 10px;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 40px;
+  color: var(--portfolio-stone);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }

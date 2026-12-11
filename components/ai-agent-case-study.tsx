@@ -7,6 +7,7 @@ import { Eye, LockKeyhole, Mail, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
 import { ToolLogos } from "./tool-logos"
+import { PyxosAnnotatedInsight } from "./pyxos-annotated-insight"
 import styles from "./racial-justice-case-study.module.css"
 
 const contributions = [
@@ -328,11 +329,14 @@ export function AiAgentCaseStudy() {
 
             <div className={styles.researchCopy}>
               <h3 className={styles.researchSubheading}>The problem, in three layers</h3>
-              {problemLayers.map((layer) => (
-                <p key={layer.label}>
-                  <strong>{layer.label}:</strong> {layer.copy}
-                </p>
-              ))}
+              <div className={styles.problemLayers}>
+                {problemLayers.map((layer) => (
+                  <article className={styles.problemCard} key={layer.label}>
+                    <span>{layer.label}</span>
+                    <p>{layer.copy}</p>
+                  </article>
+                ))}
+              </div>
             </div>
 
             <div className={styles.trustConditions}>
@@ -351,18 +355,6 @@ export function AiAgentCaseStudy() {
               </div>
 
             </div>
-          </div>
-        </section>
-
-        <section className={styles.caseSection} data-appear aria-labelledby="cut-title">
-          <div className={styles.sectionIndex}>
-            <span>The cut</span>
-          </div>
-          <div className={styles.sectionBody}>
-            <h2 id="cut-title">The cut: explainability over AI editing</h2>
-            <p>
-              AI editing was what users asked for most. But changing the document itself took too much bandwidth for an MVP, and the PM cut it. I redirected the design toward explainability, so users could check the AI instead of having it rewrite their policies: each insight shows the benchmark policy&apos;s exact language as evidence, each category lists the questions it was scored against, users can confirm the AI read the right section, and a thumbs up or down tells the team when an output is wrong. It also kept the second condition for trust intact: compliance officers stay the decision-makers, and the AI shows its work.
-            </p>
           </div>
         </section>
 
@@ -387,6 +379,19 @@ export function AiAgentCaseStudy() {
               That first flow didn&apos;t survive contact with the screens. Seeing the interfaces made the PM rethink what the MVP needed, so the flow changed alongside them: the document view was cut, comparison left and came back under the user&apos;s control, and history, evidence and feedback were added. The rounds below show how the flow and the screens shaped each other.
             </p>
             <IterationTabs rounds={iterationRounds} />
+          </div>
+        </section>
+
+        <section className={styles.caseSection} data-appear aria-labelledby="cut-title">
+          <div className={styles.sectionIndex}>
+            <span>The cut</span>
+          </div>
+          <div className={styles.sectionBody}>
+            <h2 id="cut-title">Explainability &gt; AI editing</h2>
+            <p>
+              AI editing was what users asked for most, but changing the document itself took too much bandwidth for an MVP, and the PM cut it. I redirected the design toward explainability, so users could check the AI instead of having it rewrite their policies: each insight shows the benchmark policy&apos;s exact language as evidence, each category lists the questions it was scored against, users can confirm the AI read the right section, and a thumbs up or down tells the team when an output is wrong. It also kept the second condition for trust intact: compliance officers stay the decision-makers, and the AI shows its work.
+            </p>
+            <PyxosAnnotatedInsight />
           </div>
         </section>
 
