@@ -993,7 +993,13 @@
 
 .insightTrack .insightHeading {
   width: 100%;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.insightTrack .insightLabel {
+  order: -1;
+  align-self: flex-end;
 }
 
 .insightTrack .insightHeading h3,
