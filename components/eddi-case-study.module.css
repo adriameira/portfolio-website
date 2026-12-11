@@ -830,3 +830,40 @@
     flex-direction: column;
   }
 }
+
+.framingSection .goalGrid {
+  gap: 12px;
+}
+
+.framingSection .goalGrid > article {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 24px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: start;
+  align-items: start;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 16px;
+  border: 1px solid #fff !important;
+  border-radius: 8px;
+}
+
+.framingSection .goalGrid > article > .goalIcon {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.framingSection .goalGrid > article > h3 {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 !important;
+}
+
+.framingSection .goalGrid > article > p {
+  grid-column: 2;
+  grid-row: 2;
+  width: auto;
+  max-width: 100%;
+  margin: 0 !important;
+}
