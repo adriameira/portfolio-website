@@ -172,7 +172,7 @@ export function AboutPanel() {
     <section className={styles.panel} aria-labelledby="about-title">
       <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>About</h2>
       <div className={styles.aboutHeader}>
-        <h1 className={styles.h1} id="about-title">
+        <h1 className={`${styles.h1} ${styles.aboutTitle}`} id="about-title">
           Oi, I&apos;m Adi!
         </h1>
         <p className={styles.aboutDescriptor}>Boston, MA · Harvard GSD &apos;26 · Ex-fintech, AI, politics</p>
