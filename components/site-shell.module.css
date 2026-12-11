@@ -436,10 +436,10 @@
 
 .experimentFramedMedia {
   position: absolute;
-  top: 15%;
+  top: 10%;
   left: 50%;
   transform: translateX(-50%);
-  height: 70%;
+  height: 80%;
   width: auto;
   object-fit: contain;
 }
