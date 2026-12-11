@@ -167,8 +167,8 @@ export function CivicPanel() {
         Civic Design
       </h2>
       <p className={styles.civicContact}>
-        Curious about a full story?{" "}
-        <a href="mailto:meira.adria@gmail.com">Email me</a> for more details.
+        Curious about the full story?{" "}
+        <a href="mailto:meira.adria@gmail.com">Email me</a> to receive all the details.
       </p>
       <div className={styles.civicCards}>
         {civicRows.map((row) => (

@@ -360,7 +360,7 @@
 }
 
 .civicCardBody {
-  margin: 0;
+  margin: 4px 0 0;
   padding-inline: 24px;
   font-size: 15px;
   line-height: 1.65;
