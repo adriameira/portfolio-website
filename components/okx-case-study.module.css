@@ -486,6 +486,12 @@
   white-space: nowrap;
 }
 
+@media (max-width: 720px) {
+  .metricsGrid .metricValue {
+    font-size: 56px;
+  }
+}
+
 .metricsGrid .metricLabel {
   display: block;
   margin: 0.75rem 0 0;

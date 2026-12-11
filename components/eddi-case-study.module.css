@@ -679,6 +679,12 @@
   line-height: 0.9;
 }
 
+@media (max-width: 720px) {
+  .resultMetric strong {
+    font-size: 56px;
+  }
+}
+
 .resultMetric strong span {
   font-size: inherit;
   font-weight: inherit;
@@ -773,8 +779,25 @@
     width: 720px !important;
   }
 
+  .userFlowScroller {
+    justify-content: flex-start;
+  }
+
   .researchSlider {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .researchSlider .researchScreenshot {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .iterationTabs .iterationScreenImage {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
   .researchAccordion {

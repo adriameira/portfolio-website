@@ -579,3 +579,43 @@
   margin-left: auto !important;
   margin-right: auto !important;
 }
+
+@media (max-width: 899px) {
+  .topBar {
+    padding: 0 24px;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .topBar {
+    padding-bottom: 20px;
+  }
+
+  .topBar::after {
+    left: 24px;
+    right: 24px;
+    top: auto;
+    bottom: 0;
+  }
+
+  .backToTop {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]),
+  .content :global(.portfolio-page) main > section {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+
+  .content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]) {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  .content :global(.portfolio-page) [data-project-frame] {
+    padding: 16px;
+    column-gap: 24px;
+  }
+}

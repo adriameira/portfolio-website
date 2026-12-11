@@ -1936,6 +1936,12 @@
   white-space: nowrap;
 }
 
+@media (max-width: 720px) {
+  .resultsGrid strong {
+    font-size: 56px;
+  }
+}
+
 .resultsGrid .resultMetricDescription {
   max-width: 24ch;
   margin-top: 1rem;

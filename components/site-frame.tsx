@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { caseStudies, type CaseStudySlug } from "./case-studies"
 import { defaultTab, tabFromHash, tabs, type TabId } from "./home-tabs"
 import { SiteSidebar } from "./site-sidebar"
+import { SocialLinks } from "./social-links"
 import styles from "./site-shell.module.css"
 
 const HomeTabContext = createContext<TabId>(defaultTab)
@@ -56,6 +57,9 @@ export function SiteFrame({ children }: { children: ReactNode }) {
       <main className={styles.main} data-case-study={caseStudy ? "" : undefined}>
         <HomeTabContext.Provider value={homeTab}>{children}</HomeTabContext.Provider>
       </main>
+      <footer className={styles.mobileFooter}>
+        <SocialLinks className={styles.footerActions} />
+      </footer>
     </div>
   )
 }

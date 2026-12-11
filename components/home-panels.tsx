@@ -271,7 +271,7 @@ const experiments = [
   {
     title: "NYC 311",
     description:
-      "An explorer that turns hundreds of thousands of New York City 311 service requests into what residents and city teams need to see: what's emerging, where, and how fast it gets resolved. Designed and built with Claude on NYC Open Data, with data expert Dânia Meira.",
+      "An explorer that turns hundreds of thousands of New York City 311 service requests into what residents and city teams need to see: what's emerging, where, and how fast it gets resolved. Built with data expert Dânia Meira.",
     href: "https://meiradania.github.io/nyc311",
     links: [{ label: "Case study coming soon" }] as { label: string; href?: string }[],
     media: "/nyc-311-explorer.mp4",
@@ -281,7 +281,7 @@ const experiments = [
   {
     title: "Lucas & Davi in the World",
     description:
-      "A flag-guessing game designed, built and user-tested with its only two users: my nephews. Levels by region, streaks and progress for each explorer keep 195 countries from feeling endless. Built with AI and shipped on Vercel.",
+      "A flag-learning game for children, designed and built with AI. Regional levels, streaks and progress for each player make 195 countries feel achievable. Tested with young users.",
     href: "https://lucas-davi-world.vercel.app",
     links: [
       { label: "Read the story on Medium", href: "https://medium.com/@adriameira" },
