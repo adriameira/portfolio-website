@@ -209,8 +209,17 @@
   justify-content: flex-start;
   font-size: 12px;
   text-align: left;
-}
+  }
 
+  .content :global(.portfolio-page) main > section:has([class*="__sectionIndex"]) {
+  row-gap: 4px !important;
+  }
+
+  .content :global(.portfolio-page) main > section [class*="__sectionBody"] > h2 {
+  margin-top: 0 !important;
+  margin-bottom: -12px !important;
+  }
+  
 .content :global(.portfolio-page) main > section :is([role="tablist"], [class*="__iterationTabs"], [class*="__iterationTabList"]) {
   width: min(100%, 720px) !important;
   max-width: 720px !important;
