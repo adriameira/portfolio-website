@@ -275,7 +275,7 @@
 
   .content :global(.portfolio-page) main > section [class*="__sectionBody"] > h2 {
   margin-top: 0 !important;
-  margin-bottom: -12px !important;
+  margin-bottom: -8px !important;
   }
   
 .content :global(.portfolio-page) main > section :is([role="tablist"], [class*="__iterationTabs"], [class*="__iterationTabList"]) {

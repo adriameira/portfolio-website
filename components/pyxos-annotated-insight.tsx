@@ -1,3 +1,6 @@
+"use client"
+
+import { useState } from "react"
 import styles from "./racial-justice-case-study.module.css"
 
 const callouts = [
@@ -20,23 +23,31 @@ const callouts = [
 ]
 
 export function PyxosAnnotatedInsight() {
+  const [active, setActive] = useState(0)
+  const callout = callouts[active]
+
   return (
     <figure className={styles.annotatedInsight}>
-
-      <ol className={styles.annotatedLegend}>
-        {callouts.map((callout, index) => (
-          <li key={callout.text}>
-            <span className={styles.annotationMarker} aria-hidden="true">
-              {index + 1}
-            </span>
-            <span className={styles.annotatedLegendText}>{callout.text}</span>
-            <span className={styles.annotatedTag}>{callout.condition}</span>
-          </li>
+      <div className={styles.annotatedSlide} aria-live="polite">
+        <h3>Insight {active + 1}</h3>
+        <div className={styles.annotatedSlideRow}>
+          <p>{callout.text}</p>
+          <span className={styles.annotatedTag}>{callout.condition}</span>
+        </div>
+      </div>
+      <div className={styles.annotatedDots} role="group" aria-label="Choose an insight">
+        {callouts.map((item, index) => (
+          <button
+            key={item.text}
+            type="button"
+            className={styles.annotatedDot}
+            data-active={index === active}
+            aria-label={`Show insight ${index + 1}`}
+            aria-current={index === active}
+            onClick={() => setActive(index)}
+          />
         ))}
-      </ol>
-      <figcaption className={styles.testingCaption}>
-        Illustrative insight card, annotated with the trust condition each element serves
-      </figcaption>
+      </div>
     </figure>
   )
 }
