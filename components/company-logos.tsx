@@ -54,7 +54,7 @@ function logoStyle({ ratio, crop }: CompanyLogo): CSSProperties {
 export function LogoStrip() {
   return (
     <div className={styles.logoBlock}>
-      <p className={styles.logoTag}>Teams I&apos;ve worked with</p>
+      <p className={styles.logoTag}>Past Collaborators</p>
       <ul className={styles.logoGrid}>
         {companyLogos.map((company, index) => (
           <Fragment key={company.name}>
