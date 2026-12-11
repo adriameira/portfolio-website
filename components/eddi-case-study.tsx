@@ -166,6 +166,15 @@ export function EddiCaseStudy() {
 
       <main className={caseStyles.caseStudyMain} id="top">
         <section className={caseStyles.hero} data-appear aria-labelledby="eddi-title">
+          <a
+            className={styles.companyLink}
+            href="https://www.eddifi.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit Eddi website (opens in a new tab)"
+          >
+            <img className={styles.companyLogo} src="/logos/eddi.svg" alt="Eddi" />
+          </a>
           <ul className={caseStyles.heroChips} aria-label="Project themes">
   {["AI", "B2B SAAS", "CONVERSION", "END-TO-END OWNERSHIP"].map((chip) => (
   <li key={chip} className={caseStyles.heroChip}>{chip}</li>
