@@ -351,51 +351,100 @@
 
 .content :global(.portfolio-page) [class*="__storySummary"] {
   display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 0;
+  grid-template-columns: minmax(0, 1fr);
   width: 100% !important;
   max-width: 720px;
   margin-left: auto !important;
   margin-right: auto !important;
 }
 
-.content :global(.portfolio-page) [class*="__storySummary"] > :is(p, div, dl) {
-  grid-column: 1 / -1;
+.content :global(.portfolio-page) [class*="__storySummary"] > :is(p, div) {
   margin-left: 0 !important;
   margin-right: 0 !important;
   max-width: 720px !important;
-  order: 0;
 }
 
-.content :global(.portfolio-page) [class*="__projectMeta"] {
+@property --frame-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.content :global(.portfolio-page) [data-project-frame] {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  row-gap: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: 24px 0 0 !important;
+  padding: 20px;
+  border: 1px solid #3a393a;
+  border-radius: 4px;
+}
+
+.content :global(.portfolio-page) [data-project-frame]::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: 4px;
+  background: conic-gradient(from var(--frame-angle), transparent 0 70%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0.95) 90%, transparent 95% 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: frame-lightning 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes frame-lightning {
+  to {
+    --frame-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content :global(.portfolio-page) [data-project-frame]::after {
+    animation: none;
+  }
+}
+
+.content :global(.portfolio-page) [data-project-frame] > [class*="__projectMeta"] {
   display: contents !important;
 }
 
-.content :global(.portfolio-page) [class*="__projectMeta"] > div {
+.content :global(.portfolio-page) [data-project-frame] [class*="__projectMeta"] > div {
   margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
 }
 
-.content :global(.portfolio-page) [class*="__projectMeta"] > div:nth-child(1),
-.content :global(.portfolio-page) [class*="__projectMeta"] > div:nth-child(2) {
-  grid-column: auto;
+.content :global(.portfolio-page) [data-project-frame] [class*="__projectMeta"] > div:nth-child(1),
+.content :global(.portfolio-page) [data-project-frame] [class*="__projectMeta"] > div:nth-child(2) {
   order: 1;
-  margin-top: 24px !important;
-  padding-top: 24px;
-  border-top: 1px solid #3a393a;
 }
 
-.content :global(.portfolio-page) [class*="__projectMeta"] > div:nth-child(2) {
-  padding-left: 40px;
-}
-
-.content :global(.portfolio-page) [class*="__projectMeta"] > div:nth-child(3) {
+.content :global(.portfolio-page) [data-project-frame] [class*="__projectMeta"] > div:nth-child(3) {
   grid-column: 1 / -1;
   order: 3;
-  margin-top: 24px !important;
 }
 
-.content :global(.portfolio-page) [class*="__storySummary"] > [class*="__contributions"] {
+.content :global(.portfolio-page) [data-project-frame] > [class*="__contributions"] {
+  grid-column: 1 / -1;
   order: 2;
+  margin: 0 !important;
+  max-width: none !important;
+}
+
+.content :global(.portfolio-page) [data-project-frame] :is(dt, h3) {
+  line-height: 1.2;
+}
+
+.content :global(.portfolio-page) [data-project-frame] :is(dd, li) {
+  line-height: 1.4;
 }
 
 .content :global(.portfolio-page) main > section[class*="__overview"] :is([class*="__sectionHeading"], [class*="__eyebrow"], [class*="__storySummary"] > h2) {

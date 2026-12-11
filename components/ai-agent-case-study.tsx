@@ -174,6 +174,7 @@ export function AiAgentCaseStudy() {
               <p>
                 In its first year, users ran 250+ analyses and finished 78% of them. Getting there meant cutting the feature users asked for most—AI editing—and investing in explainability instead. Every score shows its criteria, its sources, and the benchmark behind it.
               </p>
+              <div data-project-frame>
               <dl className={`${styles.projectMeta} ${styles.aiAgentProjectMeta}`}>
                 <div>
                   <dt>Role</dt>
@@ -195,6 +196,7 @@ export function AiAgentCaseStudy() {
                     <li key={contribution}>{contribution}</li>
                   ))}
                 </ul>
+              </div>
               </div>
             </div>
           </section>

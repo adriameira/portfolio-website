@@ -177,6 +177,7 @@ export function EddiCaseStudy() {
               <p className={caseStyles.eyebrow}>Overview</p>
               <h2>I turned an AI match into a guided application.</h2>
               <p className={caseStyles.storyLead}>As Eddi&apos;s only designer, with no product manager, I owned grant matching end to end: problem framing, research, scope, design, and the foundations underneath it. The product had AI capability but lacked lacked direction.</p>
+              <div data-project-frame>
               <dl className={caseStyles.projectMeta}>
                 {projectDetails.map((detail) => (
                   <div key={detail.label}>
@@ -190,6 +191,7 @@ export function EddiCaseStudy() {
                 <ul>
                   {contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
                 </ul>
+              </div>
               </div>
             </div>
           </div>

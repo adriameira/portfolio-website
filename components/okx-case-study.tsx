@@ -76,6 +76,7 @@ export function OkxCaseStudy() {
                 Product, Global Management, and I each wanted a different MVP. In
                 its first three months, Brazil alone saw $7M+ deposited.
               </p>
+              <div data-project-frame>
               <dl className={styles.projectMeta}>
                 {projectDetails.map((detail) => (
                   <div key={detail.label}>
@@ -91,6 +92,7 @@ export function OkxCaseStudy() {
                     <li key={contribution}>{contribution}</li>
                   ))}
                 </ul>
+              </div>
               </div>
             </div>
           </div>

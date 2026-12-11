@@ -98,6 +98,7 @@ export function RacialJusticeCaseStudy() {
               <p className={styles.storyLead}>
                 After running research with users, I designed a dashboard where confirmed flags build themselves into patterns. It cut a five-hour charting task to seconds and lifted weekly active use 63%.
               </p>
+              <div data-project-frame>
               <dl className={styles.projectMeta}>
                 {projectDetails.map((detail) => (
                   <div key={detail.label}>
@@ -113,6 +114,7 @@ export function RacialJusticeCaseStudy() {
                     <li key={contribution}>{contribution}</li>
                   ))}
                 </ul>
+              </div>
               </div>
             </div>
           </div>
