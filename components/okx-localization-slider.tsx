@@ -8,7 +8,6 @@ type OkxLocalizationSliderProps = {
   label: string
   fitContent?: boolean
   controlsAtStart?: boolean
-  tightControls?: boolean
 }
 
 export function OkxLocalizationSlider({
@@ -16,7 +15,6 @@ export function OkxLocalizationSlider({
   label,
   fitContent = false,
   controlsAtStart = false,
-  tightControls = false,
 }: OkxLocalizationSliderProps) {
   const [activeIndex, setActiveIndex] = useState(0)
 
@@ -32,7 +30,7 @@ export function OkxLocalizationSlider({
         {items[activeIndex]}
       </div>
       <div
-        className={`${styles.localizationSliderControls} ${controlsAtStart ? styles.localizationSliderControlsAtStart : ""} ${tightControls ? styles.localizationSliderControlsTight : ""}`}
+        className={`${styles.localizationSliderControls} ${controlsAtStart ? styles.localizationSliderControlsAtStart : ""}`}
       >
         <div className={styles.localizationSliderDots} aria-label={`${label} slides`}>
           {items.map((_, index) => (

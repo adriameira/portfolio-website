@@ -307,10 +307,6 @@
   justify-content: flex-start;
 }
 
-.localizationSliderControlsTight {
-  margin-top: 0;
-}
-
 .localizationSliderDot:focus-visible {
   outline: 2px solid var(--portfolio-ink);
   outline-offset: 3px;

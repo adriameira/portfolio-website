@@ -337,7 +337,6 @@ export function OkxBrazilSection() {
             label="Stakeholder positions"
             fitContent
             controlsAtStart
-            tightControls
             items={stakeholderPositions.map((position) => (
               <article className={`${okxStyles.localizationCard} ${okxStyles.localizationTextCard}`} key={position.label}>
                 <div className={okxStyles.localizationContent}>
