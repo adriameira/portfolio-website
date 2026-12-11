@@ -304,6 +304,15 @@
   width: 100%;
 }
 
+.aboutHeader,
+.aboutCopy,
+.photos,
+.stats {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
 .aboutCopy p {
   margin: 0 0 16px;
   font-size: 16px;
