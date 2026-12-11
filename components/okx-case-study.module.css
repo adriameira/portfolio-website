@@ -56,14 +56,14 @@
 
 .requirementIcon {
   display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 24px;
+  height: 24px;
   place-items: center;
   margin-bottom: 1.25rem;
   border: 0;
-  border-radius: 999px;
-  background: var(--button-primary);
-  color: var(--foreground);
+  border-radius: 0;
+  background: transparent;
+  color: var(--portfolio-ink);
 }
 
 .centeredHeading {
@@ -172,6 +172,26 @@
 
 .stakeholderGridFirst {
   padding-top: 0;
+}
+
+.stakeholderColumn {
+  min-width: 0;
+  text-align: left;
+}
+
+.stakeholderColumn h4 {
+  margin: 0 0 0.5rem;
+  color: var(--portfolio-ink);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.stakeholderColumn p {
+  margin: 0;
+  color: var(--portfolio-stone);
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .argumentIntro {
@@ -333,6 +353,14 @@
   text-align: center;
 }
 
+.localizationOutcome {
+  margin-top: 2rem !important;
+  color: var(--portfolio-ink) !important;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem) !important;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
 .decisionCallout {
   width: min(100%, var(--case-study-visual-width));
   margin: 2rem auto 0;
@@ -404,8 +432,8 @@
 }
 
 .deckFigure {
-  background: var(--portfolio-surface);
-  }
+  background: transparent;
+}
 
 .deckFigure .mediaCaption {
   padding-top: 0;
@@ -419,7 +447,7 @@
   display: block;
   width: 100%;
   height: auto;
-  padding-top: 30px;
+  padding-top: 0 !important;
   object-fit: contain;
 }
 
