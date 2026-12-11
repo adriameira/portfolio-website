@@ -1004,7 +1004,7 @@
 
 .insightTrack .insightLabel {
   order: -1;
-  align-self: flex-end;
+  align-self: flex-start;
 }
 
 .insightTrack .insightHeading h3,
@@ -1019,7 +1019,7 @@
 }
 
 :global(.portfolio-page) .insightTrack .insightSlide .insightLabel {
-  margin-inline: auto 0 !important;
+  margin-inline: 0 !important;
   padding: 4px 12px;
   border: 1px solid #fff;
   border-radius: 40px;
