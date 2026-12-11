@@ -57,7 +57,7 @@ const works = [
 const civicRows = [
   {
     image: "/civic-thumbnails/taiwan-governance.png",
-    alt: "Illustration of a hexagonal hub connected to colored nodes beside a progress card and a laptop",
+    alt: "Illustration of colored speech bubbles flowing through a funnel into a document with a check mark",
     title: "Participatory governance in Taiwan",
     body: "Field research in Taiwan on how the Ministry of Digital Affairs brings citizens into policymaking. I interviewed government officials and mapped the ministry’s teams, its digital service standards, and the platforms where the public takes part.",
   },
@@ -75,7 +75,7 @@ const civicRows = [
   },
   {
     image: "/civic-thumbnails/somerville-map.png",
-    alt: "Illustration of a network of connected nodes beside a bar chart and a speech bubble",
+    alt: "Illustration of a grid of colored tiles with a flag beside a bar chart and a speech bubble",
     title: "Mapping Somerville’s immigrant support network",
     body: "Embedded with the City of Somerville’s Office of Immigrant Affairs, I mapped the nonprofits that serve the city’s immigrants. By combining interviews with analysis data, I turned the findings into recommendations for the city.",
   },
