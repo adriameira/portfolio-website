@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Eye, LockKeyhole, Mail, ShieldCheck, UsersRound } from "lucide-react"
+import { LockKeyhole, Mail, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
 import { ToolLogos } from "./tool-logos"
@@ -20,18 +20,15 @@ const contributions = [
 const problemLayers = [
   {
     label: "For users",
-    icon: UsersRound,
-    copy: "every policy went through slow, siloed review loops, and one regulatory change could ripple into dozens of documents.",
+    copy: "Every policy went through slow, siloed review loops, and one regulatory change could ripple into dozens of documents.",
   },
   {
     label: "For the product",
-    icon: Eye,
-    copy: "an AI score on its own wouldn't be acted on, or trusted, by the compliance officers accountable for the result.",
+    copy: "An AI score on its own wouldn't be acted on, or trusted, by the compliance officers accountable for the result.",
   },
   {
     label: "For Pyxos",
-    icon: ShieldCheck,
-    copy: "without trust, even a sophisticated AI feature would fail to win adoption or retain users, and the company's core bet rested on it.",
+    copy: "Without trust, even a sophisticated AI feature would fail to win adoption or retain users, and the company's core bet rested on it.",
   },
 ]
 
@@ -339,7 +336,6 @@ export function AiAgentCaseStudy() {
             <div className={styles.problemLayers}>
                 {problemLayers.map((layer) => (
                   <article className={styles.problemCard} key={layer.label}>
-                    <layer.icon className={styles.problemIcon} size={24} aria-hidden="true" />
                     <h3>{layer.label.replace(/^For /, "").replace(/^./, (c) => c.toUpperCase())}</h3>
                     <p>{layer.copy}</p>
                   </article>

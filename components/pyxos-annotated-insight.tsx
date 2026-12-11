@@ -26,7 +26,7 @@ const callouts = [
 export function PyxosAnnotatedInsight() {
   const [active, setActive] = useState(0)
   const callout = callouts[active]
-  const title = `${callout.condition} insight`
+  const title = callout.condition
 
   return (
     <figure className={styles.annotatedInsight}>
@@ -36,7 +36,6 @@ export function PyxosAnnotatedInsight() {
             <Lightbulb size={20} aria-hidden="true" />
             <h3>{title}</h3>
           </div>
-          <span className={styles.annotatedTag}>{title}</span>
         </div>
         <p className={styles.annotatedSlideText}>{callout.text}</p>
       </div>
