@@ -8,6 +8,7 @@ import { ToolLogos } from "./tool-logos"
 import styles from "./eddi-case-study.module.css"
 import { ResearchSlider } from "./eddi-research-slider"
 import { EddiIterationTabs } from "./eddi-iteration-tabs"
+import { EddiResultCounter } from "./eddi-result-counter"
 
 const projectDetails = [
   { label: "Role", value: "Senior Product Designer" },
@@ -237,7 +238,7 @@ export function EddiCaseStudy() {
             {designGoals.map(({ title, copy, icon: Icon }) => (
               <article key={title}>
                 <span className={styles.goalIcon} aria-hidden="true">
-                  <Icon size={32} strokeWidth={1.8} />
+                  <Icon size={14} strokeWidth={2} />
                 </span>
                 <h3>{title}</h3>
                 <p>{copy}</p>
@@ -277,9 +278,8 @@ export function EddiCaseStudy() {
         <CaseSection id="eddi-result-title" label="Result" title="One path from match to application" className={styles.resultSection}>
           <p>The redesigned flow takes an organization from a matched grant to a finished application in one guided path. Grants are organized by status. Eligibility comes first. Each required document is listed with what it needs. The AI drafts, explains, and checks every document against the funder’s rubric. Shared components give the next features a foundation to reuse.</p>
           <div className={styles.resultMetric}>
-            <strong>40%</strong>
-            <span>fewer steps in the grant-matching experience</span>
-            <span>• 3 new components (text input, card, button) built on HeroUI: the start of Eddi&apos;s first design system</span>
+            <EddiResultCounter value={40} />
+            <span>less steps in the grant-matching experience</span>
           </div>
           <div className={styles.resultAnimationPlaceholder}>
             <video

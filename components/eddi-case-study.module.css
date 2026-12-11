@@ -459,8 +459,8 @@
 
 .goalIcon {
   display: grid;
-  width: 4.4rem;
-  height: 4.4rem;
+  width: 24px;
+  height: 24px;
   flex: none;
   place-items: center;
   border-radius: 50%;
@@ -510,7 +510,7 @@
 .framingSection .goalGrid > article > p {
   margin: 0;
   color: var(--portfolio-stone);
-  font-size: 18px !important;
+  font-size: 16px !important;
   line-height: 1.55;
 }
 
@@ -678,6 +678,13 @@
   font-weight: 700;
   letter-spacing: -0.08em;
   line-height: 0.9;
+}
+
+.resultMetric strong span {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
 }
 
 .resultMetric span {
