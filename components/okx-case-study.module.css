@@ -351,6 +351,10 @@
   text-align: left;
 }
 
+.localizationTextCard {
+  border-radius: 0.5rem;
+}
+
 .localizationIcon {
   display: grid;
   width: 32px;
