@@ -430,8 +430,9 @@
   width: calc(100% + 48px);
   aspect-ratio: 1200 / 608;
   margin: 0 -24px 24px;
-  background: #000000;
-}
+  border-radius: 8px;
+  background: #2563eb;
+  }
 
 .experimentFramedMedia {
   position: absolute;
