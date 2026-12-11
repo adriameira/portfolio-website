@@ -421,14 +421,18 @@
 }
 
 .framingSection .goalGrid {
-  transform: scale(0.7);
-  transform-origin: top center;
-  margin-bottom: -30%;
+  width: 100%;
+  margin-bottom: 0;
 }
 
-.framingSection > div:nth-child(2) {
-  height: 622px;
-  padding-bottom: 110px;
+.framingSection .goalGrid article {
+  min-height: 0;
+  padding: 2rem;
+}
+
+.framingSection .goalGrid h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.25rem;
 }
 
 .framingSection > div:nth-child(2) > p {
