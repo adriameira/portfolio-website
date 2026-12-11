@@ -74,7 +74,7 @@ const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Adria Meira',
-  alternateName: 'Adi Meira',
+  alternateName: 'Adria Meira',
   jobTitle: 'Senior Product Designer',
   url: 'https://a-meira.com',
   address: {

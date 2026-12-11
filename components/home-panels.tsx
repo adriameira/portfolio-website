@@ -174,7 +174,7 @@ export function AboutPanel() {
         <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>About</h2>
         <div className={styles.aboutHeader}>
           <h1 className={`${styles.h1} ${styles.aboutTitle}`} id="about-title">
-            Oi, I&apos;m Adi!
+            Oi, I&apos;m Adria!
             <br />
             I design products people trust
           </h1>
@@ -201,7 +201,7 @@ export function AboutPanel() {
           <div className={styles.photoFrame}>
             <Image
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-1-MSYfEWS0W4HMPF2551wLtwgLJDgdpt.png"
-              alt="Adi's cat relaxing on the floor"
+              alt="Adria's cat relaxing on the floor"
               fill
               sizes="(max-width: 700px) 100vw, 30vw"
             />
@@ -211,7 +211,7 @@ export function AboutPanel() {
           <div className={styles.photoFrame}>
             <Image
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_5242-KTZM2qRHj4GCgg6xBPeiMO9EjHs8xg.jpg"
-              alt="Adi standing beneath the Harvard University banner"
+              alt="Adria standing beneath the Harvard University banner"
               fill
               sizes="(max-width: 700px) 100vw, 30vw"
             />
@@ -221,7 +221,7 @@ export function AboutPanel() {
           <div className={styles.photoFrame}>
             <Image
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-2-jXkjKfrIhH8EpLxRTlocURSV2g9WOn.png"
-              alt="Adi's bicycle parked on a wooden dock beside the water"
+              alt="Adria's bicycle parked on a wooden dock beside the water"
               fill
               sizes="(max-width: 700px) 100vw, 30vw"
             />

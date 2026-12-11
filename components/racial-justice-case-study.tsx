@@ -54,8 +54,8 @@ export function RacialJusticeCaseStudy() {
   return (
     <div className={`portfolio-page ${styles.caseStudyPage}`}>
       <header className="portfolio-header">
-        <Link className="wordmark" href="/" aria-label="Adi Meira, home">
-          ADI MEIRA
+        <Link className="wordmark" href="/" aria-label="Adria Meira, home">
+          ADRIA MEIRA
         </Link>
         <nav className="portfolio-nav" aria-label="About, CV and contact navigation">
           <a className="portfolio-nav-about" href="/about">ABOUT</a>

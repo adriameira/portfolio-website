@@ -7,8 +7,8 @@ export function CivicCaseStudy({ work }: { work: CivicWork }) {
   return (
     <div className="portfolio-page">
       <header className="portfolio-header">
-        <Link className="wordmark" href="/" aria-label="Adi Meira, home">
-          ADI MEIRA
+        <Link className="wordmark" href="/" aria-label="Adria Meira, home">
+          ADRIA MEIRA
         </Link>
         <nav className="portfolio-nav" aria-label="About, CV and contact navigation">
           <Link className="portfolio-nav-about" href="/about">ABOUT</Link>
