@@ -302,6 +302,12 @@ export function AiAgentCaseStudy() {
             </div>
 
             <div className={`${styles.researchSubsection} ${styles.researchSubsectionReverse}`}>
+              <div className={styles.researchCopy}>
+                <h3 className={styles.researchSubheading}>Benchmark: how action-led products drive follow-through</h3>
+                <p>
+                  The product’s job was to get policies changed, not only analyzed. So I also benchmarked products built around getting people to act, to learn how they turn information into progress.
+                </p>
+              </div>
               <div className={styles.researchVisuals}>
                 <div className={`${styles.insightGrid} ${styles.benchmarkGrid}`}>
                   {benchmarkFindings.map((finding) => (
@@ -314,12 +320,6 @@ export function AiAgentCaseStudy() {
                     </article>
                   ))}
                 </div>
-              </div>
-              <div className={styles.researchCopy}>
-                <h3 className={styles.researchSubheading}>Benchmark: how action-led products drive follow-through</h3>
-                <p>
-                  The product’s job was to get policies changed, not only analyzed. So I also benchmarked products built around getting people to act, to learn how they turn information into progress.
-                </p>
               </div>
             </div>
           </div>
