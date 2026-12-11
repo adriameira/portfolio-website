@@ -1009,5 +1009,8 @@
 
 :global(.portfolio-page) .insightTrack .insightSlide .insightLabel {
   margin-inline: auto 0 !important;
+  padding-left: 20px;
+  border-left: 1px dotted #fff;
+  font-size: 12px;
   text-align: right;
-}
+  }
