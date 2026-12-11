@@ -460,8 +460,24 @@
   flex: none;
   place-items: center;
   border-radius: 50%;
-  background: var(--portfolio-accent);
-  color: var(--portfolio-ink);
+  background: #fff;
+  color: var(--background);
+}
+
+.goalIcon svg {
+  fill: var(--background);
+}
+
+.goalGrid article,
+.goalGrid h3,
+.goalGrid p {
+  text-align: left;
+}
+
+.goalGrid h3 {
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+  padding-left: 0;
 }
 
 .iterationHeading > span {
@@ -508,7 +524,7 @@
 
 .iterationTabList {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.5rem;
   border-bottom: 1px solid var(--portfolio-border);
 }
@@ -535,7 +551,7 @@
 
 .iterationPanel {
   padding: 1.5rem 0;
-  text-align: center;
+  text-align: left;
 }
 
 .iterationTitle {
@@ -544,7 +560,7 @@
 
 .iterationCopy {
   max-width: 720px;
-  margin: 0 auto;
+  margin: 0;
   color: var(--portfolio-stone);
   line-height: 1.6;
 }
@@ -552,10 +568,10 @@
 /* Let iteration screenshots fill the wider frame beyond the portfolio-wide image cap. */
 .iterationTabs .iterationScreenImage {
   display: block;
-  width: min(840px, 100vw);
-  max-width: 840px !important;
+  width: 100%;
+  max-width: 720px !important;
   height: auto;
-  margin: 30px 0 0 calc(50% - min(420px, 50vw));
+  margin: 30px 0 0;
   padding: 0 !important;
   border-radius: 24px;
   filter: grayscale(1);
@@ -647,7 +663,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 7px;
-  margin: 40px auto 0;
+  margin: 40px 0 0;
   padding: 0;
   text-align: left;
 }
