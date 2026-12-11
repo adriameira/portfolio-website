@@ -3,7 +3,6 @@ const toolLogos = {
   FigJam: "/logos/tools/figjam.svg",
   "Figma Make": "/logos/tools/figma-make.svg",
   "Claude Design": "/logos/tools/claude.svg",
-  HeroUI: "/logos/tools/heroui.svg",
 } as const
 
 export type ToolName = keyof typeof toolLogos
@@ -25,11 +24,15 @@ export function ToolLogos({ tools }: { tools: ToolName[] }) {
             flex: "none",
             width: 24,
             height: 24,
-            borderRadius: 6,
-            backgroundImage: `url(${toolLogos[tool]})`,
-            backgroundSize: "contain",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: "center",
+            backgroundColor: "#fff",
+            WebkitMaskImage: `url(${toolLogos[tool]})`,
+            maskImage: `url(${toolLogos[tool]})`,
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
           }}
         />
       ))}

@@ -13,7 +13,7 @@ const projectDetails = [
   { label: "Role", value: "Senior Product Designer" },
   {
     label: "Tools",
-    value: <ToolLogos tools={["Figma", "Claude Design", "HeroUI"]} />,
+    value: <ToolLogos tools={["Figma", "Claude Design"]} />,
   },
   { label: "Team", value: "CEO & 3 Engineers (No PM)." },
 ]
