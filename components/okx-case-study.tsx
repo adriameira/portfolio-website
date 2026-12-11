@@ -10,12 +10,13 @@ import {
   OkxResearchSection,
   OkxResultsSection,
 } from "./okx-case-study-sections"
+import { ToolLogos } from "./tool-logos"
 import styles from "./racial-justice-case-study.module.css"
 import okxStyles from "./okx-case-study.module.css"
 
 const projectDetails = [
   { label: "Role", value: "Product Designer " },
-  { label: "Tools", value: "Figma" },
+  { label: "Tools", value: <ToolLogos tools={["Figma"]} /> },
   {
     label: "Team",
     value: "Me & 1 content designer & 2 PMs & 8 engineers",

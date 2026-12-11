@@ -4,13 +4,17 @@ import type { ReactNode } from "react"
 import { ArrowRight, Brain, Layers, Mail, MousePointerClick } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
 import caseStyles from "./racial-justice-case-study.module.css"
+import { ToolLogos } from "./tool-logos"
 import styles from "./eddi-case-study.module.css"
 import { ResearchSlider } from "./eddi-research-slider"
 import { EddiIterationTabs } from "./eddi-iteration-tabs"
 
 const projectDetails = [
   { label: "Role", value: "Senior Product Designer" },
-  { label: "Tools", value: "Figma, Claude Design, HeroUI" },
+  {
+    label: "Tools",
+    value: <ToolLogos tools={["Figma", "Claude Design", "HeroUI"]} />,
+  },
   { label: "Team", value: "CEO & 3 Engineers (No PM)." },
 ]
 

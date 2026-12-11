@@ -5,11 +5,15 @@ import { MetricsExplorer } from "./metrics-explorer"
 import { PrototypeSlider } from "./prototype-slider"
 import { ResultMetrics } from "./result-metrics"
 import { WordRevealObserver } from "./word-reveal"
+import { ToolLogos } from "./tool-logos"
 import styles from "./racial-justice-case-study.module.css"
 
 const projectDetails = [
   { label: "Role", value: "Senior Product Designer" },
-  { label: "Tools", value: "Figma, Figma Make, FigJam" },
+  {
+    label: "Tools",
+    value: <ToolLogos tools={["Figma", "Figma Make", "FigJam"]} />,
+  },
   { label: "Team", value: "Me & 1 Engineer & 1 Product Manager" },
 ]
 

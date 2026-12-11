@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Eye, LockKeyhole, Mail, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
+import { ToolLogos } from "./tool-logos"
 import styles from "./racial-justice-case-study.module.css"
 
 const contributions = [
@@ -182,7 +183,9 @@ export function AiAgentCaseStudy() {
                 </div>
                 <div>
                   <dt>Tools</dt>
-                  <dd>Figma, FigJam</dd>
+                  <dd>
+                    <ToolLogos tools={["Figma", "FigJam"]} />
+                  </dd>
                 </div>
                 <div>
                   <dt>Team</dt>
