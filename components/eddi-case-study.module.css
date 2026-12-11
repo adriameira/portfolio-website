@@ -1009,7 +1009,7 @@
 
 :global(.portfolio-page) .insightTrack .insightSlide .insightLabel {
   margin-inline: auto 0 !important;
-  padding: 4px;
+  padding: 4px 12px;
   border: 1px solid #fff;
   border-radius: 40px;
   font-size: 12px;
