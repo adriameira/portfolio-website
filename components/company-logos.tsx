@@ -14,6 +14,7 @@ const companyLogos: CompanyLogo[] = [
   { name: "Nike", src: "/logos/nike.svg?v=2", className: `${styles.logoImage} ${styles.logoNike}` },
   { name: "United Nations", src: "/logos/united-nations-white.png", className: `${styles.logoImage} ${styles.logoUn}` },
   { name: "Designlab", src: "/logos/designlab-white.png", className: styles.logoDesignlab },
+  { name: "City of Somerville", src: "/logos/city-of-somerville-white.png", className: styles.logoSomerville },
 ]
 
 export function LogoStrip() {
