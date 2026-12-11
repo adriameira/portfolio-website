@@ -4,6 +4,7 @@ import styles from "./racial-justice-case-study.module.css"
 import okxStyles from "./okx-case-study.module.css"
 import { FiatJourneyDiagram } from "./fiat-journey-diagram"
 import { OkxMetricCounter } from "./okx-metric-counter"
+import { OkxLocalizationSlider } from "./okx-localization-slider"
 
 const contextRequirements = [
   {
@@ -129,7 +130,7 @@ export function OkxContextSection() {
         <span>framing</span>
       </div>
       <div className={styles.sectionBody}>
-        <h3 className={okxStyles.stakeholderHeading} id="okx-framing-title">The problem: every new market was a custom build</h3>
+        <h3 className={`${okxStyles.stakeholderHeading} ${okxStyles.framingHeading}`} id="okx-framing-title">The problem: every new market was a custom build</h3>
         <div className={okxStyles.stakeholderGrid}>
           <article className={okxStyles.stakeholderColumn}>
             <h4>Users</h4>
@@ -332,25 +333,25 @@ export function OkxBrazilSection() {
   disagreed on how users should interact with it.
   </p>
         <div className={okxStyles.localizationPanel}>
-          <div className={okxStyles.localizationRows} role="group" aria-label="Stakeholder positions">
-            {stakeholderPositions.map((position) => {
-              return (
-                <article className={`${okxStyles.localizationCard} ${okxStyles.localizationTextCard}`} key={position.label}>
-                  <div className={okxStyles.localizationContent}>
-                    <span className={okxStyles.localizationTeamLabel}>{position.label}</span>
-                    <h3>{position.title}</h3>
-                    <p>{position.copy}</p>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
+          <OkxLocalizationSlider
+            label="Stakeholder positions"
+            items={stakeholderPositions.map((position) => (
+              <article className={`${okxStyles.localizationCard} ${okxStyles.localizationTextCard}`} key={position.label}>
+                <div className={okxStyles.localizationContent}>
+                  <span className={okxStyles.localizationTeamLabel}>{position.label}</span>
+                  <h3>{position.title}</h3>
+                  <p>{position.copy}</p>
+                </div>
+              </article>
+            ))}
+          />
           <p className={okxStyles.localizationIntro}>I brought three arguments, each aimed at a different concern:</p>
-          <div className={`${okxStyles.localizationRows} ${okxStyles.localizationArguments}`} role="group" aria-label="Localization arguments">
-            {pixArguments.map((argument) => {
+          <OkxLocalizationSlider
+            label="Localization arguments"
+            items={pixArguments.map((argument) => {
               const Icon = argument.icon
               return (
-                <article className={okxStyles.localizationCard} key={argument.label}>
+                <article className={`${okxStyles.localizationCard} ${okxStyles.localizationArguments}`} key={argument.label}>
                   <span className={okxStyles.localizationIcon} aria-hidden="true">
                     <Icon size={24} strokeWidth={1.8} />
                   </span>
@@ -361,7 +362,7 @@ export function OkxBrazilSection() {
                 </article>
               )
             })}
-          </div>
+          />
         </div>
         <p className={okxStyles.localizationOutcome}>
           My proposal shipped: copy and paste only. Product made the final call,

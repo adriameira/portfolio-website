@@ -27,7 +27,7 @@
 .requirementColumn {
   position: relative;
   min-width: 0;
-  padding: 1.5rem;
+  padding: 1.5rem 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -162,12 +162,16 @@
   text-align: left;
 }
 
+.framingHeading {
+  margin-top: 0;
+}
+
 .stakeholderGrid {
   display: grid;
   width: min(100%, var(--case-study-visual-width));
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-  margin: 1.25rem auto 0;
+  margin: 0 auto;
 }
 
 .stakeholderGridFirst {
@@ -264,7 +268,7 @@
   width: 100%;
   margin: 0;
   padding: 20px 0;
-  background: var(--background);
+  background: var(--portfolio-surface);
   text-align: left;
 }
 
@@ -272,6 +276,73 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem 1.5rem;
+}
+
+.localizationSlider {
+  min-width: 0;
+}
+
+.localizationSlide {
+  min-height: 12rem;
+}
+
+.localizationSliderControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.localizationSliderNavigation {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.localizationSliderButton {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--localization-title);
+  cursor: pointer;
+}
+
+.localizationSliderButton:focus-visible,
+.localizationSliderDot:focus-visible {
+  outline: 2px solid var(--portfolio-ink);
+  outline-offset: 3px;
+}
+
+.localizationSliderStatus {
+  color: var(--localization-copy);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.localizationSliderDots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.localizationSliderDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--localization-copy);
+  cursor: pointer;
+}
+
+.localizationSliderDot[aria-current="true"] {
+  background: var(--localization-title);
+  transform: scale(1.25);
 }
 
 .localizationCard {
@@ -390,7 +461,7 @@
 .metricsGrid {
   display: flex;
   flex-direction: row;
-  gap: 43px;
+  gap: 0;
   margin-top: 0;
   text-align: left;
 }
@@ -445,6 +516,10 @@
   padding-left: 0 !important;
 }
 
+.deckFigure figcaption {
+  text-align: center;
+}
+
 .deckFigure .mediaCaption {
   padding-top: 0;
 }
@@ -458,6 +533,7 @@
   width: 100%;
   height: auto;
   padding-top: 0 !important;
+  padding-bottom: 0 !important;
   object-fit: contain;
 }
 
@@ -515,7 +591,7 @@
   display: block;
   width: 100%;
   height: auto;
-  padding-bottom: 16px !important;
+  padding-bottom: 0 !important;
 }
 
 .collaborationImage {
@@ -528,7 +604,7 @@
 }
 
 .collaborationWorkshopCaption {
-  padding-top: 16px !important;
+  padding-top: 0 !important;
   padding-bottom: 0 !important;
 }
 
