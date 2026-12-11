@@ -204,10 +204,18 @@
 }
 
 .content :global(.portfolio-page) main > section [class*="__sectionIndex"] {
-  align-self: stretch;
+  align-self: center;
+  width: min(100%, 720px);
   justify-content: flex-start;
   font-size: 12px;
   text-align: left;
+}
+
+.content :global(.portfolio-page) main > section :is([role="tablist"], [class*="__iterationTabs"], [class*="__iterationTabList"]) {
+  width: min(100%, 720px) !important;
+  max-width: 720px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
 
 .content :global(.portfolio-page) {
