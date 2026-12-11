@@ -326,9 +326,11 @@
 }
 
 .civicCard {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
   overflow: hidden;
   padding: 0 0 24px;
   border: 0;
@@ -341,14 +343,13 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  margin-bottom: 4px;
+  margin-bottom: 16px;
   border-radius: 0;
   object-fit: cover;
 }
 
 .civicCardTitle {
   margin: 0;
-  min-height: 3.75em;
   padding-inline: 24px;
   font-family: var(--font-bricolage-grotesque), sans-serif;
   font-size: 20px;

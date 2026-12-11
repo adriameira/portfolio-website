@@ -59,7 +59,7 @@ const civicRows = [
     image: "/civic-thumbnails/taiwan-governance.png",
     alt: "Illustration of a hexagonal hub connected to colored nodes beside a progress card and a laptop",
     title: "Participatory governance in Taiwan",
-    body: "Field research in Taiwan, through Harvard GSD, on how the Ministry of Digital Affairs brings citizens into policymaking. I interviewed government officials and mapped the ministry’s teams, its digital service standards, and the platforms where the public takes part: the Join petition site, vTaiwan and the Presidential Hackathon.",
+    body: "Field research in Taiwan on how the Ministry of Digital Affairs brings citizens into policymaking. I interviewed government officials and mapped the ministry’s teams, its digital service standards, and the platforms where the public takes part.",
   },
   {
     image: "/civic-thumbnails/aurora.png",
