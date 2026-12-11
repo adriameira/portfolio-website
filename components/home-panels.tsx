@@ -174,7 +174,9 @@ export function AboutPanel() {
         <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>About</h2>
         <div className={styles.aboutHeader}>
           <h1 className={`${styles.h1} ${styles.aboutTitle}`} id="about-title">
-            Oi, I&apos;m Adi! I design products people trust
+            Oi, I&apos;m Adi!
+            <br />
+            I design products people trust
           </h1>
         </div>
         <div className={styles.aboutCopy}>
