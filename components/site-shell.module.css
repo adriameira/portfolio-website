@@ -302,7 +302,7 @@
 
 .civicCards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -311,7 +311,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 0;
   border-radius: 20px;
   background: #262526;
 }
@@ -335,7 +335,8 @@
 
 @media (max-width: 600px) {
   .civicCards {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+    overflow-x: auto;
   }
 }
 
