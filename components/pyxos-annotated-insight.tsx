@@ -30,7 +30,7 @@ export function PyxosAnnotatedInsight() {
 
   return (
     <figure className={styles.annotatedInsight}>
-      <div className={styles.annotatedSlide} aria-live="polite">
+      <div key={active} className={styles.annotatedSlide} aria-live="polite">
         <div className={styles.annotatedSlideHeader}>
           <div className={styles.annotatedSlideTitle}>
             <Lightbulb size={20} aria-hidden="true" />
