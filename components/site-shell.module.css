@@ -335,6 +335,16 @@
   background: #262526;
 }
 
+.civicThumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
 .civicCardTitle {
   margin: 0;
   font-family: var(--font-bricolage-grotesque), sans-serif;

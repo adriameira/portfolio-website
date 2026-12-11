@@ -56,18 +56,26 @@ const works = [
 
 const civicRows = [
   {
+    image: "/civic-thumbnails/cerro-de-pasco.png",
+    alt: "Illustration of a mountain landscape beside a network of connected nodes",
     title: "Engagement strategy for a post-mining city in Peru",
     body: "I led stakeholder mapping with the municipality and connected the city’s Urban Development Plan 2033 to a development framework.",
   },
   {
+    image: "/civic-thumbnails/story-swap.png",
+    alt: "Illustration of a fan of playing cards beside two chat bubbles",
     title: "A game to spark trust between the City of Boston and residents",
     body: "I worked with Boston’s Planning Department, community leaders and a historian to design a card game for intergenerational conversations about planning.",
   },
   {
+    image: "/civic-thumbnails/trellick-tower.png",
+    alt: "Illustration of a residential tower beside a group of circles around a pill shape",
     title: "Service journey mapping with social housing residents in London",
     body: "I joined two days of workshops at Trellick Tower and Edenham Estate, co-designing a process that gives residents a say in repairs and contractors.",
   },
   {
+    image: "/civic-thumbnails/rio-platform.png",
+    alt: "Illustration of a cluster of circles connected by a dotted line to a computer monitor",
     title: "A digital platform to shape policy in Rio de Janeiro",
     body: "I connected in-person meetings with online forums organized by theme and neighborhood. The mayoral program reached the runoff with 40.6% of the vote.",
   },
@@ -147,6 +155,14 @@ export function CivicPanel() {
       <div className={styles.civicCards}>
         {civicRows.map((row) => (
           <article className={styles.civicCard} key={row.title}>
+            <Image
+              className={styles.civicThumb}
+              src={row.image}
+              alt={row.alt}
+              width={1200}
+              height={675}
+              sizes="(max-width: 600px) 100vw, 25vw"
+            />
             <h3 className={styles.civicCardTitle}>{row.title}</h3>
             <p className={styles.civicCardBody}>{row.body}</p>
           </article>
