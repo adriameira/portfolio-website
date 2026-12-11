@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     url: 'https://a-meira.com',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og/home.png',
         width: 1200,
         height: 630,
         alt: 'Adria Meira, Senior Product Designer in fintech and AI',
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: "Adria Meira – Senior Product Designer",
     description:
       'Adria Meira is a Senior Product Designer in Boston specializing in fintech, AI and compliance UX. Ex-OKX, Harvard GSD. Case studies in KYC, AI agents and design systems.',
-    images: ['/og-image.png'],
+    images: ['/og/home.png'],
   },
 }
 

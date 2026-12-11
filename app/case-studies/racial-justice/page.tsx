@@ -12,7 +12,9 @@ export const metadata: Metadata = {
       "Turned an AI-assisted deed review tool into a self-serve analytics dashboard, raising weekly active users 63% in its first months.",
     url: "https://a-meira.com/case-studies/racial-justice",
     type: "article",
+    images: [{ url: "/og/case-studies-racial-justice.png", width: 1200, height: 630, alt: "Racial justice analytics case study" }],
   },
+  twitter: { card: "summary_large_image", images: ["/og/case-studies-racial-justice.png"] },
 }
 
 export default function RacialJusticePage() {

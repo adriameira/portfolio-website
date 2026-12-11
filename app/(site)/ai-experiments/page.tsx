@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: "Adria Meira – Senior Product Designer",
   description: "Coming soon: prototypes and experiments built with AI by Adria Meira.",
   alternates: { canonical: "/ai-experiments" },
+  openGraph: {
+    title: "Adria Meira – Senior Product Designer",
+    description: "Coming soon: prototypes and experiments built with AI by Adria Meira.",
+    url: "https://a-meira.com/ai-experiments",
+    images: [{ url: "/og/ai-experiments.png", width: 1200, height: 630, alt: "AI Experiments by Adria Meira" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og/ai-experiments.png"] },
 }
 
 export default function AiExperimentsPage() {
