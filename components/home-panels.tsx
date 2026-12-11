@@ -284,7 +284,7 @@ const experiments = [
       "A flag-learning game for children, designed and built with AI. Regional levels, streaks and progress for each player make 195 countries feel achievable. Tested with young users.",
     href: "https://lucas-davi-world.vercel.app",
     links: [
-      { label: "Read the story on Medium", href: "https://medium.com/@adriameira" },
+      { label: "Read the story on Medium", href: "https://medium.com/@adriameira/vibe-coding-a-mini-app-for-my-cousins-f81551503772" },
     ] as { label: string; href?: string }[],
     media: "/lucas-davi-world.gif",
     mediaAlt: "Mobile walkthrough of the Lucas & Davi in the World game: start screen, player select, level select and a flag question",

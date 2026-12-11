@@ -54,8 +54,7 @@ export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
         </div>
         <div className={styles.intro}>
           <p>Senior Product Designer</p>
-          <p>Harvard University Alumna</p>
-          <p>Ex-fintech, AI, and politics</p>
+          <p>Harvard GSD Alumna</p>
           <p>🇺🇸 🇧🇷 🌍</p>
         </div>
         <div
