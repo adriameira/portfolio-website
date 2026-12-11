@@ -86,6 +86,26 @@
   text-transform: uppercase;
 }
 
+.heroChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: min(100%, var(--case-study-text-width));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heroChip {
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: 32px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
 .heroTitle {
   width: min(100%, var(--case-study-text-width));
   max-width: var(--case-study-text-width);
