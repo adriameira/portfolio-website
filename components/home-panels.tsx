@@ -56,16 +56,34 @@ const works = [
 
 const civicRows = [
   {
-    image: "/civic-thumbnails/cerro-de-pasco.png",
-    alt: "Illustration of a mountain landscape beside a network of connected nodes",
-    title: "Engagement strategy for a post-mining city in Peru",
-    body: "I led stakeholder mapping with the municipality and connected the city’s Urban Development Plan 2033 to a development framework.",
+    image: "/civic-thumbnails/taiwan-governance.png",
+    alt: "Illustration of a hexagonal hub connected to colored nodes beside a progress card and a laptop",
+    title: "Participatory governance in Taiwan",
+    body: "Field research in Taiwan, through Harvard GSD, on how the Ministry of Digital Affairs brings citizens into policymaking. I interviewed government officials and mapped the ministry’s teams, its digital service standards, and the platforms where the public takes part: the Join petition site, vTaiwan and the Presidential Hackathon.",
+  },
+  {
+    image: "/civic-thumbnails/aurora.png",
+    alt: "Illustration of colored waves above a setting sun beside a map with location pins and a house",
+    title: "Support for Brazilian immigrant survivors of domestic violence in Greater Boston",
+    body: "Capstone, Harvard GSD. A Portuguese-language platform that maps Greater Boston’s existing support services, from emergency shelter to legal help, and explains how to reach them and what rights survivors have. Help exists, but language, fear and fragmented systems keep it out of reach.",
   },
   {
     image: "/civic-thumbnails/story-swap.png",
     alt: "Illustration of a fan of playing cards beside two chat bubbles",
     title: "A game to spark trust between the City of Boston and residents",
     body: "I worked with Boston’s Planning Department, community leaders and a historian to design a card game for intergenerational conversations about planning.",
+  },
+  {
+    image: "/civic-thumbnails/somerville-map.png",
+    alt: "Illustration of a network of connected nodes beside a bar chart and a speech bubble",
+    title: "Mapping Somerville’s immigrant support network",
+    body: "Embedded with the City of Somerville’s Office of Immigrant Affairs, I mapped the nonprofits that serve the city’s immigrants: who does what, for whom, and with what funding, as federal cuts reshape the field. I combined interviews with nonprofit leaders and an analysis of public grant and tax data, and turned the findings into four recommendations for the city.",
+  },
+  {
+    image: "/civic-thumbnails/cerro-de-pasco.png",
+    alt: "Illustration of a mountain landscape beside a network of connected nodes",
+    title: "Engagement strategy for a post-mining city in Peru",
+    body: "I led stakeholder mapping with the municipality and connected the city’s Urban Development Plan 2033 to a development framework.",
   },
   {
     image: "/civic-thumbnails/trellick-tower.png",
