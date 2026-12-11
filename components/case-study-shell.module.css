@@ -195,12 +195,19 @@
   border-radius: 0;
 }
 
-.content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]):nth-of-type(odd) {
+.content :global(.portfolio-page) main > section:nth-of-type(odd) {
+  background: var(--background);
+}
+
+.content :global(.portfolio-page) main > section:nth-of-type(even) {
   background: #232325;
 }
 
-.content :global(.portfolio-page) main > section:is([class*="caseSection"], [class*="overview"]):nth-of-type(even) {
-  background: var(--background);
+.content :global(.portfolio-page) main > section [class*="__sectionIndex"] {
+  align-self: stretch;
+  justify-content: flex-start;
+  font-size: 12px;
+  text-align: left;
 }
 
 .content :global(.portfolio-page) {
@@ -473,7 +480,7 @@
 
 .content :global(.portfolio-page) main > section[class*="__overview"] {
   padding-top: 8px !important;
-  background: transparent !important;
+  background: #232325 !important;
 }
 
 .content :global(.portfolio-page) :is(section, div, header)[class*="hero"] > :is(figure, video, img, picture, div),
