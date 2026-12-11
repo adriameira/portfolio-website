@@ -773,8 +773,25 @@
     width: 720px !important;
   }
 
+  .userFlowScroller {
+    justify-content: flex-start;
+  }
+
   .researchSlider {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .researchSlider .researchScreenshot {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .iterationTabs .iterationScreenImage {
+    width: 100% !important;
+    max-width: 100% !important;
   }
 
   .researchAccordion {
