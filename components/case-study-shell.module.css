@@ -410,3 +410,9 @@
   padding-top: 8px !important;
   background: transparent !important;
 }
+
+.content :global(.portfolio-page) :is(section, div, header)[class*="hero"] > :is(figure, video, img, picture, div),
+.content :global(.portfolio-page) :is(figure, video, img, picture) {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
