@@ -241,17 +241,17 @@
   padding-top: 40px !important;
 }
 
-.content :global(.portfolio-page) main > section:first-of-type [class*="__heroChips"] {
+.content :global(.portfolio-page) main > section:first-of-type [class*="_heroChips"] {
   color: #8c8c91;
 }
 
-.content :global(.portfolio-page) main > section:first-of-type [class*="__heroChip"]:not([class*="__heroChips"]) {
+.content :global(.portfolio-page) main > section:first-of-type [class*="_heroChip"]:not([class*="_heroChips"]) {
   font-size: 12px !important;
   font-weight: 400;
   letter-spacing: 2px;
 }
 
-.content :global(.portfolio-page) main > section [class*="__sectionIndex"] {
+.content :global(.portfolio-page) main > section [class*="_sectionIndex"] {
   align-self: center;
   width: min(100%, 720px);
   justify-content: flex-start;
@@ -259,11 +259,11 @@
   text-align: left;
   }
 
-  .content :global(.portfolio-page) main > section:has([class*="__sectionIndex"]) {
+  .content :global(.portfolio-page) main > section:has([class*="_sectionIndex"]) {
   row-gap: 12px !important;
   }
 
-.content :global(.portfolio-page) [class*="__sectionBody"] > :is([class*="__insightGrid"], [class*="__goalGrid"], [class*="__resultMetric"], [class*="__iterationTabs"], [class*="__researchSlider"], [class*="__foundationAnimation"], [class*="__resultAnimationPlaceholder"], [class*="__caseMedia"], [class*="__userFlowFigure"]) {
+.content :global(.portfolio-page) [class*="_sectionBody"] > :is([class*="_insightGrid"], [class*="_goalGrid"], [class*="_resultMetric"], [class*="_iterationTabs"], [class*="_researchSlider"], [class*="_foundationAnimation"], [class*="_resultAnimationPlaceholder"], [class*="_caseMedia"], [class*="_userFlowFigure"]) {
   box-sizing: border-box;
   width: min(100%, 720px) !important;
   max-width: 720px !important;
@@ -273,12 +273,12 @@
 }
 
 
-  .content :global(.portfolio-page) main > section [class*="__sectionBody"] > h2 {
+  .content :global(.portfolio-page) main > section [class*="_sectionBody"] > h2 {
   margin-top: 0 !important;
   margin-bottom: -8px !important;
   }
   
-.content :global(.portfolio-page) main > section :is([role="tablist"], [class*="__iterationTabs"], [class*="__iterationTabList"]) {
+.content :global(.portfolio-page) main > section :is([role="tablist"], [class*="_iterationTabs"], [class*="_iterationTabList"]) {
   width: min(100%, 720px) !important;
   max-width: 720px !important;
   margin-left: auto !important;
@@ -307,17 +307,17 @@
   border-radius: 8px !important;
 }
 
-.content :global(.portfolio-page) main > section[class*="__hero"] {
+.content :global(.portfolio-page) main > section[class*="_hero"] {
   margin-bottom: 0 !important;
   padding-bottom: 24px !important;
 }
 
-.content :global(.portfolio-page) main > section[class*="__hero"] + section[class*="__hero"] {
+.content :global(.portfolio-page) main > section[class*="_hero"] + section[class*="_hero"] {
   padding-top: 0 !important;
   padding-bottom: 48px !important;
 }
 
-.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) {
+.content :global(.portfolio-page) :is([class$="_story"], [class*="_story "]) {
   padding: 0 !important;
   margin: 0 !important;
   width: 100% !important;
@@ -328,7 +328,7 @@
   color: #f5f5f5 !important;
 }
 
-.content :global(.portfolio-page) [class*="__contributions"] h3 {
+.content :global(.portfolio-page) [class*="_contributions"] h3 {
   margin: 0 0 4px;
   font-size: 12px;
   font-weight: 600;
@@ -337,21 +337,21 @@
   color: #8f8f8f !important;
 }
 
-.content :global(.portfolio-page) [class*="__contributions"] {
+.content :global(.portfolio-page) [class*="_contributions"] {
   margin-top: 24px !important;
   padding-top: 0 !important;
   border-top: 0 !important;
 }
 
-.content :global(.portfolio-page) [class*="__projectMeta"] :is(dt, dd) {
+.content :global(.portfolio-page) [class*="_projectMeta"] :is(dt, dd) {
   margin: 0 !important;
 }
 
-.content :global(.portfolio-page) [class*="__projectMeta"] dt + dd {
+.content :global(.portfolio-page) [class*="_projectMeta"] dt + dd {
   margin-top: 4px !important;
 }
 
-.content :global(.portfolio-page) [class*="__contributions"] ul {
+.content :global(.portfolio-page) [class*="_contributions"] ul {
   display: flex !important;
   flex-direction: column;
   gap: 12px;
@@ -360,19 +360,19 @@
   list-style: disc;
 }
 
-.content :global(.portfolio-page) [class*="__contributions"] li {
+.content :global(.portfolio-page) [class*="_contributions"] li {
   margin: 0 !important;
 }
 
-.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) :is(h2, p, dd, li, summary) {
+.content :global(.portfolio-page) :is([class$="_story"], [class*="_story "]) :is(h2, p, dd, li, summary) {
   color: #f5f5f5 !important;
 }
 
-.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) :is(dt, [class*="__eyebrow"], [class*="__contributionToggle"]) {
+.content :global(.portfolio-page) :is([class$="_story"], [class*="_story "]) :is(dt, [class*="_eyebrow"], [class*="_contributionToggle"]) {
   color: #8f8f8f !important;
 }
 
-.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) :is([class*="__contributions"], [class*="__contributionToggle"]) {
+.content :global(.portfolio-page) :is([class$="_story"], [class*="_story "]) :is([class*="_contributions"], [class*="_contributionToggle"]) {
   border-color: #3a393a !important;
 }
 
@@ -380,7 +380,7 @@
   margin-top: 0 !important;
 }
 
-.content :global(.portfolio-page) [class*="__sectionBody"] {
+.content :global(.portfolio-page) [class*="_sectionBody"] {
   display: grid !important;
   width: 100% !important;
   grid-template-columns: minmax(0, 1fr);
@@ -390,24 +390,24 @@
   text-align: left !important;
 }
 
-.content :global(.portfolio-page) [class*="__sectionBody"] > :not(p) {
+.content :global(.portfolio-page) [class*="_sectionBody"] > :not(p) {
   grid-column: 1 / -1;
 }
 
-.content :global(.portfolio-page) [class*="__sectionBody"] > p {
+.content :global(.portfolio-page) [class*="_sectionBody"] > p {
   width: 100% !important;
   max-width: 720px !important;
   margin: 0 auto !important;
 }
 
-.content :global(.portfolio-page) :is([class*="__heroIntro"], [class*="__heroIntro"] p) {
+.content :global(.portfolio-page) :is([class*="_heroIntro"], [class*="_heroIntro"] p) {
   width: 100% !important;
   max-width: 720px !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
 
-.content :global(.portfolio-page) [class*="__heroIntro"] p {
+.content :global(.portfolio-page) [class*="_heroIntro"] p {
   margin: 0 auto !important;
 }
 
@@ -417,7 +417,7 @@
   margin-right: auto !important;
 }
 
-.content :global(.portfolio-page) [class*="__goalGrid"] :is(h3, p) {
+.content :global(.portfolio-page) [class*="_goalGrid"] :is(h3, p) {
   margin-left: 0 !important;
   margin-right: 0 !important;
 }
@@ -429,21 +429,21 @@
   margin-right: auto;
 }
 
-.content :global(.portfolio-page) [class*="__sectionBody"] > * {
+.content :global(.portfolio-page) [class*="_sectionBody"] > * {
   width: 100% !important;
   max-width: 720px !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
 
-.content :global(.portfolio-page) :is([class$="__story"], [class*="__story "]) {
+.content :global(.portfolio-page) :is([class$="_story"], [class*="_story "]) {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
   justify-content: center;
   row-gap: 32px !important;
 }
 
-.content :global(.portfolio-page) [class*="__storySummary"] {
+.content :global(.portfolio-page) [class*="_storySummary"] {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr);
   width: 100% !important;
@@ -452,7 +452,7 @@
   margin-right: auto !important;
 }
 
-.content :global(.portfolio-page) [class*="__storySummary"] > :is(p, div) {
+.content :global(.portfolio-page) [class*="_storySummary"] > :is(p, div) {
   margin-left: 0 !important;
   margin-right: 0 !important;
   max-width: 720px !important;
@@ -507,21 +507,21 @@
   }
 }
 
-.content :global(.portfolio-page) [data-project-frame] > [class*="__projectMeta"] {
+.content :global(.portfolio-page) [data-project-frame] > [class*="_projectMeta"] {
   display: contents !important;
 }
 
-.content :global(.portfolio-page) [data-project-frame] [class*="__projectMeta"] > div {
+.content :global(.portfolio-page) [data-project-frame] [class*="_projectMeta"] > div {
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
 }
 
-.content :global(.portfolio-page) [data-project-frame] [class*="__projectMeta"] > div {
+.content :global(.portfolio-page) [data-project-frame] [class*="_projectMeta"] > div {
   order: 1;
 }
 
-.content :global(.portfolio-page) [data-project-frame] [class*="__projectMeta"] > div:nth-child(2) {
+.content :global(.portfolio-page) [data-project-frame] [class*="_projectMeta"] > div:nth-child(2) {
   order: 2;
 }
 
@@ -542,7 +542,7 @@
   border-radius: 6px;
 }
 
-.content :global(.portfolio-page) [data-project-frame] > [class*="__contributions"] {
+.content :global(.portfolio-page) [data-project-frame] > [class*="_contributions"] {
   flex: 0 0 100%;
   order: 2;
   margin: 0 !important;
@@ -557,19 +557,19 @@
   line-height: 1.4;
 }
 
-.content :global(.portfolio-page) main > section[class*="__overview"] :is([class*="__sectionHeading"], [class*="__eyebrow"], [class*="__storySummary"] > h2) {
+.content :global(.portfolio-page) main > section[class*="_overview"] :is([class*="_sectionHeading"], [class*="_eyebrow"], [class*="_storySummary"] > h2) {
   display: none !important;
 }
 
-.content :global(.portfolio-page) main > section[class*="__hero"]:first-of-type {
+.content :global(.portfolio-page) main > section[class*="_hero"]:first-of-type {
   padding-bottom: 0 !important;
 }
 
-.content :global(.portfolio-page) main > section[class*="__hero"][aria-labelledby="eddi-title"] {
+.content :global(.portfolio-page) main > section[class*="_hero"][aria-labelledby="eddi-title"] {
   margin-top: -17px !important;
 }
 
-.content :global(.portfolio-page) main > section[class*="__overview"] {
+.content :global(.portfolio-page) main > section[class*="_overview"] {
   padding-top: 8px !important;
   background: var(--background) !important;
 }
