@@ -66,7 +66,7 @@ const civicRows = [
     image: "/civic-thumbnails/aurora.png",
     alt: "Illustration of colored waves above a setting sun beside a map with location pins and a house",
     title: "Amplifying support for immigrant survivors of DV",
-    body: "Capstone, Harvard GSD. A Portuguese-language platform that maps Greater Boston’s existing support services, from emergency shelter to legal help, and explains how to reach them and what rights survivors have. Help exists, but language, fear and fragmented systems keep it out of reach.",
+    body: "Capstone, Harvard GSD. A Portuguese-language platform that maps Greater Boston’s existing support services, from emergency shelter to legal help, and explains how to reach them and what rights survivors have.",
   },
   {
     image: "/civic-thumbnails/story-swap.png",
@@ -90,7 +90,7 @@ const civicRows = [
     image: "/civic-thumbnails/trellick-tower.png",
     alt: "Illustration of a residential tower beside a group of circles around a pill shape",
     title: "Service journey mapping with social housing residents in London",
-    body: "I joined two days of workshops at Trellick Tower and Edenham Estate, to facilitate the process of a resident led procurement process.",
+    body: "I co-designed two days of workshops at Trellick Tower and Edenham Estate, to facilitate the process of a resident led procurement process.",
   },
   {
     image: "/civic-thumbnails/rio-platform.png",
