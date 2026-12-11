@@ -334,8 +334,10 @@ export function AiPanel() {
                 preload="metadata"
               />
             ) : experiment.media ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className={styles.experimentMedia} src={experiment.media} alt={experiment.mediaAlt} />
+              <span className={styles.experimentFrame}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={styles.experimentFramedMedia} src={experiment.media} alt={experiment.mediaAlt} />
+              </span>
             ) : null}
               <h3 className={styles.civicCardTitle}>{experiment.title}</h3>
             </a>

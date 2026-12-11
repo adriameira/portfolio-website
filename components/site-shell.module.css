@@ -418,8 +418,26 @@
 .experimentCard .experimentMedia {
   width: calc(100% + 48px);
   max-width: none;
-  margin: 0 -24px 8px;
+  margin: 0 -24px 24px;
   border-radius: 0;
+}
+
+.experimentCard .experimentFrame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% + 48px);
+  aspect-ratio: 1200 / 608;
+  margin: 0 -24px 24px;
+  background: #000000;
+}
+
+.experimentFramedMedia {
+  display: block;
+  height: 70%;
+  width: auto;
+  max-width: 70%;
+  object-fit: contain;
 }
 
 .aiHeader {
