@@ -8,15 +8,14 @@ import styles from "./case-study-shell.module.css"
 
 export function CaseStudyShell({
   slug,
-  logo,
   children,
 }: {
   slug: CaseStudySlug
-  logo?: { src: string; href: string }
   children: ReactNode
 }) {
   const index = caseStudies.findIndex((study) => study.slug === slug)
   const current = caseStudies[index]
+  const logo = current.logo
   const previous = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length]
   const next = caseStudies[(index + 1) % caseStudies.length]
 

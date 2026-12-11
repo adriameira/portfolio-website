@@ -918,3 +918,96 @@
   max-width: 100%;
   margin: 0 !important;
 }
+
+.insightTrack {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.insightTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.insightTrack:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.insightSlide {
+  display: flex;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  scroll-snap-align: start;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+}
+
+.insightHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.insightHeading h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.insightLabel {
+  flex: none;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.insightCopy {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.insightTrack .insightSlide {
+  align-items: stretch;
+  text-align: left;
+}
+
+.insightTrack .insightHeading {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.insightTrack .insightHeading h3,
+.insightTrack .insightCopy {
+  text-align: left;
+}
+
+:global(.portfolio-page) .insightTrack .insightSlide .insightHeading h3,
+:global(.portfolio-page) .insightTrack .insightSlide .insightCopy {
+  margin-inline: 0 !important;
+  max-width: none !important;
+}
+
+:global(.portfolio-page) .insightTrack .insightSlide .insightLabel {
+  margin-inline: auto 0 !important;
+  text-align: right;
+}

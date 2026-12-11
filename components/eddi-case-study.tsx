@@ -8,6 +8,7 @@ import { ToolLogos } from "./tool-logos"
 import styles from "./eddi-case-study.module.css"
 import { ResearchSlider } from "./eddi-research-slider"
 import { EddiGoalCarousel } from "./eddi-goal-carousel"
+import { EddiInsightCarousel } from "./eddi-insight-carousel"
 import { EddiIterationTabs } from "./eddi-iteration-tabs"
 import { EddiResultCounter } from "./eddi-result-counter"
 
@@ -138,19 +139,7 @@ function WorkflowFigure({
 }
 
 function ResearchFindings() {
-  return (
-    <div className={caseStyles.insightGrid}>
-      {findings.map((finding) => (
-        <article className={caseStyles.insightCard} key={finding.title}>
-          <div className={caseStyles.cardHeading}>
-            <h3>{finding.title}</h3>
-            <p className={caseStyles.cardLabel}>{finding.source}</p>
-          </div>
-          <p>{finding.copy}</p>
-        </article>
-      ))}
-    </div>
-  )
+  return <EddiInsightCarousel insights={findings} />
 }
 
 export function EddiCaseStudy() {

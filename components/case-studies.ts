@@ -4,6 +4,7 @@ export type CaseStudyEntry = {
   slug: CaseStudySlug
   company: string
   href: string
+  logo: { src: string; href: string }
   sections: { id: string; label: string }[]
 }
 
@@ -12,6 +13,7 @@ export const caseStudies: CaseStudyEntry[] = [
     slug: "eddi",
     company: "Eddi",
     href: "/case-studies/eddi",
+    logo: { src: "/logos/eddi.svg", href: "https://www.eddifi.ai" },
     sections: [
       { id: "eddi-story-title", label: "Overview" },
       { id: "eddi-context-title", label: "Context" },
@@ -28,6 +30,7 @@ export const caseStudies: CaseStudyEntry[] = [
     slug: "ai-agent",
     company: "Pyxos",
     href: "/case-studies/ai-agent",
+    logo: { src: "/logos/pyxos-overlay.svg", href: "https://www.pyxos.com" },
     sections: [
       { id: "overview-title", label: "Overview" },
       { id: "context-title", label: "Context" },
@@ -40,6 +43,7 @@ export const caseStudies: CaseStudyEntry[] = [
     slug: "okx",
     company: "OKX",
     href: "/case-studies/okx",
+    logo: { src: "/logos/okx-white.svg", href: "https://www.okx.com" },
     sections: [
       { id: "overview-title", label: "Overview" },
       { id: "okx-context-title", label: "Context" },

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function EddiCaseStudyPage() {
   return (
-    <CaseStudyShell slug="eddi" logo={{ src: "/logos/eddi.svg", href: "https://www.eddifi.ai" }}>
+    <CaseStudyShell slug="eddi">
       <EddiCaseStudy />
     </CaseStudyShell>
   )
