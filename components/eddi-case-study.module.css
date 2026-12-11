@@ -679,6 +679,12 @@
   line-height: 0.9;
 }
 
+@media (max-width: 720px) {
+  .resultMetric strong {
+    font-size: 56px;
+  }
+}
+
 .resultMetric strong span {
   font-size: inherit;
   font-weight: inherit;
