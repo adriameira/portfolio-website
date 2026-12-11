@@ -47,6 +47,10 @@
   color: #b8b8b8;
 }
 
+.intro p:nth-of-type(3) {
+  font-size: 20px;
+}
+
 .nav {
   display: flex;
   flex-direction: column;
