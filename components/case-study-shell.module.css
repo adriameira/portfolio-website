@@ -541,7 +541,7 @@
 
 .content :global(.portfolio-page) main > section[class*="__overview"] {
   padding-top: 8px !important;
-  background: #232325 !important;
+  background: var(--background) !important;
 }
 
 .content :global(.portfolio-page) :is(section, div, header)[class*="hero"] > :is(figure, video, img, picture, div),
