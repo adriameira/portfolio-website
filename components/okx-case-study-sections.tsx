@@ -335,6 +335,8 @@ export function OkxBrazilSection() {
         <div className={okxStyles.localizationPanel}>
           <OkxLocalizationSlider
             label="Stakeholder positions"
+            fitContent
+            tightControls
             items={stakeholderPositions.map((position) => (
               <article className={`${okxStyles.localizationCard} ${okxStyles.localizationTextCard}`} key={position.label}>
                 <div className={okxStyles.localizationContent}>
@@ -349,6 +351,7 @@ export function OkxBrazilSection() {
           <OkxLocalizationSlider
             label="Localization arguments"
             fitContent
+            controlsAtStart
             items={pixArguments.map((argument) => {
               const Icon = argument.icon
               return (

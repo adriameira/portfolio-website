@@ -303,6 +303,14 @@
   margin-top: 1.5rem;
 }
 
+.localizationSliderControlsAtStart {
+  justify-content: flex-start;
+}
+
+.localizationSliderControlsTight {
+  margin-top: 0;
+}
+
 .localizationSliderDot:focus-visible {
   outline: 2px solid var(--portfolio-ink);
   outline-offset: 3px;
@@ -335,10 +343,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
-  padding: 0;
+  padding: 1.5rem;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: var(--portfolio-surface);
   color: var(--localization-title);
   text-align: left;
 }
