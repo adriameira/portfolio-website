@@ -340,7 +340,7 @@ export function AiAgentCaseStudy() {
                 {problemLayers.map((layer) => (
                   <article className={styles.problemCard} key={layer.label}>
                     <layer.icon className={styles.problemIcon} size={24} aria-hidden="true" />
-                    <h3>{layer.label.replace("For ", "")}</h3>
+                    <h3>{layer.label.replace("For ", "").replace(/^users$/, "Users")}</h3>
                     <p>{layer.copy}</p>
                   </article>
                 ))}
