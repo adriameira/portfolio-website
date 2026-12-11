@@ -273,12 +273,7 @@ const experiments = [
     description:
       "An explorer that turns hundreds of thousands of New York City 311 service requests into what residents and city teams need to see: what's emerging, where, and how fast it gets resolved. Designed and built with Claude on NYC Open Data, with data expert Dânia Meira.",
     href: "https://meiradania.github.io/nyc311",
-    links: [
-      { label: "Claude", href: "https://claude.ai" },
-      { label: "NYC Open Data", href: "https://opendata.cityofnewyork.us" },
-      { label: "GitHub", href: "https://github.com/meiradania/nyc311" },
-      { label: "Case study coming soon" },
-    ] as { label: string; href?: string }[],
+    links: [{ label: "Case study coming soon" }] as { label: string; href?: string }[],
     media: "/nyc-311-explorer.mp4",
     poster: "/nyc-311-poster.jpg",
     mediaAlt: "NYC 311 Explorer overview with a map of open service requests across New York City and a list of emerging issues",
@@ -289,8 +284,6 @@ const experiments = [
       "A flag-guessing game designed, built and user-tested with its only two users: my nephews. Levels by region, streaks and progress for each explorer keep 195 countries from feeling endless. Built with AI and shipped on Vercel.",
     href: "https://lucas-davi-world.vercel.app",
     links: [
-      { label: "Vercel", href: "https://vercel.com" },
-      { label: "GitHub", href: "https://github.com/adriameira" },
       { label: "Read the story on Medium", href: "https://medium.com/@adriameira" },
     ] as { label: string; href?: string }[],
     media: "/lucas-davi-world.gif",
