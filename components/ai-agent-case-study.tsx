@@ -20,14 +20,17 @@ const contributions = [
 const problemLayers = [
   {
     label: "For users",
+    icon: UsersRound,
     copy: "every policy went through slow, siloed review loops, and one regulatory change could ripple into dozens of documents.",
   },
   {
     label: "For the product",
+    icon: Eye,
     copy: "an AI score on its own wouldn't be acted on, or trusted, by the compliance officers accountable for the result.",
   },
   {
     label: "For Pyxos",
+    icon: ShieldCheck,
     copy: "without trust, even a sophisticated AI feature would fail to win adoption or retain users, and the company's core bet rested on it.",
   },
 ]
@@ -327,26 +330,27 @@ export function AiAgentCaseStudy() {
 
         <section className={`${styles.caseSection} ${styles.researchInsights}`} data-appear aria-labelledby="problem-title">
           <div className={styles.sectionIndex}>
-            <span>The problem</span>
+            <span>PROBLEM FRAMING</span>
           </div>
           <div className={styles.sectionBody}>
             <div className={styles.researchCopy}>
-              <h2 id="problem-title">The problem, in three layers</h2>
-              <div className={styles.problemLayers}>
+              <h2 id="problem-title">From user pain to business risk</h2>
+            </div>
+            <div className={styles.problemLayers}>
                 {problemLayers.map((layer) => (
                   <article className={styles.problemCard} key={layer.label}>
-                    <span>{layer.label}</span>
+                    <layer.icon className={styles.problemIcon} size={24} aria-hidden="true" />
+                    <h3>{layer.label.replace("For ", "")}</h3>
                     <p>{layer.copy}</p>
                   </article>
                 ))}
-              </div>
             </div>
           </div>
         </section>
 
         <section className={`${styles.caseSection} ${styles.researchInsights}`} data-appear aria-labelledby="trust-title">
           <div className={styles.sectionIndex}>
-            <span>Trust</span>
+            <span>Synthesis</span>
           </div>
           <div className={styles.sectionBody}>
             <div className={styles.trustConditions}>
