@@ -129,21 +129,6 @@ export function RacialJusticeCaseStudy() {
           </div>
         </section>
 
-        <section className={styles.hero} data-appear aria-label="Dashboard preview">
-          <div className={styles.heroDashboard}>
-            <video
-              className={styles.originalVideo}
-              src="/case-studies/racial-justice-overview.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              aria-hidden="true"
-            />
-          </div>
-        </section>
-
         <section className={styles.caseSection} data-appear aria-labelledby="context-title">
           <div className={styles.sectionIndex}>
             <span>Context</span>

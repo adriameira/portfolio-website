@@ -205,19 +205,6 @@ export function EddiCaseStudy() {
           </div>
         </section>
 
-        <section className={caseStyles.hero} data-appear aria-label="Eddi workspace preview">
-          <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
-            <Image
-              className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
-              src="/case-studies/eddi-hero.svg"
-              alt="Eddi grant-matching workspace overview"
-              width={1512}
-              height={1263}
-            />
-            <figcaption className={`${caseStyles.mediaCaption} ${styles.contextCaption}`}>Eddi grant-matching workspace</figcaption>
-          </figure>
-        </section>
-
         <CaseSection id="eddi-context-title" label="Context" title="The main feature wasn't converting">
           <p>Eddi&apos;s system brings operational, financial and staffing data into a single platform. Its AI helps teams without technical expertise find grants, draft applications, manage funding and track outcomes.</p>
           <p>Grant matching was where that AI proved its value, and making it convert was the CEO&apos;s priority. Every match that stopped short of an application was AI work that never reached the customer.</p>

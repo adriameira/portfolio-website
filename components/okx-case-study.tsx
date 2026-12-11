@@ -105,23 +105,6 @@ export function OkxCaseStudy() {
 
         </section>
 
-        <section className={styles.hero} data-appear aria-label="OKX fiat deposit flow preview">
-          <div className={styles.heroDashboard}>
-            <video
-              className={okxStyles.heroVideo}
-              aria-label="Preview of the OKX fiat deposit flow"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            >
-              <source src="/case-studies/okx/okx_video.mp4" type="video/mp4" />
-              Your browser does not support this video format.
-            </video>
-          </div>
-        </section>
-
         <OkxContextSection />
 
         <OkxResearchSection />
