@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { education, extra, trainings, workExperience } from "./about-page"
 import { LogoStrip } from "./company-logos"
+import { StatCounter } from "./stat-counter"
 import { WorkMedia } from "./work-media"
 import styles from "./site-shell.module.css"
 
@@ -75,7 +76,7 @@ const civicRows = [
 const resumeSections = [
   { title: "Education", entries: education },
   { title: "Work Experience", entries: workExperience },
-  { title: "Trainings", entries: trainings },
+  { title: "Training", entries: trainings },
   { title: "Extra", entries: extra },
 ]
 
@@ -226,7 +227,7 @@ export function AboutPanel() {
       <dl className={styles.stats}>
         {stats.map((stat) => (
           <div className={styles.stat} key={stat.label}>
-            <dt className={styles.statNumber}>{stat.number}</dt>
+            <StatCounter className={styles.statNumber} value={Number(stat.number)} digits={stat.number.length} />
             <dd className={styles.statLabel} style={{ margin: 0 }}>
               {stat.label}
             </dd>
@@ -253,8 +254,13 @@ export function AboutPanel() {
             </ul>
           )
 
-          return section.title === "Education" ? (
-            <details className={styles.resumeAccordion} key={section.title} open>
+          return (
+            <details
+              className={styles.resumeAccordion}
+              key={section.title}
+              id={`${titleId}-section`}
+              open={section.title === "Education" ? true : undefined}
+            >
               <summary className={styles.resumeSummary}>
                 <span className={styles.resumeTitle} id={titleId}>
                   {section.title}
@@ -262,13 +268,6 @@ export function AboutPanel() {
               </summary>
               {entries}
             </details>
-          ) : (
-            <section key={section.title} aria-labelledby={titleId}>
-              <h3 className={styles.resumeTitle} id={titleId}>
-                {section.title}
-              </h3>
-              {entries}
-            </section>
           )
         })}
       </div>

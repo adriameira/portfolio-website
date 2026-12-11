@@ -10,6 +10,21 @@ type SiteSidebarProps = {
   caseStudy?: CaseStudySlug
 }
 
+const aboutSections = [
+  { label: "Education", id: "resume-Education-section" },
+  { label: "Work Experience", id: "resume-Work-Experience-section" },
+  { label: "Training", id: "resume-Training-section" },
+  { label: "Extra", id: "resume-Extra-section" },
+]
+
+function openAboutSection(id: string) {
+  const section = document.getElementById(id)
+  if (!(section instanceof HTMLDetailsElement)) return
+  section.open = true
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" })
+}
+
 export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
   return (
     <aside className={styles.sidebar}>
@@ -27,15 +42,27 @@ export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
             const className = `${styles.tab} ${selected ? styles.tabActive : ""}`
             if (onSelect) {
               return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  className={className}
-                  aria-pressed={selected}
-                  onClick={() => onSelect(tab.id)}
-                >
-                  {tab.label}
-                </button>
+                <div key={tab.id} className={styles.tabGroup}>
+                  <button
+                    type="button"
+                    className={className}
+                    aria-pressed={selected}
+                    onClick={() => onSelect(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                  {tab.id === "about" && selected ? (
+                    <ul className={styles.subNav} aria-label="About sections">
+                      {aboutSections.map((section) => (
+                        <li key={section.id}>
+                          <button type="button" className={styles.subTab} onClick={() => openAboutSection(section.id)}>
+                            {section.label}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               )
             }
             return (
