@@ -388,6 +388,13 @@
   margin: 0;
 }
 
+.insightGrid {
+  width: min(100%, 720px) !important;
+  max-width: 720px !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
 .overviewCard,
 .insightCard,
 .testingCard {

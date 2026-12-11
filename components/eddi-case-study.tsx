@@ -19,10 +19,9 @@ const projectDetails = [
 ]
 
 const contributions = [
-  "Framed the problem, established design goals, and set review criteria with the CEO and engineering team.",
-  "Audited the end-to-end grant-matching workflow, interviewed users, and analyzed support tickets with an AI bot connected to Slack.",
-  "Wrote the research protocol, facilitated sessions, synthesized findings, and translated them into user flows and prototypes.",
-  "Led four rounds of design reviews and built Eddi’s first design system on top of HeroUI.",
+  "Owned grant matching, Eddi's main feature, end to end. Framed the problem around stalled conversion, set the design goals the team used as review criteria, and made the scope calls with the CEO.",
+  "Combined user interviews, input from the team, and an analysis of support tickets into four breakdowns that set the redesign's priorities.",
+  "Started Eddi's first design system on the HeroUI library the engineers already used.",
 ]
 
 const applicationFlow = [
@@ -180,7 +179,7 @@ export function EddiCaseStudy() {
             <div className={caseStyles.storySummary}>
               <p className={caseStyles.eyebrow}>Overview</p>
               <h2>I turned an AI match into a guided application.</h2>
-              <p className={caseStyles.storyLead}>As Eddi&apos;s only designer, with no product manager, I owned grant matching end to end: problem framing, research, scope, design, and the foundations underneath it. The product had AI capability but lacked lacked direction.</p>
+              <p className={caseStyles.storyLead}>Eddi is an early-stage AI startup that helps institutions find and apply for grants. Its AI was able to match an organization to funding and draft application documents. But the core workflow wasn&apos;t converting, as people saw their matches and stopped there.</p>
               <div data-project-frame>
               <dl className={caseStyles.projectMeta}>
                 {projectDetails.map((detail) => (
@@ -214,9 +213,10 @@ export function EddiCaseStudy() {
           </figure>
         </section>
 
-        <CaseSection id="eddi-context-title" label="Context" title="An AI product with low conversion rates">
-          <p>Eddi&apos;s system brings operational, financial and staffing data into a single platform. Its AI help teams without technical expertise find grants, draft applications, manage funding and track outcomes.</p>
-          <p>I was the first design hire of the company, working directly with the CEO and engineers. With no product manager, product decisions defaulted to design: what problem we were solving, what success looked like, what to cut, and when a decision was final.</p>
+        <CaseSection id="eddi-context-title" label="Context" title="The main feature wasn't converting">
+          <p>Eddi&apos;s system brings operational, financial and staffing data into a single platform. Its AI helps teams without technical expertise find grants, draft applications, manage funding and track outcomes.</p>
+          <p>Grant matching was where that AI proved its value, and making it convert was the CEO&apos;s priority. Every match that stopped short of an application was AI work that never reached the customer.</p>
+          <p>I was the first design hire of the company, working directly with the CEO and engineers. With no product manager, product decisions defaulted to design: what problem Eddi was solving, what success looked like, what to cut, and when a decision was final.</p>
           <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
             <Image
               className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
@@ -230,12 +230,12 @@ export function EddiCaseStudy() {
         </CaseSection>
 
         <CaseSection id="eddi-research-title" label="Research" title="A flow with too much information, and not enough action" className={styles.researchSection}>
-          <p>My first step to understand how to redesign the grant matching feature was to map and analyze the current experience.&nbsp;</p>
+          <p>My first step was to audit the current experience to find where it lost people.</p>
           <ResearchSlider />
         </CaseSection>
 
         <CaseSection id="eddi-findings-title" label="user&apos;s perspective" title="The breakdowns ran through the whole journey">
-          <p>I interviewed users and Eddi&apos;s head of growth and implementation, who heard from customers every day. I also used an Slack AI bot to analyze the support tickets about the grant matching experience.&nbsp;These made me understand that people came to Eddi under pressure, looking for funding their organizations depended on. Dense screens added stress, unclear progress created anxiety, and too much information led to paralysis.&nbsp;</p>
+          <p>I interviewed users and Eddi&apos;s head of growth and implementation, who heard from customers every day. I also used an AI to analyze support tickets related to the grant matching experience.&nbsp;These made me understand that people came to Eddi under pressure, looking for funding their organizations depended on. Dense screens added stress, unclear progress created anxiety, and too much information led to paralysis.&nbsp;</p>
           <ResearchFindings />
         </CaseSection>
 
@@ -270,13 +270,13 @@ export function EddiCaseStudy() {
   </figure>
         </CaseSection>
 
-        <CaseSection id="eddi-iterations-title" label="Iterations" title="Polishing the Design with the CEO" className={styles.iterationSection}>
-          <p>I used Claude Design to build and refine interactive prototype, so each round&apos;s feedback became a working version the CEO and engineers could click through by the next review. That kept discussion focused on how the flow behaved, not on how it might behave.</p>
+        <CaseSection id="eddi-iterations-title" label="Iterations" title="Four desicions with the CEO" className={styles.iterationSection}>
+          <p>I used Claude Design to build and refine interactive prototypes, so each round&apos;s feedback became a working version the CEO and engineers could click through by the next review. That kept discussion focused on how the flow behaved, not on how it might behave.</p>
   <EddiIterationTabs rounds={iterations} />
         </CaseSection>
 
         <CaseSection id="eddi-foundations-title" label="Foundations" title="Building Eddi’s first design system">
-          <p>Every screen had been assembled from scratch, so inconsistencies piled up and design and engineering kept rebuilding the same pieces. Since the engineers already used HeroUI, I used the available Figma kit as the base and added Eddi’s visual identity on top. Text input, card, and button came first because they appeared on almost every screen.</p>
+          <p>Every screen had been assembled from scratch, so inconsistencies piled up and design and engineering kept rebuilding the same pieces. Since the engineers already used HeroUI, I used the available Figma kit as the base and added Eddi’s visual identity on top. Text input, card, and button came first because they appeared on almost every screen. Building on the engineers&apos; own library meant no migration cost and faster delivery for every feature after this one.</p>
           <div className={styles.foundationAnimation}>
             <img src="/case-studies/eddi-foundations-animation.svg" alt="Animated Eddi button variants" />
           </div>
@@ -287,6 +287,7 @@ export function EddiCaseStudy() {
           <div className={styles.resultMetric}>
             <strong>40%</strong>
             <span>fewer steps in the grant-matching experience</span>
+            <span>• 3 new components (text input, card, button) built on HeroUI: the start of Eddi&apos;s first design system</span>
           </div>
           <div className={styles.resultAnimationPlaceholder}>
             <video

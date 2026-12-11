@@ -289,7 +289,7 @@
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   border: 1px solid var(--portfolio-border);
-  border-radius: 24px;
+  border-radius: 8px;
   box-sizing: border-box;
   object-fit: cover;
 }
@@ -501,7 +501,7 @@
 }
 
 .iterationTabs {
-  width: min(100%, var(--case-study-visual-width, 880px));
+  width: min(100%, 720px);
   margin-top: 1.5rem;
   text-align: left;
 }
@@ -552,10 +552,10 @@
 /* Let iteration screenshots fill the wider frame beyond the portfolio-wide image cap. */
 .iterationTabs .iterationScreenImage {
   display: block;
-  width: 100%;
-  max-width: none !important;
+  width: min(840px, 100vw);
+  max-width: 840px !important;
   height: auto;
-  margin: 30px auto 0;
+  margin: 30px 0 0 calc(50% - min(420px, 50vw));
   padding: 0 !important;
   border-radius: 24px;
   filter: grayscale(1);
@@ -643,13 +643,13 @@
 
 .resultMetric {
   display: flex;
-  width: min(100%, var(--case-study-visual-width, 880px));
+  width: min(100%, 720px);
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 7px;
   margin: 40px auto 0;
   padding: 0;
-  text-align: center;
+  text-align: left;
 }
 
 .resultMetric strong {
@@ -661,9 +661,9 @@
 }
 
 .resultMetric span {
-  width: 377px;
+  width: auto;
   max-width: none;
-  white-space: nowrap;
+  white-space: normal;
   font-size: 16px;
   font-weight: 400;
   letter-spacing: -0.04em;
