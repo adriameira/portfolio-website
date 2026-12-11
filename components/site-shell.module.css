@@ -413,6 +413,17 @@
   text-decoration: none;
 }
 
+.experimentCard:nth-child(2) {
+  padding-top: 0;
+}
+
+.experimentCard:nth-child(2) .experimentMedia {
+  width: calc(100% + 48px);
+  max-width: none;
+  margin: 0 -24px 8px;
+  border-radius: 20px 20px 12px 12px;
+}
+
 .experimentCard:hover {
   background: #2e2d2e;
 }
