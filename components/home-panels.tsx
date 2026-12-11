@@ -57,19 +57,19 @@ const works = [
 const civicRows = [
   {
     title: "Engagement strategy for a post-mining city in Peru",
-    body: "Working with the municipality, I led stakeholder mapping and connected the city’s Urban Development Plan 2033 to a development framework.",
+    body: "I led stakeholder mapping with the municipality and connected the city’s Urban Development Plan 2033 to a development framework.",
   },
   {
     title: "A game to spark trust between the City of Boston and residents",
-    body: "With the Planning Department, community leaders and a historian, my team designed a card game for intergenerational conversations about planning.",
+    body: "I worked with Boston’s Planning Department, community leaders and a historian to design a card game for intergenerational conversations about planning.",
   },
   {
     title: "Service journey mapping with social housing residents in London",
-    body: "Two days of workshops at Trellick Tower and Edenham Estate, co-designing a process that gives residents a say in repairs and contractors.",
+    body: "I joined two days of workshops at Trellick Tower and Edenham Estate, co-designing a process that gives residents a say in repairs and contractors.",
   },
   {
     title: "A digital platform to shape policy in Rio de Janeiro",
-    body: "Connected in-person meetings with online forums by theme and neighborhood. The mayoral program reached the runoff with 40.6% of the vote.",
+    body: "I connected in-person meetings with online forums organized by theme and neighborhood. The mayoral program reached the runoff with 40.6% of the vote.",
   },
 ]
 
@@ -136,32 +136,20 @@ export function WorkPanel() {
 
 export function CivicPanel() {
   return (
-    <section className={styles.panel} aria-labelledby="civic-title">
-      <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>Civic Design</h2>
-      <h1 className={styles.h1} id="civic-title">
-        Designing with cities, communities &amp; campaigns
-      </h1>
-      <div className={styles.accordion}>
+    <section className={styles.panel} aria-labelledby="civic-section-title">
+      <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`} id="civic-section-title">
+        Civic Design
+      </h2>
+      <p className={styles.civicContact}>
+        Curious about a full story?{" "}
+        <a href="mailto:meira.adria@gmail.com">Email me</a> for more details.
+      </p>
+      <div className={styles.civicCards}>
         {civicRows.map((row) => (
-          <details className={styles.item} key={row.title}>
-            <summary className={styles.summary}>
-              <span>{row.title}</span>
-              <svg
-                className={styles.plus}
-                aria-hidden="true"
-                focusable="false"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </summary>
-            <p className={styles.itemBody}>{row.body}</p>
-          </details>
+          <article className={styles.civicCard} key={row.title}>
+            <h3 className={styles.civicCardTitle}>{row.title}</h3>
+            <p className={styles.civicCardBody}>{row.body}</p>
+          </article>
         ))}
       </div>
     </section>
