@@ -64,20 +64,20 @@ const civicRows = [
   {
     image: "/civic-thumbnails/aurora.png",
     alt: "Illustration of colored waves above a setting sun beside a map with location pins and a house",
-    title: "Support for Brazilian immigrant survivors of domestic violence in Greater Boston",
+    title: "Support for immigrant survivors of DV in Boston",
     body: "Capstone, Harvard GSD. A Portuguese-language platform that maps Greater Boston’s existing support services, from emergency shelter to legal help, and explains how to reach them and what rights survivors have. Help exists, but language, fear and fragmented systems keep it out of reach.",
   },
   {
     image: "/civic-thumbnails/story-swap.png",
     alt: "Illustration of a fan of playing cards beside two chat bubbles",
     title: "A game to spark trust between the City of Boston and residents",
-    body: "I worked with Boston’s Planning Department, community leaders and a historian to design a card game for intergenerational conversations about planning.",
+    body: "I worked with Boston’s Planning Department, community leaders and a historian to co-design a card game for intergenerational conversations about planning.",
   },
   {
     image: "/civic-thumbnails/somerville-map.png",
     alt: "Illustration of a network of connected nodes beside a bar chart and a speech bubble",
     title: "Mapping Somerville’s immigrant support network",
-    body: "Embedded with the City of Somerville’s Office of Immigrant Affairs, I mapped the nonprofits that serve the city’s immigrants: who does what, for whom, and with what funding, as federal cuts reshape the field. I combined interviews with nonprofit leaders and an analysis of public grant and tax data, and turned the findings into four recommendations for the city.",
+    body: "Embedded with the City of Somerville’s Office of Immigrant Affairs, I mapped the nonprofits that serve the city’s immigrants. By combining interviews with analysis data, I turned the findings into recommendations for the city.",
   },
   {
     image: "/civic-thumbnails/cerro-de-pasco.png",
@@ -89,7 +89,7 @@ const civicRows = [
     image: "/civic-thumbnails/trellick-tower.png",
     alt: "Illustration of a residential tower beside a group of circles around a pill shape",
     title: "Service journey mapping with social housing residents in London",
-    body: "I joined two days of workshops at Trellick Tower and Edenham Estate, co-designing a process that gives residents a say in repairs and contractors.",
+    body: "I joined two days of workshops at Trellick Tower and Edenham Estate, to facilitate the process of a resident led procurement process.",
   },
   {
     image: "/civic-thumbnails/rio-platform.png",

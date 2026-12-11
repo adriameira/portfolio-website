@@ -348,6 +348,7 @@
 
 .civicCardTitle {
   margin: 0;
+  min-height: 3.75em;
   padding-inline: 24px;
   font-family: var(--font-bricolage-grotesque), sans-serif;
   font-size: 20px;
