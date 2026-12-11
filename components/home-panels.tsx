@@ -37,7 +37,7 @@ const works = [
     logoSize: { width: 117, height: 39 },
   },
   {
-    title: "One deposit flow, four currencies, $7M+ in revenue",
+    title: "One flow, four currencies, $7M+ deposited",
     description: "Simplified how people move money from their bank to OKX, cutting friction on mobile and web.",
     href: "/case-studies/okx",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",

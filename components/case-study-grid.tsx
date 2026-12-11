@@ -43,7 +43,7 @@ const caseStudies: CaseStudy[] = [
     organization: "OKX",
     organizationLogo: "/logos/okx.svg",
     position: "Product Designer",
-    title: "One deposit flow, four currencies, $7M+ in revenue",
+    title: "One flow, four currencies, $7M+ deposited",
     description:
       "Designed a single, modular deposit flow that launched bank transfers in USD, GBP, EUR, and BRL.",
     href: "/case-studies/okx",

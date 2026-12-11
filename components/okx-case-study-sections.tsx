@@ -116,9 +116,20 @@ export function OkxContextSection() {
       <div className={styles.sectionBody}>
         <h2 id="okx-context-title">A merger with a deadline, and no fiat experience</h2>
         <p>
-          In the first phase of the merger, OKX launched an initiative to bring over the four fiat features Okcoin already had: buy, sell, deposit and withdraw. The core challenge was a global template that could adapt to local experiences: different currencies, different payment methods, different rules. The rollout was phased by market. USD wire transfers came first, then EUR and GBP, then local payment methods in markets like Brazil, each one depending on licenses and banking partners. Every new market had to fit into what was already built, without restarting the design. That made speed to market a design requirement, not only an engineering one.
+          In the first phase of the merger, OKX launched an initiative to bring over the four fiat features Okcoin already had: buy, sell, deposit and withdraw. The core challenge was a global template that could adapt to local experiences: different currencies, different payment methods, different rules.
         </p>
-        <h3 className={okxStyles.stakeholderHeading}>The problem: every new market was a custom build</h3>
+        <p>
+          The rollout was phased by market. USD wire transfers came first, then EUR and GBP, then local payment methods in markets like Brazil, each one depending on licenses and banking partners. Every new market had to fit into what was already built, without restarting the design. That made speed to market a design requirement, not only an engineering one.
+        </p>
+        <FiatJourneyDiagram />
+      </div>
+    </section>
+    <section className={styles.caseSection} data-appear aria-labelledby="okx-framing-title">
+      <div className={styles.sectionIndex}>
+        <span>framing</span>
+      </div>
+      <div className={styles.sectionBody}>
+        <h3 className={okxStyles.stakeholderHeading} id="okx-framing-title">The problem: every new market was a custom build</h3>
         <div className={okxStyles.stakeholderGrid}>
           <article className={okxStyles.stakeholderColumn}>
             <h4>Users</h4>
@@ -133,12 +144,10 @@ export function OkxContextSection() {
             <p>Each market launch was already gated by licenses and banks. If design also had to start over each time, expansion and migration would slow, and with them the deposits that fund trading.</p>
           </article>
         </div>
-        <FiatJourneyDiagram />
       </div>
     </section>
     <section className={`${styles.caseSection} ${styles.altCaseSection}`} data-appear aria-labelledby="okx-problem-title">
       <div className={styles.sectionBody}>
-        <p id="okx-cross-collaboration-label" className={okxStyles.sectionLabel}>FRAMING</p>
         <h3 className={okxStyles.stakeholderHeading} id="okx-problem-title">First decision: Rewriting the problem statement</h3>
         <p>
           The PRD framed the ask as: “Create a brand new scalable solution for fiat deposit and withdraw for OKX leveraging off of what was done in Okcoin.” That described what to build, but not what it had to achieve for the business or for users. Working with the PM, I rewrote it to include both. The deposit experience had to:

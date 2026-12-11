@@ -55,7 +55,7 @@ export function OkxCaseStudy() {
         ))}
       </ul>
       <h1 className={styles.heroTitle} id="okx-title">
-            One deposit flow, four currencies, $7M+ in revenue
+            One flow, four currencies, $7M+ deposited
           </h1>
       <div className={styles.heroIntro}>
         <p>

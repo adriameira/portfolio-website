@@ -262,8 +262,8 @@
   --localization-icon-background: var(--button-primary);
 
   width: 100%;
-  margin: 1.5rem 0 0;
-  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  margin: 0;
+  padding: 20px 0;
   background: var(--background);
   text-align: left;
 }
@@ -304,13 +304,16 @@
 }
 
 .localizationArguments .localizationIcon {
-  width: 38.4px;
-  height: 38.4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--portfolio-ink);
 }
 
 .localizationArguments .localizationIcon svg {
-  width: 28.8px;
-  height: 28.8px;
+  width: 24px;
+  height: 24px;
 }
 
 .localizationTeamLabel {
@@ -389,7 +392,7 @@
   flex-direction: row;
   gap: 43px;
   margin-top: 0;
-  text-align: center;
+  text-align: left;
 }
 
 .metricCard {
@@ -398,9 +401,10 @@
   min-height: 9rem;
   flex: 1 1 0;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  background: var(--portfolio-surface);
+  background: transparent;
+  text-align: left;
 }
 
 .metricsGrid .metricValue {
@@ -433,6 +437,12 @@
 
 .deckFigure {
   background: transparent;
+}
+
+.deckFigure figcaption,
+.journeyFrame figcaption,
+.collaborationCaption {
+  padding-left: 0 !important;
 }
 
 .deckFigure .mediaCaption {
@@ -552,7 +562,7 @@
 
 @media (max-width: 720px) {
   .localizationPanel {
-    padding: 1.5rem 1.25rem;
+    padding: 20px 0;
   }
 
   .localizationRows {
@@ -576,13 +586,15 @@
 }
 
 .localizationArguments .localizationIcon {
-  width: 38.4px;
-  height: 38.4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: transparent;
 }
 
 .localizationArguments .localizationIcon svg {
-  width: 28.8px;
-  height: 28.8px;
+  width: 24px;
+  height: 24px;
 }
 
 .localizationContent h3 {
