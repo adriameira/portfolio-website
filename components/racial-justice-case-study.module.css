@@ -3792,8 +3792,25 @@
   text-align: left;
 }
 
-.annotatedSlide h3 {
-  width: 100%;
+.annotatedSlideHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.annotatedSlideTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.annotatedSlideTitle svg {
+  flex: none;
+  color: var(--portfolio-accent);
+}
+
+.annotatedSlideTitle h3 {
   margin: 0 !important;
   font-size: 1.25rem;
   font-weight: 600;
@@ -3801,27 +3818,20 @@
   text-align: left;
 }
 
-.annotatedSlideRow {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+.annotatedSlideHeader .annotatedTag {
+  flex: none;
+  margin-left: auto;
+  text-align: right;
 }
 
-.annotatedSlideRow p {
-  flex: 1;
-  margin: 0;
+figure.annotatedInsight .annotatedSlide > p.annotatedSlideText {
+  width: calc(100% - 1.75rem) !important;
+  max-width: none !important;
+  margin: 0 0 0 1.75rem !important;
   padding: 0;
   text-align: left;
   font-size: 1rem;
   line-height: 1.5;
-}
-
-.annotatedSlideRow .annotatedTag {
-  flex: none;
-  margin-left: auto;
-  text-align: right;
 }
 
 .annotatedDots {

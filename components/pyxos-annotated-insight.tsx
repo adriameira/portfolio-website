@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { Lightbulb } from "lucide-react"
 import styles from "./racial-justice-case-study.module.css"
 
 const callouts = [
@@ -29,11 +30,14 @@ export function PyxosAnnotatedInsight() {
   return (
     <figure className={styles.annotatedInsight}>
       <div className={styles.annotatedSlide} aria-live="polite">
-        <h3>Insight {active + 1}</h3>
-        <div className={styles.annotatedSlideRow}>
-          <p>{callout.text}</p>
+        <div className={styles.annotatedSlideHeader}>
+          <div className={styles.annotatedSlideTitle}>
+            <Lightbulb size={20} aria-hidden="true" />
+            <h3>Insight {active + 1}</h3>
+          </div>
           <span className={styles.annotatedTag}>{callout.condition}</span>
         </div>
+        <p className={styles.annotatedSlideText}>{callout.text}</p>
       </div>
       <div className={styles.annotatedDots} role="group" aria-label="Choose an insight">
         {callouts.map((item, index) => (
