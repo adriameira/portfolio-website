@@ -917,7 +917,12 @@
   width: auto;
   max-width: 100%;
   margin: 0 !important;
-}
+  }
+
+.framingSection .goalGrid > article:first-child {
+  border: 0 !important;
+  background: var(--portfolio-surface);
+  }
 
 .insightTrack {
   display: flex;
