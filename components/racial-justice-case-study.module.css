@@ -3784,11 +3784,11 @@
   gap: 12px;
   align-items: stretch;
   justify-content: flex-start;
-  min-height: 9rem;
+  min-height: 0;
   padding: 1.25rem;
-  border: 1px solid var(--portfolio-accent);
+  border: 0;
   border-radius: 1.25rem;
-  background: transparent;
+  background: var(--portfolio-surface);
   text-align: left;
 }
 
