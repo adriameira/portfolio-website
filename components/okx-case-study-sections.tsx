@@ -348,6 +348,7 @@ export function OkxBrazilSection() {
           <p className={okxStyles.localizationIntro}>I brought three arguments, each aimed at a different concern:</p>
           <OkxLocalizationSlider
             label="Localization arguments"
+            fitContent
             items={pixArguments.map((argument) => {
               const Icon = argument.icon
               return (

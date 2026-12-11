@@ -34,6 +34,11 @@
   color: var(--portfolio-ink);
 }
 
+.requirementColumn:nth-child(2),
+.requirementColumn:nth-child(4) {
+  padding-left: 1.5rem;
+}
+
 .requirementColumn:nth-child(odd)::after {
   position: absolute;
   top: 0;
@@ -268,7 +273,7 @@
   width: 100%;
   margin: 0;
   padding: 20px 0;
-  background: var(--portfolio-surface);
+  background: transparent;
   text-align: left;
 }
 
@@ -286,42 +291,21 @@
   min-height: 12rem;
 }
 
+.localizationSlideFitContent {
+  min-height: 0;
+}
+
 .localizationSliderControls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
   margin-top: 1.5rem;
 }
 
-.localizationSliderNavigation {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.localizationSliderButton {
-  display: grid;
-  width: 2.5rem;
-  height: 2.5rem;
-  place-items: center;
-  border: 1px solid var(--portfolio-border);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--localization-title);
-  cursor: pointer;
-}
-
-.localizationSliderButton:focus-visible,
 .localizationSliderDot:focus-visible {
   outline: 2px solid var(--portfolio-ink);
   outline-offset: 3px;
-}
-
-.localizationSliderStatus {
-  color: var(--localization-copy);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
 }
 
 .localizationSliderDots {
