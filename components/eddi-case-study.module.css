@@ -391,7 +391,7 @@
 
 .userFlowSection .userFlowFigure .userFlowScroller > .userFlowImage {
   display: block;
-  width: 800px !important;
+  width: 720px !important;
   max-width: none !important;
   height: auto;
   padding: 0 !important;
@@ -739,7 +739,7 @@
   }
 
   .userFlowSection .userFlowFigure .userFlowScroller > .userFlowImage {
-    width: 800px !important;
+    width: 720px !important;
   }
 
   .researchSlider {
