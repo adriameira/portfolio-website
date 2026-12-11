@@ -441,6 +441,7 @@
   transform: translateX(-50%);
   height: 80%;
   width: auto;
+  border-radius: 8px;
   object-fit: contain;
 }
 
