@@ -19,17 +19,19 @@ const projectDetails = [
   { label: "Tools", value: <ToolLogos tools={["Figma"]} /> },
   {
     label: "Team",
-    value: "Me & 1 content designer & 2 PMs & 8 engineers",
+    value: "01 Content Designer, 02 PMs, 08 Engineers",
   },
 ]
 
-
 const contributions = [
-  "Led Deposit design from problem framing and baseline audit through flows, localization, and launch QA.",
-  "Rewrote the product brief with the PM around market expansion, Okcoin migration, competitive parity, and the user’s path to buying crypto.",
-  "Designed and localized the deposit and withdrawal experience for global markets and Brazil’s Pix system.",
-  "Aligned patterns with Buy, Sell, and Withdraw designers and worked closely with content, product, and engineering.",
-  "Defined engagement, retention, and task-effectiveness measures and connected them to business ROI.",
+  "Rewrote the PRD's problem statement with the PM, adding the business and user outcomes it was missing.",
+  "Designed one modular deposit template that adapts to each country's currency, payment method and bank-detail conventions.",
+  "Set up and ran the convergence process that aligned four designers.",
+  "Won an honest closing screen the MVP didn't strictly require, to reduce drop-off at the step OKX can't control: the bank transfer.",
+  {
+    lead: "Made the case for Brazil's Pix MVP against two competing positions.",
+    continuation: " using QR expiry, a market analysis of ID-mismatch fees, and same-phone scanning friction.",
+  },
 ]
 
 export function OkxCaseStudy() {
@@ -48,7 +50,7 @@ export function OkxCaseStudy() {
       <main className={styles.caseStudyMain} id="top">
         <section className={styles.hero} data-appear aria-labelledby="okx-title">
       <ul className={styles.heroChips} aria-label="Project themes">
-        {["FINTECH", "CRYPTO", "LOCALIZATION", "DESIGN SYSTEMS"].map((chip) => (
+        {["FINTECH", "END-TO-END OWNERSHIP", "LOCALIZATION", "DESIGN SYSTEMS"].map((chip) => (
           <li key={chip} className={styles.heroChip}>{chip}</li>
         ))}
       </ul>
@@ -75,12 +77,7 @@ export function OkxCaseStudy() {
               <p className={styles.eyebrow}>Overview</p>
               <h2>I designed OKX’s fiat deposit experience from scratch.</h2>
               <p className={styles.storyLead}>
-                One modular template launched USD, GBP, and EUR transfers, then
-                Brazil’s Pix. The hardest problems weren’t on the screen. The
-                flow ended inside a bank app we didn’t control. Four designers
-                had to make four money flows feel like one. And in Brazil,
-                Product, Global Management, and I each wanted a different MVP. In
-                its first three months, Brazil alone saw $7M+ deposited.
+                I designed OKX&apos;s fiat deposit experience from scratch. It launched bank transfers in USD, GBP and EUR on one modular template, then Brazil&apos;s Pix. The template turned each new market from a custom build into a configuration.
               </p>
               <div data-project-frame>
               <dl className={styles.projectMeta}>
@@ -94,9 +91,16 @@ export function OkxCaseStudy() {
               <div className={styles.contributions}>
                 <h3>My contributions</h3>
                 <ul>
-                  {contributions.map((contribution) => (
-                    <li key={contribution}>{contribution}</li>
-                  ))}
+                  {contributions.map((contribution) =>
+                    typeof contribution === "string" ? (
+                      <li key={contribution}>{contribution}</li>
+                    ) : (
+                      <li key={contribution.lead}>
+                        <p>{contribution.lead}</p>
+                        {contribution.continuation}
+                      </li>
+                    ),
+                  )}
                 </ul>
               </div>
               </div>
