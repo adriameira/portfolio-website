@@ -2,54 +2,6 @@
   --eddi-visual-radius: 8px;
 }
 
-.eddiPage main > section:first-of-type {
-  position: relative;
-}
-
-.companyLink {
-  position: absolute;
-  top: 40px;
-  left: 0;
-  display: inline-flex;
-  width: auto !important;
-  height: 24px;
-  align-items: center;
-  gap: 8px;
-}
-
-.companyLogo {
-  display: block;
-  width: 83px !important;
-  height: 24px !important;
-  min-height: 0 !important;
-  max-width: none !important;
-  padding: 0 !important;
-}
-
-.eddiPage main > section:first-of-type .companyLink .companyLogo {
-  border-radius: 0 !important;
-}
-
-.companyLink > span {
-  font-size: 14px;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.companyLink:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
-@media (max-width: 1280px) {
-  .companyLink {
-    position: static;
-    align-self: center;
-    width: min(100%, 720px);
-    margin-bottom: 16px;
-  }
-}
-
 .eddiPage .fullHeroLogo {
   width: 114px;
   height: 33px;
@@ -511,13 +463,12 @@
   height: 24px;
   flex: none;
   place-items: center;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--background);
+  background: transparent;
+  color: #fff;
 }
 
 .goalIcon svg {
-  fill: var(--background);
+  fill: none;
 }
 
 .goalGrid article,
@@ -879,13 +830,64 @@
   }
 }
 
+.goalCarousel {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 1.5rem;
+}
+
 .framingSection .goalGrid {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  display: flex;
+  margin-top: 0;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.framingSection .goalGrid::-webkit-scrollbar {
+  display: none;
+}
+
+.framingSection .goalGrid:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.goalDots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.goalDot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  opacity: 0.3;
+  transition: opacity 0.2s ease;
+}
+
+.goalDot[data-active="true"] {
+  opacity: 1;
+}
+
+.goalDot:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 .framingSection .goalGrid > article {
   display: grid;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  scroll-snap-align: start;
   min-height: 0;
   grid-template-columns: 24px minmax(0, 1fr);
   grid-template-rows: auto auto;

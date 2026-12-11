@@ -11,6 +11,24 @@
   color: #b8b8b8;
 }
 
+.crumbLogoLink {
+  display: inline-flex;
+  height: 24px;
+  vertical-align: middle;
+}
+
+.crumbLogoLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.crumbLogo {
+  display: block;
+  width: 83px;
+  height: 24px;
+  border-radius: 0;
+}
+
 .crumbCurrent {
   color: #f5f5f5;
 }

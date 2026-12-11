@@ -1,12 +1,13 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { ArrowRight, Brain, Layers, Mail, MousePointerClick } from "lucide-react"
+import { Mail } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
 import caseStyles from "./racial-justice-case-study.module.css"
 import { ToolLogos } from "./tool-logos"
 import styles from "./eddi-case-study.module.css"
 import { ResearchSlider } from "./eddi-research-slider"
+import { EddiGoalCarousel } from "./eddi-goal-carousel"
 import { EddiIterationTabs } from "./eddi-iteration-tabs"
 import { EddiResultCounter } from "./eddi-result-counter"
 
@@ -58,10 +59,10 @@ const findings = [
 ]
 
 const designGoals = [
-  { title: "Reduce cognitive load", copy: "Make it easy to know where to go and what to do next.", icon: Brain },
-  { title: "Reduce clicks", copy: "Shorten the distance between wanting a grant and acting on it.", icon: MousePointerClick },
-  { title: "Make next steps visible", copy: "Let the interface lead the workflow instead of waiting to be explored.", icon: ArrowRight },
-  { title: "Show less at once", copy: "Keep competing information from obscuring the next decision.", icon: Layers },
+  { title: "Reduce cognitive load", copy: "Make it easy to know where to go and what to do next.", icon: "brain" as const },
+  { title: "Reduce clicks", copy: "Shorten the distance between wanting a grant and acting on it.", icon: "click" as const },
+  { title: "Make next steps visible", copy: "Let the interface lead the workflow instead of waiting to be explored.", icon: "arrow" as const },
+  { title: "Show less at once", copy: "Keep competing information from obscuring the next decision.", icon: "layers" as const },
 ]
 
 const iterations = [
@@ -166,16 +167,6 @@ export function EddiCaseStudy() {
 
       <main className={caseStyles.caseStudyMain} id="top">
         <section className={caseStyles.hero} data-appear aria-labelledby="eddi-title">
-          <a
-            className={styles.companyLink}
-            href="https://www.eddifi.ai"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit Eddi website (opens in a new tab)"
-          >
-            <img className={styles.companyLogo} src="/logos/eddi.svg" alt="Eddi" />
-            <span>Visit website</span>
-          </a>
           <ul className={caseStyles.heroChips} aria-label="Project themes">
   {["AI", "B2B SAAS", "CONVERSION", "END-TO-END OWNERSHIP"].map((chip) => (
   <li key={chip} className={caseStyles.heroChip}>{chip}</li>
@@ -244,17 +235,7 @@ export function EddiCaseStudy() {
 
         <CaseSection id="eddi-framing-title" label="Framing" title="Setting the criteria before the screens" className={styles.framingSection}>
           <p>With no PM, someone had to define what “better” meant before the team started reacting to designs. I proposed four design goals to the team.</p>
-          <div className={styles.goalGrid}>
-            {designGoals.map(({ title, copy, icon: Icon }) => (
-              <article key={title}>
-                <span className={styles.goalIcon} aria-hidden="true">
-                  <Icon size={14} strokeWidth={2} />
-                </span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </article>
-            ))}
-          </div>
+          <EddiGoalCarousel goals={designGoals} />
         </CaseSection>
 
         <CaseSection id="eddi-flow-title" label="User flow" title="Every step became a decision with a clear outcome" className={styles.userFlowSection}>
