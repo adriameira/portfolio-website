@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
 import type { ReactNode } from "react"
 import { BackToTop } from "./back-to-top"
 import { caseStudies, type CaseStudySlug } from "./case-studies"
@@ -25,7 +25,7 @@ export function CaseStudyShell({
       <div className={styles.topBar}>
           <h2 className={shell.h2}>
             <Link className={styles.crumbLink} href="/#work">Selected Works</Link>
-            <span className={styles.crumbSeparator} aria-hidden="true"> / </span>
+            <span className={styles.crumbSeparator} aria-hidden="true"> /</span>
             {logo ? (
               <a
                 className={styles.crumbLogoLink}
@@ -37,6 +37,7 @@ export function CaseStudyShell({
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img className={styles.crumbLogo} src={logo.src} alt={current.company} />
+                <ArrowUpRight className={styles.crumbArrow} size={16} aria-hidden="true" />
               </a>
             ) : (
               <span className={styles.crumbCurrent} aria-current="page">{current.company}</span>
