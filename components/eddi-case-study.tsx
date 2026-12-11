@@ -18,7 +18,7 @@ const projectDetails = [
     label: "Tools",
     value: <ToolLogos tools={["Figma", "Claude Design"]} />,
   },
-  { label: "Team", value: "CEO & 3 Engineers (No PM)." },
+  { label: "Team", value: "01 CEO, 03 Engineers" },
 ]
 
 const contributions = [
