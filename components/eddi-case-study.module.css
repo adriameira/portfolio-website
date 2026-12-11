@@ -9,10 +9,12 @@
 .companyLink {
   position: absolute;
   top: 40px;
-  left: 40px;
+  left: 0;
   display: inline-flex;
   width: auto !important;
   height: 24px;
+  align-items: center;
+  gap: 8px;
 }
 
 .companyLogo {
@@ -22,6 +24,16 @@
   min-height: 0 !important;
   max-width: none !important;
   padding: 0 !important;
+}
+
+.eddiPage main > section:first-of-type .companyLink .companyLogo {
+  border-radius: 0 !important;
+}
+
+.companyLink > span {
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .companyLink:focus-visible {
@@ -868,6 +880,7 @@
 }
 
 .framingSection .goalGrid {
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 

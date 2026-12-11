@@ -174,6 +174,7 @@ export function EddiCaseStudy() {
             aria-label="Visit Eddi website (opens in a new tab)"
           >
             <img className={styles.companyLogo} src="/logos/eddi.svg" alt="Eddi" />
+            <span>Visit website</span>
           </a>
           <ul className={caseStyles.heroChips} aria-label="Project themes">
   {["AI", "B2B SAAS", "CONVERSION", "END-TO-END OWNERSHIP"].map((chip) => (
