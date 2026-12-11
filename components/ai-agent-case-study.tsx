@@ -435,7 +435,6 @@ export function AiAgentCaseStudy() {
         </section>
       </main>
 
-      <hr className="section-divider" />
       <footer className="contact-section" id="contact" aria-label="Contact and social links">
         <div className="contact-bottomline">
           <nav className="contact-social-links" aria-label="Email and social links">
