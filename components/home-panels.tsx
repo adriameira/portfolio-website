@@ -174,22 +174,24 @@ export function AboutPanel() {
         <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>About</h2>
         <div className={styles.aboutHeader}>
           <h1 className={`${styles.h1} ${styles.aboutTitle}`} id="about-title">
-            Oi, I&apos;m Adi!
+            Oi, I&apos;m Adi! I design products people trust
           </h1>
         </div>
         <div className={styles.aboutCopy}>
           <p>
-            I&apos;m a Brazilian senior product designer based in Boston with 7+ years of experience shipping fintech, AI,
-            compliance, and B2B SaaS products. I earned my Master in Design Studies from Harvard University.
-          </p>
-          <p>
-            I started in graphic and web design, which gave me a strong visual foundation. Over time, I transitioned into
-            product design. I believe research has the ability to give us insights on how products actually work – and,
-            therefore, it is my favorite stage of the design process.
-          </p>
-          <p>
-            In my free time I enjoy being outdoors, whether by riding my bike, kayaking, or playing any team sports (such
-            as tennis or basketball). I&apos;m also a big fan of live music, puzzles, and public services.
+            I&apos;m a senior product designer in Boston, originally from Brazil, with 7+ years designing products where trust is the business problem: money, compliance and AI.
+            <br />
+            <br />
+            At OKX, I designed the fiat deposit template that launched four currencies and brought in $7M+ in Brazil in its first three months. At Pyxos, I took the company&apos;s first AI feature from concept to launch. At Eddi, with no PM, I owned the main product feature end to end, from framing the problem to building the first design system.
+            <br />
+            <br />
+            I start with what the business needs to change, and use research to find out why it hasn&apos;t. For me, research isn&apos;t a phase but the way I make calls I can defend: what to build, what to cut, and when to commit to someone else&apos;s decision.
+            <br />
+            <br />
+            I started in graphic and web design, which still shapes my visual craft, and earned a Master in Design Studies from the Harvard Graduate School of Design. Alongside product work, I&apos;ve designed participatory tools with cities and communities in Brazil, Peru, London and Boston.
+            <br />
+            <br />
+            Outside work, you&apos;ll find me biking, kayaking, or playing tennis and basketball. I also love live music, puzzles and well-run public services.
           </p>
         </div>
       <div className={styles.photos}>
