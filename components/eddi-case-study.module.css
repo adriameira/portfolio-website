@@ -731,7 +731,8 @@
   overflow: hidden;
 }
 
-.resultAnimationPlaceholder video {
+.resultAnimationPlaceholder video,
+  .resultAnimationPlaceholder img {
   display: block;
   width: 100%;
   min-width: 100%;

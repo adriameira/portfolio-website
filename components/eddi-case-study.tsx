@@ -270,13 +270,9 @@ export function EddiCaseStudy() {
             </div>
           </div>
           <div className={styles.resultAnimationPlaceholder}>
-            <video
-              src="/case-studies/eddi-result-video.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              aria-label="Looping demonstration of the redesigned grant-matching experience"
+            <img
+              src="/case-studies/eddi-result-flow.webp"
+              alt="Looping demonstration of the redesigned grant-matching experience"
             />
           </div>
 
