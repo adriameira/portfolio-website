@@ -716,6 +716,7 @@
   width: min(100%, 880px);
   height: 277px;
   object-fit: fill;
+  border-radius: 8px;
   padding: 0 !important;
   filter: none;
 }

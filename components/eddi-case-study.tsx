@@ -253,7 +253,7 @@ export function EddiCaseStudy() {
         <CaseSection id="eddi-foundations-title" label="Foundations" title="Building Eddi’s first design system">
           <p>Every screen had been assembled from scratch, so inconsistencies piled up and design and engineering kept rebuilding the same pieces. Since the engineers already used HeroUI, I used the available Figma kit as the base and added Eddi’s visual identity on top. Text input, card, and button came first because they appeared on almost every screen. Building on the engineers&apos; own library meant no migration cost and faster delivery for every feature after this one.</p>
           <div className={styles.foundationAnimation}>
-            <img src="/case-studies/eddi-foundations-animation.svg" alt="Animated Eddi button variants" />
+            <img src="/case-studies/eddi-foundations-animation.gif" alt="Animated Eddi button variants" />
           </div>
                 </CaseSection>
 
@@ -265,8 +265,7 @@ export function EddiCaseStudy() {
               <span>less steps in the grant-matching experience</span>
             </div>
             <div className={styles.resultMetric}>
-              <strong>3</strong>
-              <span>core components</span>
+              <strong>3 DS components</strong>
               <span>the start of Eddi&apos;s first design system</span>
             </div>
           </div>
