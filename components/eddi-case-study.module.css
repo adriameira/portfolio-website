@@ -1072,3 +1072,25 @@
   font-size: 12px;
   text-align: right;
   }
+
+@media (max-width: 720px) {
+  .iterationTabList {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-right: 3rem;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  }
+
+  .iterationTabList::-webkit-scrollbar {
+    display: none;
+  }
+
+  .iterationTab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
