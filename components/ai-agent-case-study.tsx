@@ -86,7 +86,7 @@ const iterationRounds = [
   {
     label: "Round 3",
     title: "Borrowing from credit scores",
-    copy: "Credit scores became our reference for an overall risk profile: a single number for how exposed you are. Clicking a category filtered the insights to match. After ideation with Product, Data and Design leadership, I split the work into two tracks: a vision for a dashboard across compliance documents, and what we could ship now.",
+    copy: "Credit scores became the reference for an overall risk profile, a single number for how exposed you are. Clicking a category filtered the insights to match. After ideation with Pyxos's leadership, I split the work into two tracks, a vision for a dashboard across compliance documents and what could ship now.",
     src: "/case-studies/pyxos-round-4.svg",
     alt: "Round 3 wireframe: compliance dashboard and policy risk analysis",
     width: 1280,
@@ -293,11 +293,7 @@ export function AiAgentCaseStudy() {
 
             <div className={`${styles.researchSubsection} ${styles.researchSubsectionReverse}`}>
               <div className={styles.researchVisuals}>
-                <div className={`${styles.insightGrid} ${styles.benchmarkGrid}`}>
-                  <article className={styles.insightCard} data-appear>
-                    <p>Compliance officers are accountable for the result, so a score without visible reasoning would be doubted and ignored. Without trust, Pyxos would get no adoption and no case for the product&apos;s future. The design question wasn&apos;t how much the AI could do, but how much people would trust it to do.</p>
-                  </article>
-                </div>
+                <p className={styles.benchmarkCopy}>Compliance officers are accountable for the result, so a score without visible reasoning would be doubted and ignored. Without trust, Pyxos would get no adoption and no case for the product&apos;s future. The design question wasn&apos;t how much the AI could do, but how much people would trust it to do.</p>
               </div>
             </div>
           </div>
