@@ -2556,6 +2556,11 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
 }
 
+.researchSubsection:has(> .researchVisuals:only-child),
+.researchSubsectionReverse:has(> .researchVisuals:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .researchCopy {
   display: flex;
   flex-direction: column;
