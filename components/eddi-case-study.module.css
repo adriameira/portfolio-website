@@ -284,14 +284,14 @@
   display: block;
   width: min(100%, 850px);
   max-width: 850px !important;
-  height: 601px;
-  aspect-ratio: 3 / 2;
+  height: auto;
+  aspect-ratio: auto;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   border: 1px solid var(--portfolio-border);
   border-radius: 8px;
   box-sizing: border-box;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .researchAccordionTrigger:focus-visible {
