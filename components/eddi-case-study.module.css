@@ -742,6 +742,10 @@
   object-fit: contain;
 }
 
+.resultAnimationPlaceholder img {
+  padding-block: 0 !important;
+}
+
 .nextMeasures {
   width: min(100%, var(--case-study-visual-width, 880px));
   margin-top: 1.5rem;
