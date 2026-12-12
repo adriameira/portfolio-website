@@ -484,7 +484,7 @@
   flex: 1 1 0;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   background: transparent;
   text-align: left;
 }

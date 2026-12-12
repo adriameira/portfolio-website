@@ -1,10 +1,9 @@
 import Image from "next/image"
-import { Coins, Copy, Globe2, Layers3, QrCode, UsersRound } from "lucide-react"
+import { Coins, Globe2, Layers3, UsersRound } from "lucide-react"
 import styles from "./racial-justice-case-study.module.css"
 import okxStyles from "./okx-case-study.module.css"
 import { FiatJourneyDiagram } from "./fiat-journey-diagram"
 import { OkxMetricCounter } from "./okx-metric-counter"
-import { OkxLocalizationSlider } from "./okx-localization-slider"
 
 const contextRequirements = [
   {
@@ -33,27 +32,6 @@ const userNeeds = [
   "See which currencies are available, so I can choose the one that works best for me.",
   "Connect my bank account to OKX, so I can move money in and out.",
   "Get proper guidance when depositing, so I don’t lose money.",
-]
-
-const stakeholderPositions = [
-  {
-    icon: QrCode,
-    label: "Product",
-    title: "QR code + copy and paste",
-    copy: "Give users flexibility by offering both ways to pay.",
-  },
-  {
-    icon: Globe2,
-    label: "Global management",
-    title: "QR code only",
-    copy: "A QR transaction is validated by the bank, which removes the need for OKX to verify the depositor’s identity and avoids refunds and fees when IDs don’t match.",
-  },
-  {
-    icon: Copy,
-    label: "Design",
-    title: "Copy and paste only",
-    copy: "Avoid QR expiration and the friction of scanning on the same phone.",
-  },
 ]
 
 function SlideFigure({
@@ -314,20 +292,6 @@ export function OkxBrazilSection() {
           and risk.
         </p>
         <div className={okxStyles.localizationPanel}>
-          <OkxLocalizationSlider
-            label="Stakeholder positions"
-            fitContent
-            controlsAtStart
-            items={stakeholderPositions.map((position) => (
-              <article className={`${okxStyles.localizationCard} ${okxStyles.localizationTextCard}`} key={position.label}>
-                <div className={okxStyles.localizationContent}>
-                  <span className={okxStyles.localizationTeamLabel}>{position.label}</span>
-                  <h3>{position.title}</h3>
-                  <p>{position.copy}</p>
-                </div>
-              </article>
-            ))}
-          />
           <div className={okxStyles.localizationArgumentsGrid}>
             <article className={`${okxStyles.localizationCard} ${okxStyles.localizationArguments}`}>
               <span className={okxStyles.localizationIcon} aria-hidden="true">
@@ -394,17 +358,6 @@ export function OkxResultsSection() {
               accessibleLabel="6.8 thousand people made at least one deposit"
             />
             <span className={okxStyles.metricLabel}>people made at least one deposit</span>
-          </article>
-          <article className={okxStyles.metricCard}>
-            <OkxMetricCounter
-              className={okxStyles.metricValue}
-              countTo={25.9}
-              dataValue={25900}
-              decimals={1}
-              suffix="k"
-              accessibleLabel="25.9 thousand successful deposits"
-            />
-            <span className={okxStyles.metricLabel}>successful deposits</span>
           </article>
         </div>
         <figure className={styles.caseMedia}>
