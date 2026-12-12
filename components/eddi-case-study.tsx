@@ -263,6 +263,11 @@ export function EddiCaseStudy() {
             <EddiResultCounter value={40} />
             <span>less steps in the grant-matching experience</span>
           </div>
+          <div className={styles.resultMetric}>
+            <strong>3</strong>
+            <span>core components</span>
+            <span>the start of Eddi&apos;s first design system</span>
+          </div>
           <div className={styles.resultAnimationPlaceholder}>
             <video
               src="/case-studies/eddi-result-video.mp4"
