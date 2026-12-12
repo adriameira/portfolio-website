@@ -271,7 +271,7 @@ export function EddiCaseStudy() {
           </div>
           <div className={styles.resultAnimationPlaceholder}>
             <img
-              src="/case-studies/eddi-result-flow.webp"
+              src="/case-studies/eddi-result-flow-960.webp"
               alt="Looping demonstration of the redesigned grant-matching experience"
             />
           </div>
