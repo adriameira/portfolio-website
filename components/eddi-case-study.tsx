@@ -265,8 +265,8 @@ export function EddiCaseStudy() {
               <span>less steps in the grant-matching experience</span>
             </div>
             <div className={styles.resultMetric}>
-              <strong>3 DS components</strong>
-              <span>the start of Eddi&apos;s first design system</span>
+              <strong>03</strong>
+              <span>DS components</span>
             </div>
           </div>
           <div className={styles.resultAnimationPlaceholder}>
