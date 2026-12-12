@@ -193,6 +193,12 @@
   text-align: left;
 }
 
+.stakeholderIcon {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--portfolio-ink);
+}
+
 .stakeholderColumn h4 {
   margin: 0 0 0.5rem;
   color: var(--portfolio-ink);
@@ -290,6 +296,14 @@
 
 .localizationSlider {
   min-width: 0;
+}
+
+.localizationArgumentsGrid {
+  display: grid;
+  width: min(100%, var(--case-study-visual-width));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 auto;
 }
 
 .localizationSlide {
@@ -647,6 +661,10 @@
   .localizationRows {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+  }
+
+  .localizationArgumentsGrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .localizationCard {
