@@ -72,6 +72,7 @@ export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
           data-open={menuOpen ? "true" : "false"}
           aria-hidden="true"
           onClick={() => setMenuOpen(false)}
+          suppressHydrationWarning
         />
         <div
           id="primary-navigation"
