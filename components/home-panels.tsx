@@ -24,7 +24,7 @@ const works = [
     logoLabel: "Eddi",
   },
   {
-    title: "An AI agent for privacy risk with 78% task success",
+    title: "An AI for privacy risk with 78% task success",
     description: "Designed the feature from concept to launch, turning regulation into reviews people can trust and act on.",
     href: "/case-studies/ai-agent",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",
