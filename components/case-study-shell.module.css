@@ -108,10 +108,12 @@
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 28px;
-  padding: 0 40px;
-  position: relative;
-  z-index: 1;
+  margin: -48px 0 -8px;
+  padding: 48px 40px 36px;
+  position: sticky;
+  top: -48px;
+  z-index: 10;
+  background: #141314;
 }
 
   .topBar::after {
@@ -119,7 +121,7 @@
   position: absolute;
   left: 40px;
   right: 40px;
-  top: 75px;
+  bottom: 0;
   height: 1px;
   background: rgba(255, 255, 255, 0.14);
   pointer-events: none;
@@ -582,20 +584,15 @@
 
 @media (max-width: 899px) {
   .topBar {
-    padding: 0 24px;
+    padding: 24px 24px 20px;
     gap: 12px;
-    margin-bottom: 24px;
-  }
-
-  .topBar {
-    padding-bottom: 20px;
+    margin: -24px 0 -4px;
+    top: 0;
   }
 
   .topBar::after {
     left: 24px;
     right: 24px;
-    top: auto;
-    bottom: 0;
   }
 
   .backToTop {
