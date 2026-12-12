@@ -218,7 +218,7 @@ export function AboutPanel() {
             Outside work, you&apos;ll find me biking, kayaking, or playing tennis and basketball. I also love live music, puzzles and well-run public services.
           </p>
         </div>
-      <div className={styles.photos}>
+      <div className={styles.photos} id="about-photos">
         <figure className={styles.photo}>
           <div className={styles.photoFrame}>
             <Image
@@ -250,7 +250,7 @@ export function AboutPanel() {
           </div>
         </figure>
       </div>
-      <dl className={styles.stats}>
+      <dl className={styles.stats} id="about-numbers">
         {stats.map((stat) => (
           <div className={styles.stat} key={stat.label}>
             <StatCounter className={styles.statNumber} value={Number(stat.number)} digits={stat.number.length} />

@@ -6,6 +6,8 @@ import { tabs, type TabId } from "./home-tabs"
 import { CaseStudyNav } from "./case-study-nav"
 import { SocialLinks } from "./social-links"
 import type { CaseStudySlug } from "./case-studies"
+import { AboutNavList } from "./about-nav-list"
+import groupStyles from "./case-study-shell.module.css"
 import styles from "./site-shell.module.css"
 
 type SiteSidebarProps = {
@@ -34,7 +36,15 @@ export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
     <aside className={styles.sidebar}>
       <div>
         <div className={styles.brandRow}>
-          <h1 className={styles.name}>Adria Meira</h1>
+          <h1 className={styles.name}>
+            <Link
+              href="/#work"
+              style={{ color: "inherit", textDecoration: "none" }}
+              onClick={() => onSelect?.("work")}
+            >
+              Adria Meira
+            </Link>
+          </h1>
           <button
             type="button"
             className={styles.menuToggle}
@@ -81,23 +91,25 @@ export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
               {tabs.map((tab) => {
                 const selected = active === tab.id
                 const className = `${styles.tab} ${selected ? styles.tabActive : ""}`
-                if (onSelect) {
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      className={className}
-                      aria-pressed={selected}
-                      onClick={() => onSelect(tab.id)}
-                    >
-                      {tab.label}
-                    </button>
-                  )
-                }
-                return (
-                  <Link key={tab.id} className={className} href={`/#${tab.hash}`} aria-current={selected ? "page" : undefined}>
+                const control = onSelect ? (
+                  <button
+                    type="button"
+                    className={className}
+                    aria-pressed={selected}
+                    onClick={() => onSelect(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
+                ) : (
+                  <Link className={className} href={`/#${tab.hash}`} aria-current={selected ? "page" : undefined}>
                     {tab.label}
                   </Link>
+                )
+                return (
+                  <div key={tab.id} className={groupStyles.navGroup}>
+                    {control}
+                    {tab.id === "about" && selected ? <AboutNavList /> : null}
+                  </div>
                 )
               })}
             </nav>

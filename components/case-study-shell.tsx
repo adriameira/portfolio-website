@@ -52,7 +52,6 @@ export function CaseStudyShell({
           </nav>
         </div>
       <div className={styles.content}>{children}</div>
-      <BackToTop />
     </>
   )
 }
