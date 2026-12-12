@@ -259,14 +259,16 @@ export function EddiCaseStudy() {
 
         <CaseSection id="eddi-result-title" label="Result" title="One path from match to application" className={styles.resultSection}>
           <p>The redesigned flow takes an organization from a matched grant to a finished application in one guided path. Grants are organized by status. Eligibility comes first. Each required document is listed with what it needs. The AI drafts, explains, and checks every document against the funder’s rubric. Shared components give the next features a foundation to reuse.</p>
-          <div className={styles.resultMetric}>
-            <EddiResultCounter value={40} />
-            <span>less steps in the grant-matching experience</span>
-          </div>
-          <div className={styles.resultMetric}>
-            <strong>3</strong>
-            <span>core components</span>
-            <span>the start of Eddi&apos;s first design system</span>
+          <div className={styles.resultMetrics}>
+            <div className={styles.resultMetric}>
+              <EddiResultCounter value={40} />
+              <span>less steps in the grant-matching experience</span>
+            </div>
+            <div className={styles.resultMetric}>
+              <strong>3</strong>
+              <span>core components</span>
+              <span>the start of Eddi&apos;s first design system</span>
+            </div>
           </div>
           <div className={styles.resultAnimationPlaceholder}>
             <video
