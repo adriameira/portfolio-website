@@ -370,6 +370,10 @@
   border-radius: 0.5rem;
 }
 
+.localizationArguments {
+  border-radius: 8px;
+}
+
 .localizationIcon {
   display: grid;
   width: 32px;
