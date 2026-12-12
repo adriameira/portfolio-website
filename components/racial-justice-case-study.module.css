@@ -3977,3 +3977,9 @@ figure.annotatedInsight .annotatedSlide > p.annotatedSlideText {
     white-space: nowrap;
   }
 }
+
+@media (max-width: 760px) {
+  .problemLayers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -34,7 +34,7 @@ export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
 
   return (
     <aside className={styles.sidebar}>
-      <div>
+      <div className={styles.brandBlock}>
         <div className={styles.brandRow}>
           <h1 className={styles.name}>
             <Link
