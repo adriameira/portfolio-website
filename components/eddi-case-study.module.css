@@ -714,8 +714,8 @@
 .foundationAnimation img {
   display: block;
   width: min(100%, 880px);
-  height: 277px;
-  object-fit: fill;
+  height: auto;
+  object-fit: contain;
   border-radius: 8px;
   padding: 0 !important;
   filter: none;
@@ -1092,5 +1092,30 @@
   .iterationTab {
     flex: 0 0 auto;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  .resultMetrics {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .resultMetric {
+    flex: none;
+    width: 100%;
+  }
+
+  .framingSection .goalGrid > article {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: 12px;
+  }
+
+  .framingSection .goalGrid > article > .goalIcon,
+  .framingSection .goalGrid > article > h3,
+  .framingSection .goalGrid > article > p {
+    grid-column: 1;
+    grid-row: auto;
   }
 }
