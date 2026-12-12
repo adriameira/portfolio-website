@@ -2556,6 +2556,11 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
 }
 
+.researchSubsection:has(> .researchVisuals:only-child),
+.researchSubsectionReverse:has(> .researchVisuals:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .researchCopy {
   display: flex;
   flex-direction: column;
@@ -2589,6 +2594,16 @@
 
 .researchVisuals {
   min-width: 0;
+}
+
+.benchmarkCopy {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  color: var(--portfolio-stone);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  text-align: left;
+  text-wrap: pretty;
 }
 
 .researchInsights .researchVisuals .insightGrid {
@@ -2719,9 +2734,10 @@
 
 .trustGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 720px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.25rem, 3vw, 2.5rem);
-  margin-top: 2.5rem;
+  margin: 2.5rem auto 0;
 }
 
 .trustCard {
@@ -3602,6 +3618,19 @@
 .resultsGrid.aiAgentResultsGrid article {
   align-items: flex-start;
   text-align: left;
+}
+
+.resultsGrid.aiAgentResultsGrid strong,
+.resultsGrid.aiAgentResultsGrid strong span {
+  font-size: 72px;
+  font-weight: 700;
+}
+
+.resultsGrid.aiAgentResultsGrid .resultMetricDescription {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-transform: none;
 }
 
 .aiAgentResultsGrid + .prototypeFrame {

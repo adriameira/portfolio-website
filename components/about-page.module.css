@@ -383,6 +383,40 @@
   width: 100%;
 }
 
+.subLinks {
+  position: sticky;
+  z-index: 5;
+  top: var(--portfolio-header-height);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  padding: 1rem var(--portfolio-gutter);
+  background: var(--about-section-black);
+  border-bottom: 1px solid var(--border);
+}
+
+.subLinks a {
+  color: var(--muted-foreground);
+  font-family: var(--portfolio-label-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 150ms ease;
+}
+
+.subLinks a:hover,
+.subLinks a:focus-visible {
+  color: var(--portfolio-accent);
+}
+
+.resumeSection {
+  scroll-margin-top: calc(var(--portfolio-header-height) + 3.5rem);
+}
+
 .resumeSection:nth-of-type(odd) {
   --about-section-background: var(--about-section-gray);
 }

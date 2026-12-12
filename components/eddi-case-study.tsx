@@ -25,6 +25,7 @@ const contributions = [
   "Owned grant matching, Eddi's main feature, end to end. Framed the problem around stalled conversion, set the design goals the team used as review criteria, and made the scope calls with the CEO.",
   "Combined user interviews, input from the team, and an analysis of support tickets into four breakdowns that set the redesign's priorities.",
   "Started Eddi's first design system on the HeroUI library the engineers already used.",
+  "Aligned the CEO and engineers on one flow before any interface existed, then led four rounds of prototype reviews.",
 ]
 
 const applicationFlow = [
@@ -84,7 +85,7 @@ const iterations = [
   },
   {
     title: "Make it ready to build",
-    copy: "The last round focused on the document editor, where applications are actually won or abandoned. Long grant documents gave users no sense of where they were or how much was left. I proposed a vertical menu listing every section of the document and its subsections, each showing its progress. It turns a long document into a set of finishable parts: users can jump to any section, see what's done, and see what's left. That visible progress is also a conversion lever, because an application that looks 70% done is more likely to get finished than one that looks like a blank page.",
+    copy: "The last round focused on the document editor, where applications are won or abandoned. Long documents gave users no sense of where they were or how much was left. I proposed a vertical menu that lists every section with its progress, so users can jump to any part and see what's left. Visible progress is also a conversion lever, because a half-finished application is more likely to get finished than a blank page. \"Generate with AI\" also drafts every section at once, instead of one at a time.",
     screen: "/case-studies/eddi-round-4.webp",
   },
 ]
@@ -223,12 +224,13 @@ export function EddiCaseStudy() {
         </CaseSection>
 
         <CaseSection id="eddi-framing-title" label="Framing" title="Setting the criteria before the screens" className={styles.framingSection}>
-          <p>With no PM, someone had to define what “better” meant before the team started reacting to designs. I proposed four design goals to the team.</p>
+          <p>With no PM, someone had to define what &quot;better&quot; meant before the team started reacting to designs. I proposed four design goals, and the team used them to judge every review and scope call.</p>
           <EddiGoalCarousel goals={designGoals} />
+          <p>In reviews, I asked for feedback on whether the journey was complete and the hierarchy held, not on colors or visual details, so the discussion stayed on the product&apos;s logic.</p>
         </CaseSection>
 
         <CaseSection id="eddi-flow-title" label="User flow" title="Every step became a decision with a clear outcome" className={styles.userFlowSection}>
-  <p>Before designing the interface, I wanted every stakeholder to be on the same page about the journey itself,&nbsp;so I mapped the flow at low fidelity and walked the CEO and engineers through it. This gave everyone one shared map: Engineering could see every state and decision they would need to build; the CEO could check the logic of the product before reacting to how it looked.</p>
+  <p>Before designing the interface, I wanted every stakeholder to be on the same page about the journey itself,&nbsp;so I mapped the flow at low fidelity and walked the CEO and engineers through it. This gave everyone one shared map: Engineering could see every state and decision they would need to build; the CEO could check the logic of the product before reacting to how it looked. Two decisions came out of the map. Filling the required documents became the step that moves a grant forward, and each screen offered fewer actions.</p>
   <figure className={styles.userFlowFigure}>
     <div className={styles.userFlowScroller} role="region" aria-label="Scrollable grant application flow diagram" tabIndex={0}>
       <Image
@@ -251,15 +253,21 @@ export function EddiCaseStudy() {
         <CaseSection id="eddi-foundations-title" label="Foundations" title="Building Eddi’s first design system">
           <p>Every screen had been assembled from scratch, so inconsistencies piled up and design and engineering kept rebuilding the same pieces. Since the engineers already used HeroUI, I used the available Figma kit as the base and added Eddi’s visual identity on top. Text input, card, and button came first because they appeared on almost every screen. Building on the engineers&apos; own library meant no migration cost and faster delivery for every feature after this one.</p>
           <div className={styles.foundationAnimation}>
-            <img src="/case-studies/eddi-foundations-animation.svg" alt="Animated Eddi button variants" />
+            <img src="/case-studies/eddi-foundations-animation.gif" alt="Animated Eddi button variants" />
           </div>
                 </CaseSection>
 
         <CaseSection id="eddi-result-title" label="Result" title="One path from match to application" className={styles.resultSection}>
           <p>The redesigned flow takes an organization from a matched grant to a finished application in one guided path. Grants are organized by status. Eligibility comes first. Each required document is listed with what it needs. The AI drafts, explains, and checks every document against the funder’s rubric. Shared components give the next features a foundation to reuse.</p>
-          <div className={styles.resultMetric}>
-            <EddiResultCounter value={40} />
-            <span>less steps in the grant-matching experience</span>
+          <div className={styles.resultMetrics}>
+            <div className={styles.resultMetric}>
+              <EddiResultCounter value={40} />
+              <span>less steps in the grant-matching experience</span>
+            </div>
+            <div className={styles.resultMetric}>
+              <strong>03</strong>
+              <span>DS components</span>
+            </div>
           </div>
           <div className={styles.resultAnimationPlaceholder}>
             <video

@@ -284,14 +284,14 @@
   display: block;
   width: min(100%, 850px);
   max-width: 850px !important;
-  height: 601px;
-  aspect-ratio: 3 / 2;
+  height: auto;
+  aspect-ratio: auto;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   border: 1px solid var(--portfolio-border);
   border-radius: 8px;
   box-sizing: border-box;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .researchAccordionTrigger:focus-visible {
@@ -660,13 +660,22 @@
   overflow: hidden;
 }
 
-.resultMetric {
+.resultMetrics {
   display: flex;
   width: min(100%, 720px);
+  align-items: flex-start;
+  gap: 2rem;
+  margin: 40px 0 0;
+}
+
+.resultMetric {
+  display: flex;
+  min-width: 0;
+  flex: 1;
   flex-direction: column;
   align-items: flex-start;
   gap: 7px;
-  margin: 40px 0 0;
+  margin: 0;
   padding: 0;
   text-align: left;
 }
@@ -707,6 +716,7 @@
   width: min(100%, 880px);
   height: 277px;
   object-fit: fill;
+  border-radius: 8px;
   padding: 0 !important;
   filter: none;
 }
@@ -819,6 +829,14 @@
 }
 
 @media (max-width: 520px) {
+  .resultMetrics {
+    flex-direction: column;
+  }
+
+  .resultMetric {
+    width: 100%;
+  }
+
   .previewGrant {
     align-items: flex-start;
     flex-direction: column;

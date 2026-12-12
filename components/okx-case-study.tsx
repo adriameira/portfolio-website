@@ -24,14 +24,13 @@ const projectDetails = [
 ]
 
 const contributions = [
-  "Rewrote the PRD's problem statement with the PM, adding the business and user outcomes it was missing.",
-  "Designed one modular deposit template that adapts to each country's currency, payment method and bank-detail conventions.",
-  "Set up and ran the convergence process that aligned four designers.",
-  "Won an honest closing screen the MVP didn't strictly require, to reduce drop-off at the step OKX can't control: the bank transfer.",
+  "Rewrote the PRD's problem statement with the PM around four outcomes, expansion, Okcoin migration, competitiveness and one consistent fiat experience.",
+  "Designed one modular deposit template that adapts to each country's payment method and bank-detail conventions, launching four currencies without restarting the design.",
   {
-    lead: "Made the case for Brazil's Pix MVP against two competing positions.",
-    continuation: " using QR expiry, a market analysis of ID-mismatch fees, and same-phone scanning friction.",
+    lead: "Set up and ran the convergence process that aligned four designers on shared patterns, such as one success screen across buy, sell, deposit and withdraw.",
+    continuation: "Won a closing screen the MVP didn't require, to reduce drop-off at the bank transfer, the step OKX can't control.",
   },
+  "Made the case for Brazil's Pix MVP against two competing positions, using QR expiry and a market analysis of ID-mismatch fees. My proposal shipped.",
 ]
 
 export function OkxCaseStudy() {
@@ -77,7 +76,7 @@ export function OkxCaseStudy() {
               <p className={styles.eyebrow}>Overview</p>
               <h2>I designed OKX’s fiat deposit experience from scratch.</h2>
               <p className={styles.storyLead}>
-                I designed OKX&apos;s fiat deposit experience from scratch. It launched bank transfers in USD, GBP and EUR on one modular template, then Brazil&apos;s Pix. The template turned each new market from a custom build into a configuration.
+                When Okcoin merged into OKX, OKX had no way for users to deposit traditional currency. I designed OKX&apos;s first fiat deposit experience, building on Okcoin&apos;s flow. It launched bank transfers in US dollars, British pounds and euros on one modular template, then Brazil&apos;s Pix. The template turned each new market from a custom build into a configuration.
               </p>
               <div data-project-frame>
               <dl className={styles.projectMeta}>
@@ -96,8 +95,8 @@ export function OkxCaseStudy() {
                       <li key={contribution}>{contribution}</li>
                     ) : (
                       <li key={contribution.lead}>
-                        <p>{contribution.lead}</p>
-                        {contribution.continuation}
+                        {contribution.lead}
+                        <p>{contribution.continuation}</p>
                       </li>
                     ),
                   )}
