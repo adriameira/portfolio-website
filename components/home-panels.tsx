@@ -71,7 +71,7 @@ const civicRows = [
     image: "/civic-thumbnails/story-swap.png",
     alt: "Illustration of a fan of playing cards beside two chat bubbles",
     title: "Sparking trust between the City of Boston and residents",
-    body: "I worked with Boston’s Planning Department, community leaders and a historian to co-design a card game for intergenerational conversations about planning.",
+    body: "Collaboration with Boston’s Planning Department, community leaders and designers to develop a card game for intergenerational conversations facilitated by the city.",
   },
   {
     image: "/civic-thumbnails/somerville-map.png",
