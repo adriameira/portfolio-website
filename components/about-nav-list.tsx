@@ -4,9 +4,6 @@ import { useEffect, useState } from "react"
 import styles from "./case-study-shell.module.css"
 
 export const aboutSections = [
-  { id: "about-title", label: "Intro" },
-  { id: "about-photos", label: "Life outside work" },
-  { id: "about-numbers", label: "By the numbers" },
   { id: "resume-Education-section", label: "Education" },
   { id: "resume-Work-Experience-section", label: "Work Experience" },
   { id: "resume-Training-section", label: "Training" },
