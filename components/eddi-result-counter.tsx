@@ -3,7 +3,21 @@
 import { useEffect, useRef, useState } from "react"
 import { ArrowDown } from "lucide-react"
 
-export function EddiResultCounter({ value, suffix = "%" }: { value: number; suffix?: string }) {
+type EddiResultCounterProps = {
+  value: number
+  suffix?: string
+  showArrow?: boolean
+  minDigits?: number
+  label?: string
+}
+
+export function EddiResultCounter({
+  value,
+  suffix = "%",
+  showArrow = true,
+  minDigits = 1,
+  label,
+}: EddiResultCounterProps) {
   const ref = useRef<HTMLElement | null>(null)
   const [count, setCount] = useState(0)
 
@@ -43,12 +57,15 @@ export function EddiResultCounter({ value, suffix = "%" }: { value: number; suff
     }
   }, [value])
 
+  const display = String(count).padStart(minDigits, "0")
+  const finalDisplay = String(value).padStart(minDigits, "0")
+
   return (
     <strong ref={ref}>
-      <span className="sr-only">{`${value}${suffix} fewer steps`}</span>
+      <span className="sr-only">{label ?? `${finalDisplay}${suffix} fewer steps`}</span>
       <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", gap: "0.08em" }}>
-        <ArrowDown strokeWidth={2.5} style={{ width: "0.8em", height: "0.8em" }} />
-        {count}
+        {showArrow ? <ArrowDown strokeWidth={2.5} style={{ width: "0.8em", height: "0.8em" }} /> : null}
+        {display}
         {suffix}
       </span>
     </strong>

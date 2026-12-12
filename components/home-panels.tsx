@@ -24,7 +24,7 @@ const works = [
     logoLabel: "Eddi",
   },
   {
-    title: "An AI agent for privacy risk with 78% task success",
+    title: "An AI for privacy risk with 78% task success",
     description: "Designed the feature from concept to launch, turning regulation into reviews people can trust and act on.",
     href: "/case-studies/ai-agent",
     poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dI4iNNaMPIo51VcfFzQhTzyfJ5Z7mH.png",
@@ -59,7 +59,7 @@ const civicRows = [
     image: "/civic-thumbnails/taiwan-governance.png",
     alt: "Illustration of colored speech bubbles flowing through a funnel into a document with a check mark",
     title: "Researching participatory governance in Taiwan",
-    body: "Field research in Taiwan on how the Ministry of Digital Affairs brings citizens into policymaking. I interviewed government officials and mapped the ministry’s teams, its digital service standards, and the platforms where the public takes part.",
+    body: "Field research in Taiwan on how the Ministry of Digital Affairs brings citizens into policymaking. I interviewed government officials and mapped the platforms where the public takes part.",
   },
   {
     image: "/civic-thumbnails/aurora.png",
@@ -71,7 +71,7 @@ const civicRows = [
     image: "/civic-thumbnails/story-swap.png",
     alt: "Illustration of a fan of playing cards beside two chat bubbles",
     title: "Sparking trust between the City of Boston and residents",
-    body: "I worked with Boston’s Planning Department, community leaders and a historian to co-design a card game for intergenerational conversations about planning.",
+    body: "Collaboration with Boston’s Planning Department, community leaders and designers to develop a card game for intergenerational conversations facilitated by the city.",
   },
   {
     image: "/civic-thumbnails/somerville-map.png",
@@ -218,7 +218,7 @@ export function AboutPanel() {
             Outside work, you&apos;ll find me biking, kayaking, or playing tennis and basketball. I also love live music, puzzles and well-run public services.
           </p>
         </div>
-      <div className={styles.photos}>
+      <div className={styles.photos} id="about-photos">
         <figure className={styles.photo}>
           <div className={styles.photoFrame}>
             <Image
@@ -250,7 +250,7 @@ export function AboutPanel() {
           </div>
         </figure>
       </div>
-      <dl className={styles.stats}>
+      <dl className={styles.stats} id="about-numbers">
         {stats.map((stat) => (
           <div className={styles.stat} key={stat.label}>
             <StatCounter className={styles.statNumber} value={Number(stat.number)} digits={stat.number.length} />

@@ -265,7 +265,7 @@ export function EddiCaseStudy() {
               <span>less steps in the grant-matching experience</span>
             </div>
             <div className={styles.resultMetric}>
-              <strong>03</strong>
+              <EddiResultCounter value={3} suffix="" showArrow={false} minDigits={2} label="03" />
               <span>DS components</span>
             </div>
           </div>
