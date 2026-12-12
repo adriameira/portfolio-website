@@ -3604,6 +3604,19 @@
   text-align: left;
 }
 
+.resultsGrid.aiAgentResultsGrid strong,
+.resultsGrid.aiAgentResultsGrid strong span {
+  font-size: 72px;
+  font-weight: 700;
+}
+
+.resultsGrid.aiAgentResultsGrid .resultMetricDescription {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
 .aiAgentResultsGrid + .prototypeFrame {
   container-type: inline-size;
 }

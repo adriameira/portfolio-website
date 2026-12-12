@@ -162,6 +162,11 @@ export const extra: ResumeEntry[] = [
   },
 ]
 
+const resumeSections = ["Education", "Work Experience", "Trainings", "Extra"].map((title) => ({
+  title,
+  id: `about-${title.toLowerCase().replaceAll(" ", "-")}`,
+}))
+
 function ResumeSection({
   title,
   entries,
@@ -172,7 +177,12 @@ function ResumeSection({
   const headingId = `about-${title.toLowerCase().replaceAll(" ", "-")}`
 
   return (
-    <section className={styles.resumeSection} data-appear aria-labelledby={headingId}>
+    <section
+      className={styles.resumeSection}
+      id={`${headingId}-section`}
+      data-appear
+      aria-labelledby={headingId}
+    >
       <div className={styles.resumeSectionHeading}>
         <h2 id={headingId}>{title}</h2>
       </div>
@@ -282,6 +292,11 @@ export function AboutPage() {
         </section>
 
         <div className={styles.resume}>
+          <nav className={styles.subLinks} aria-label="Resume sections">
+            {resumeSections.map((section) => (
+              <a key={section.id} href={`#${section.id}-section`}>{section.title}</a>
+            ))}
+          </nav>
           <ResumeSection title="Education" entries={education} />
           <ResumeSection title="Work Experience" entries={workExperience} />
           <ResumeSection title="Trainings" entries={trainings} />

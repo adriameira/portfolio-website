@@ -11,10 +11,10 @@ import { PyxosAnnotatedInsight } from "./pyxos-annotated-insight"
 import styles from "./racial-justice-case-study.module.css"
 
 const contributions = [
-  "Took Pyxos's first AI feature from concept to launch as its only product designer.",
-  "Found that trust, not capability, was the gate on adoption, through 10+ interviews with policy owners and a benchmark of action-led products. Proposed three conditions for trust, drawn from UX research, which the team adopted as the bar for every design decision.",
+  "Took one of Pyxos's first AI feature from concept to launch.",
+  "Through UX research and benchmark, found that trust was the gate on adoption. ",
   "Split the work into what could ship now and a vision for a dashboard across compliance documents, after ideation with Product, Data and Design leadership.",
-  "When the PM cut AI editing to protect the MVP, redirected the design toward explainability.",
+  "After the PM cut AI editing, redirected the design toward explainability and split the roadmap into what could ship now and a future dashboard across compliance documents.",
 ]
 
 const problemLayers = [
@@ -189,7 +189,7 @@ export function AiAgentCaseStudy() {
             ))}
           </ul>
           <h1 className={styles.heroTitle} id="ai-agent-title">
-            An AI agent for privacy risk with 78% task success
+            An AI for privacy risk with 78% task success
           </h1>
           <div className={styles.heroIntro}>
             <p>
@@ -213,7 +213,7 @@ export function AiAgentCaseStudy() {
                 I took Pyxos’s first AI feature from concept to launch: a risk analysis agent for privacy policies.
               </h2>
               <p>
-                Drafting and maintaining privacy policies is one of the most burdensome tasks for organizations. Pyxos bet that AI could carry that load by turning policy documents into concrete, trustworthy insights. As one of the company&apos;s first features, this one had to prove the product had a future.
+                Drafting and maintaining privacy policies is one of the most burdensome tasks for organizations. Pyxos bet that AI could carry that load by turning policy documents into insights. As one of the company&apos;s first features, this one had to prove the product had a future.
               </p>
               <div data-project-frame>
               <dl className={`${styles.projectMeta} ${styles.aiAgentProjectMeta}`}>
@@ -222,7 +222,7 @@ export function AiAgentCaseStudy() {
                   <dd>Product Designer</dd>
                 </div>
                 <div>
-                  <dt>Tools</dt>
+                  <dt>Tool</dt>
                   <dd>
                     <ToolLogos tools={["Figma"]} />
                   </dd>
@@ -420,7 +420,7 @@ export function AiAgentCaseStudy() {
             <div className={`${styles.resultsGrid} ${styles.aiAgentResultsGrid}`}>
               <article>
                 <strong><AnimatedMetric value={78} suffix="%" /></strong>
-                <span className={styles.resultMetricDescription}>Completion rate</span>
+                <span className={styles.resultMetricDescription}>completion rate</span>
               </article>
             </div>
             <div className={styles.prototypeFrame}>
