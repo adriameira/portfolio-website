@@ -488,11 +488,19 @@
   text-transform: uppercase;
 }
 
-.impactCallout > p:last-child {
+.impactCallout ul {
+  display: grid;
+  gap: 0.35rem;
   margin: 0;
+  padding: 0 0 0 1.25rem !important;
   color: var(--portfolio-ink);
   font-size: 1rem;
   line-height: 1.5;
+  list-style: disc !important;
+}
+
+.impactCallout li {
+  display: list-item;
 }
 
 .metricsGrid {
