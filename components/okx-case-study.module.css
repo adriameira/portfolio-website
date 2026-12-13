@@ -497,6 +497,7 @@
   font-size: 1rem;
   line-height: 1.5;
   list-style: disc !important;
+  list-style-position: outside !important;
 }
 
 .impactCallout li {
