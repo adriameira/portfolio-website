@@ -336,17 +336,16 @@
 
 .aiAgentImpact {
   margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--portfolio-border);
 }
 
 .aiAgentImpact h3 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.65rem;
   color: var(--portfolio-stone);
   font-family: var(--portfolio-label-font);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.09em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
