@@ -23,6 +23,32 @@
   padding-top: 12px;
 }
 
+.impactCallout > .impactLabel {
+  margin: 0 0 0.65rem !important;
+  color: #8f8f8f !important;
+  font-family: var(--portfolio-label-font) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase;
+}
+
+.impactCallout ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0 0 0 1.25rem !important;
+  color: var(--portfolio-ink);
+  font-size: clamp(0.95rem, 1.15vw, 1.125rem);
+  line-height: 1.5;
+  list-style: disc !important;
+}
+
+.impactCallout li {
+  display: list-item;
+}
+
 .heroFlowVisual {
   display: grid;
   width: min(100%, var(--case-study-visual-width, 880px));

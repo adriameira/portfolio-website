@@ -278,18 +278,14 @@ export function OkxBrazilSection() {
       <div className={styles.sectionBody}>
         <h2 id="okx-brazil-title">The template meets Brazil</h2>
         <p>
-          With the global template defined, it was time to apply it country by
-          country. The first markets rolled out smoothly. Brazil was where the
-          template got tested. OKX planned to switch off third-party gateways
-          for Brazilian users four days after Pix launched in November 2023, so
-          Pix had to carry Brazil&apos;s deposits from day one. Pix is a simple
-          payment method, but the teams disagreed on how users should use it.
-          Product wanted QR codes next to copy and paste, for flexibility.
-          Global Management wanted QR only, because a bank-validated QR payment
-          removes identity checks and the refunds and fees that come with
-          mismatched IDs. I argued for copy and paste only, since scanning a
-          code on the phone that runs the app is awkward, and backed it on scope
-          and risk.
+          The first markets rolled out smoothly. Brazil tested the template. OKX
+          planned to switch off third-party gateways for Brazilian users four
+          days after Pix launched, so Pix had to work from day one. The teams
+          disagreed on how users should pay with Pix. Product wanted QR codes
+          next to copy and paste. Global Management wanted QR only, to remove ID
+          checks and the refund fees of mismatched IDs. I argued for copy and
+          paste only, since scanning a code on the phone that runs the app is
+          awkward.
         </p>
         <div className={okxStyles.localizationPanel}>
           <div className={okxStyles.localizationArgumentsGrid}>
@@ -330,7 +326,7 @@ export function OkxResultsSection() {
       <div className={styles.sectionBody}>
         <h2 id="okx-results-title">A clearer deposit experience</h2>
         <p className={styles.storyLead}>
-          For users, depositing now works the same way in every market. They tap Deposit, choose cash, verify their identity if they haven&apos;t yet and confirm the transfer details for their bank. The last screen says plainly that the transfer has to be finished in their own bank app before funds move. A flow that ends outside OKX is easy to abandon, and that screen keeps it moving.
+          Depositing now works the same way in every market. Users tap Deposit, choose cash, verify their identity if needed and confirm the transfer details. The last screen says the transfer has to be finished in their bank app before funds move. For OKX, each new license could open a market without redesigning deposits. In Europe, SEPA bank transfers carried 57% of all fiat deposits in the first three months.
         </p>
         <div
           className={okxStyles.metricsGrid}
@@ -351,13 +347,12 @@ export function OkxResultsSection() {
           <article className={okxStyles.metricCard}>
             <OkxMetricCounter
               className={okxStyles.metricValue}
-              countTo={6.8}
-              dataValue={6800}
-              decimals={1}
-              suffix="k"
-              accessibleLabel="6.8 thousand people made at least one deposit"
+              countTo={16}
+              dataValue={16000}
+              suffix="k+"
+              accessibleLabel="16 thousand plus deposits across Europe and Brazil"
             />
-            <span className={okxStyles.metricLabel}>people made at least one deposit</span>
+            <span className={okxStyles.metricLabel}>Deposits across Europe and Brazil</span>
           </article>
         </div>
         <figure className={styles.caseMedia}>

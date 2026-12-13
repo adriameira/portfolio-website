@@ -473,6 +473,37 @@
   line-height: 1.6;
 }
 
+.impactCallout {
+  margin: 0;
+}
+
+.impactLabel {
+  margin: 0 0 0.65rem;
+  color: #8f8f8f;
+  font-family: var(--portfolio-label-font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.impactCallout ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0 0 0 1.25rem !important;
+  color: var(--portfolio-ink);
+  font-size: 1rem;
+  line-height: 1.5;
+  list-style: disc !important;
+  list-style-position: outside !important;
+}
+
+.impactCallout li {
+  display: list-item;
+}
+
 .metricsGrid {
   display: flex;
   flex-direction: row;

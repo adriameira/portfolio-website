@@ -225,7 +225,7 @@ export function AiAgentCaseStudy() {
                 </div>
                 <div>
                   <dt>Team</dt>
-                  <dd>01 Data Scientist, 01 Head of Product</dd>
+                  <dd>Head of Product, 01 Data Scientist</dd>
                 </div>
               </dl>
               <div className={styles.contributions}>
@@ -235,6 +235,10 @@ export function AiAgentCaseStudy() {
                     <li key={contribution}>{contribution}</li>
                   ))}
                 </ul>
+              </div>
+              <div className={styles.aiAgentImpact}>
+                <h3>Impact</h3>
+                <p>78% of analyses completed in the first year.</p>
               </div>
               </div>
             </div>

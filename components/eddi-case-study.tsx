@@ -18,7 +18,7 @@ const projectDetails = [
     label: "Tools",
     value: <ToolLogos tools={["Figma", "Claude Design"]} />,
   },
-  { label: "Team", value: "01 CEO, 03 Engineers" },
+  { label: "Team", value: "CEO, 03 Engineers" },
 ]
 
 const contributions = [
@@ -192,6 +192,13 @@ export function EddiCaseStudy() {
                   {contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
                 </ul>
               </div>
+              <div className={styles.impactCallout}>
+                <p className={styles.impactLabel}>Impact</p>
+                <ul>
+                  <li>40% less steps in the grant-matching experience</li>
+                  <li>03 DS components</li>
+                </ul>
+              </div>
               </div>
             </div>
           </div>
@@ -223,13 +230,12 @@ export function EddiCaseStudy() {
           <ResearchFindings />
         </CaseSection>
 
-        <CaseSection id="eddi-framing-title" label="Framing" title="Setting the criteria before the screens" className={styles.framingSection}>
+        <CaseSection id="eddi-framing-title" label="Framing" title="Design goals" className={styles.framingSection}>
           <p>With no PM, someone had to define what &quot;better&quot; meant before the team started reacting to designs. I proposed four design goals, and the team used them to judge every review and scope call.</p>
           <EddiGoalCarousel goals={designGoals} />
-          <p>In reviews, I asked for feedback on whether the journey was complete and the hierarchy held, not on colors or visual details, so the discussion stayed on the product&apos;s logic.</p>
         </CaseSection>
 
-        <CaseSection id="eddi-flow-title" label="User flow" title="Every step became a decision with a clear outcome" className={styles.userFlowSection}>
+        <CaseSection id="eddi-flow-title" label="User flow" title="One map before the screens" className={styles.userFlowSection}>
   <p>Before designing the interface, I wanted every stakeholder to be on the same page about the journey itself,&nbsp;so I mapped the flow at low fidelity and walked the CEO and engineers through it. This gave everyone one shared map: Engineering could see every state and decision they would need to build; the CEO could check the logic of the product before reacting to how it looked. Two decisions came out of the map. Filling the required documents became the step that moves a grant forward, and each screen offered fewer actions.</p>
   <figure className={styles.userFlowFigure}>
     <div className={styles.userFlowScroller} role="region" aria-label="Scrollable grant application flow diagram" tabIndex={0}>
@@ -246,12 +252,11 @@ export function EddiCaseStudy() {
         </CaseSection>
 
         <CaseSection id="eddi-iterations-title" label="Iterations" title="Four desicions with the CEO" className={styles.iterationSection}>
-          <p>I used Claude Design to build and refine interactive prototypes, so each round&apos;s feedback became a working version the CEO and engineers could click through by the next review. That kept discussion focused on how the flow behaved, not on how it might behave.</p>
   <EddiIterationTabs rounds={iterations} />
         </CaseSection>
 
-        <CaseSection id="eddi-foundations-title" label="Foundations" title="Building Eddi’s first design system">
-          <p>Every screen had been assembled from scratch, so inconsistencies piled up and design and engineering kept rebuilding the same pieces. Since the engineers already used HeroUI, I used the available Figma kit as the base and added Eddi’s visual identity on top. Text input, card, and button came first because they appeared on almost every screen. Building on the engineers&apos; own library meant no migration cost and faster delivery for every feature after this one.</p>
+        <CaseSection id="eddi-foundations-title" label="Foundations" title="Starting Eddi’s design system">
+          <p>Screens were built from scratch, so design and engineering kept rebuilding the same pieces. I built on HeroUI, the library the engineers already used, and added Eddi&apos;s identity on top. That meant no migration cost. Cards and buttons came first, as they appeared on almost every screen.</p>
           <div className={styles.foundationAnimation}>
             <img src="/case-studies/eddi-foundations-animation.gif" alt="Animated Eddi button variants" />
           </div>
