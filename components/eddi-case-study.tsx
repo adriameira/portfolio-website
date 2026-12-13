@@ -194,8 +194,10 @@ export function EddiCaseStudy() {
               </div>
               <div className={styles.impactCallout}>
                 <p className={styles.impactLabel}>Impact</p>
-                <p>40% less steps in the grant-matching experience</p>
-                <p>03 DS components</p>
+                <ul>
+                  <li>40% less steps in the grant-matching experience</li>
+                  <li>03 DS components</li>
+                </ul>
               </div>
               </div>
             </div>
