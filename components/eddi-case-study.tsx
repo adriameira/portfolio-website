@@ -18,7 +18,7 @@ const projectDetails = [
     label: "Tools",
     value: <ToolLogos tools={["Figma", "Claude Design"]} />,
   },
-  { label: "Team", value: "01 CEO, 03 Engineers" },
+  { label: "Team", value: "CEO, 03 Engineers" },
 ]
 
 const contributions = [
@@ -191,6 +191,11 @@ export function EddiCaseStudy() {
                 <ul>
                   {contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
                 </ul>
+              </div>
+              <div className={styles.impactCallout}>
+                <p className={styles.impactLabel}>Impact</p>
+                <p>40% less steps in the grant-matching experience</p>
+                <p>03 DS components</p>
               </div>
               </div>
             </div>
