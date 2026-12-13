@@ -474,18 +474,17 @@
 }
 
 .impactCallout {
-  margin-top: 1.5rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--portfolio-border);
-  border-radius: 16px;
+  margin: 0;
 }
 
 .impactLabel {
-  margin: 0 0 0.4rem;
-  color: var(--portfolio-stone);
-  font-size: 0.75rem;
+  margin: 0 0 0.65rem;
+  color: #8f8f8f;
+  font-family: var(--portfolio-label-font);
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 
