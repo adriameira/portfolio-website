@@ -103,6 +103,10 @@ export function OkxCaseStudy() {
                 </ul>
               </div>
               </div>
+              <div className={okxStyles.impactCallout}>
+                <p className={okxStyles.impactLabel}>Impact</p>
+                <p>$20M+ deposited in Europe and $7M+ in Brazil, with 95%+ of deposits succeeding.</p>
+              </div>
             </div>
           </div>
 
