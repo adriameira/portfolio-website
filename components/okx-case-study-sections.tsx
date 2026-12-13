@@ -352,7 +352,7 @@ export function OkxResultsSection() {
               suffix="k+"
               accessibleLabel="16 thousand plus deposits across Europe and Brazil"
             />
-            <span className={okxStyles.metricLabel}>Deposited across Europe and Brazil</span>
+            <span className={okxStyles.metricLabel}>Deposits across Europe and Brazil</span>
           </article>
         </div>
         <figure className={styles.caseMedia}>
