@@ -236,10 +236,10 @@ export function AiAgentCaseStudy() {
                   ))}
                 </ul>
               </div>
-              </div>
               <div className={styles.aiAgentImpact}>
                 <h3>Impact</h3>
                 <p>78% of analyses completed in the first year.</p>
+              </div>
               </div>
             </div>
           </section>
