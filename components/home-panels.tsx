@@ -8,20 +8,19 @@ import styles from "./site-shell.module.css"
 
 const works = [
   {
-    title: "Turning AI matches into applications, with 40% fewer steps",
-    description: "Led research, prototyped with AI, and built Eddi's first design system to simplify grant applications end to end.",
-    href: "/case-studies/eddi",
-    poster:
-      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
-    alt: "Eddi grants dashboard shown on a laptop",
-    gif: "/portfolio-thumbnails/eddi-thumbnail.gif",
+    title: "One flow, four currencies, $7M+ deposited",
+    description: "Simplified how people move money from their bank to OKX, cutting friction on mobile and web.",
+    href: "/case-studies/okx",
+    poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",
+    alt: "OKX domestic wire transfer screen on a phone",
+    video: "/case-studies/okx/okx_video.mp4",
+    gif: "/portfolio-thumbnails/okx-thumbnail.gif",
     insetGif: true,
     fit: "contain",
-    background: "#fbdd5d",
-    company: "Eddi",
-    logo: "/logos/eddi-hover.svg",
-    logoSize: { width: 26, height: 26 },
-    logoLabel: "Eddi",
+    background: "#bcff2f",
+    company: "OKX",
+    logo: "/logos/okx.svg",
+    logoSize: { width: 120, height: 34 },
   },
   {
     title: "An AI for privacy risk with 78% task success",
@@ -38,19 +37,20 @@ const works = [
     logoSize: { width: 117, height: 39 },
   },
   {
-    title: "One flow, four currencies, $7M+ deposited",
-    description: "Simplified how people move money from their bank to OKX, cutting friction on mobile and web.",
-    href: "/case-studies/okx",
-    poster: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-AVtArC8xrH48m7m312CRyZSbQbT59R.png",
-    alt: "OKX domestic wire transfer screen on a phone",
-    video: "/case-studies/okx/okx_video.mp4",
-    gif: "/portfolio-thumbnails/okx-thumbnail.gif",
+    title: "Turning AI matches into applications, with 40% fewer steps",
+    description: "Led research, prototyped with AI, and built Eddi's first design system to simplify grant applications end to end.",
+    href: "/case-studies/eddi",
+    poster:
+      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
+    alt: "Eddi grants dashboard shown on a laptop",
+    gif: "/portfolio-thumbnails/eddi-thumbnail.gif",
     insetGif: true,
     fit: "contain",
-    background: "#bcff2f",
-    company: "OKX",
-    logo: "/logos/okx.svg",
-    logoSize: { width: 120, height: 34 },
+    background: "#fbdd5d",
+    company: "Eddi",
+    logo: "/logos/eddi-hover.svg",
+    logoSize: { width: 26, height: 26 },
+    logoLabel: "Eddi",
   },
 ]
 
@@ -196,9 +196,7 @@ export function AboutPanel() {
         <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>About</h2>
         <div className={styles.aboutHeader}>
           <h1 className={`${styles.h1} ${styles.aboutTitle}`} id="about-title">
-            Oi, I&apos;m Adria!
-            <br />
-            I design products people trust
+            I design for trust
           </h1>
         </div>
         <div className={styles.aboutCopy}>
