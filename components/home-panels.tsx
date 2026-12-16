@@ -302,6 +302,9 @@ export function AboutPanel() {
           )
         })}
       </div>
+      <p className={styles.fullProfile}>
+        <a href="/about">Full profile</a>
+      </p>
     </section>
   )
 }

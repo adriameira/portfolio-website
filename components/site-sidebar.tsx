@@ -92,7 +92,21 @@ export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
               {tabs.map((tab) => {
                 const selected = active === tab.id
                 const className = `${styles.tab} ${selected ? styles.tabActive : ""}`
-                const control = onSelect ? (
+                const control = onSelect && tab.id === "about" ? (
+                  // A real link so crawlers and "open in new tab" reach /about; a plain click opens the panel.
+                  <a
+                    className={className}
+                    href="/about"
+                    aria-current={selected ? "true" : undefined}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                      event.preventDefault()
+                      onSelect(tab.id)
+                    }}
+                  >
+                    {tab.label}
+                  </a>
+                ) : onSelect ? (
                   <button
                     type="button"
                     className={className}
