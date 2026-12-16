@@ -10,18 +10,30 @@ import styles from "./case-study-shell.module.css"
 export function CaseStudyNav({ slug }: { slug: CaseStudySlug }) {
   const [activeId, setActiveId] = useState<string | null>(null)
   const current = caseStudies.find((study) => study.slug === slug)
+  const [orderedSections, setOrderedSections] = useState(current?.sections ?? [])
 
   useEffect(() => {
     if (!current) return
     setActiveId(null)
+    setOrderedSections(current.sections)
     let observer: IntersectionObserver | undefined
     let poll: number | undefined
 
     const attach = () => {
-      const elements = current.sections
-        .map((section) => document.getElementById(section.id))
-        .filter((el): el is HTMLElement => el !== null)
-      if (elements.length === 0) return false
+      const found = current.sections
+        .map((section) => ({ section, el: document.getElementById(section.id) }))
+        .filter((item): item is { section: (typeof current.sections)[number]; el: HTMLElement } => item.el !== null)
+      if (found.length === 0) return false
+      // Keep the sidebar in the same order as the content on the page.
+      found.sort((a, b) =>
+        a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+      )
+      const foundIds = new Set(found.map((item) => item.section.id))
+      setOrderedSections([
+        ...found.map((item) => item.section),
+        ...current.sections.filter((section) => !foundIds.has(section.id)),
+      ])
+      const elements = found.map((item) => item.el)
       observer = new IntersectionObserver(
         (entries) => {
           const visible = entries.filter((entry) => entry.isIntersecting)
@@ -49,8 +61,9 @@ export function CaseStudyNav({ slug }: { slug: CaseStudySlug }) {
   }, [current])
 
   function scrollToSection(id: string) {
-    const target = document.getElementById(id)
-    if (!target) return
+    const heading = document.getElementById(id)
+    if (!heading) return
+    const target = heading.closest<HTMLElement>("section") ?? heading
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
     setActiveId(id)
@@ -71,7 +84,7 @@ export function CaseStudyNav({ slug }: { slug: CaseStudySlug }) {
             </Link>
             {selected && current ? (
               <ul className={styles.subList}>
-                {current.sections.map((section) => (
+                {orderedSections.map((section) => (
                   <li key={section.id}>
                     <button
                       type="button"

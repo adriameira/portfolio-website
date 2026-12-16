@@ -14,12 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/case-studies/racial-justice",
   ]
 
-  return [
-    ...mainRoutes.map((route) => ({
-      url: `${siteUrl}${route}`,
-    })),
-    ...civicWorks.map((work) => ({
-      url: `${siteUrl}/civic-work/${work.slug}`,
-    })),
-  ]
+  return mainRoutes.map((route) => ({
+    url: `${siteUrl}${route}`,
+  }))
 }

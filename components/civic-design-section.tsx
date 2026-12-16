@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { civicWorks } from "./civic-work-data"
 import styles from "./civic-design-section.module.css"
 
@@ -30,9 +29,6 @@ export function CivicDesignSection() {
               </summary>
               <div className={styles.body}>
                 <p>{work.challenge} {work.approach} {work.outcome}</p>
-                <Link className={styles.caseStudyLink} href={`/civic-work/${work.slug}`}>
-                  Read the case study
-                </Link>
               </div>
             </details>
           ))}
