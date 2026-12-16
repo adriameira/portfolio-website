@@ -105,6 +105,9 @@ export function OkxContextSection() {
       </div>
     </section>
     <section className={`${styles.caseSection} ${styles.altCaseSection}`} data-appear aria-labelledby="okx-problem-title">
+      <div className={styles.sectionIndex}>
+        <span>Problem</span>
+      </div>
       <div className={styles.sectionBody}>
         <h3 className={okxStyles.stakeholderHeading} id="okx-problem-title">Rewriting the problem statement</h3>
         <p>
