@@ -61,8 +61,9 @@ export function CaseStudyNav({ slug }: { slug: CaseStudySlug }) {
   }, [current])
 
   function scrollToSection(id: string) {
-    const target = document.getElementById(id)
-    if (!target) return
+    const heading = document.getElementById(id)
+    if (!heading) return
+    const target = heading.closest<HTMLElement>("section") ?? heading
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
     setActiveId(id)
