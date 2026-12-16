@@ -167,6 +167,13 @@ export const extra: ResumeEntry[] = [
 
 export const harvardFeatures: ResumeEntry[] = [
   {
+    period: "Apr 2026",
+    title: "Meet the 2025–2026 GSD Student Forum",
+    organization: "Adria Meira, Communications Chair, Harvard Graduate School of Design Student Forum",
+    organizationPrefix: "",
+    href: "https://www.instagram.com/p/DXW9oZsDTeP/?img_index=4",
+  },
+  {
     period: "Nov 2025",
     title: "Student Journals Recount the GSD’s Intellectual History",
     organization: "Harvard GSD: Adria Meira, Quotes Gallery curator",
