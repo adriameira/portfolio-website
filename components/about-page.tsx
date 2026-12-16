@@ -167,6 +167,13 @@ export const extra: ResumeEntry[] = [
 
 export const harvardFeatures: ResumeEntry[] = [
   {
+    period: "May 2026",
+    title: "Aurora at the MDes Open Projects",
+    organization: "Harvard GSD: Adria Meira’s Portuguese-language platform for immigrant survivors of domestic violence",
+    organizationPrefix: "",
+    href: "https://www.instagram.com/p/DYQFmnnn1GG/?img_index=5",
+  },
+  {
     period: "Apr 2026",
     title: "Meet the 2025–2026 GSD Student Forum",
     organization: "Adria Meira, Communications Chair, Harvard Graduate School of Design Student Forum",
