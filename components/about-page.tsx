@@ -10,6 +10,7 @@ export type ResumeEntry = {
   title: string
   organization: string
   organizationPrefix?: string
+  href?: string
 }
 
 export const education: ResumeEntry[] = [
@@ -125,12 +126,14 @@ export const extra: ResumeEntry[] = [
     title: "Curator, Quotes Gallery",
     organization: "Harvard University\nGraduate School of Design",
     organizationPrefix: "@ ",
+    href: "https://www.gsd.harvard.edu/2025/11/student-journals-recount-the-gsds-intellectual-history/",
   },
   {
     period: "2025 - 2026",
     title: "Translator (English → Brazilian Portuguese)",
     organization: "Harvard University\nGraduate School of Design",
     organizationPrefix: "@ ",
+    href: "https://www.gsd.harvard.edu/2025/09/gsd-public-programs-poster-translation-2025/",
   },
   {
     period: "2025",
@@ -162,7 +165,31 @@ export const extra: ResumeEntry[] = [
   },
 ]
 
-const resumeSections = ["Education", "Work Experience", "Trainings", "Extra"].map((title) => ({
+export const harvardFeatures: ResumeEntry[] = [
+  {
+    period: "Nov 2025",
+    title: "Student Journals Recount the GSD’s Intellectual History",
+    organization: "Harvard GSD: Adria Meira, Quotes Gallery curator",
+    organizationPrefix: "",
+    href: "https://www.gsd.harvard.edu/2025/11/student-journals-recount-the-gsds-intellectual-history/",
+  },
+  {
+    period: "Sep 2025",
+    title: "The GSD Speaks Your Language",
+    organization: "Harvard GSD: Adria Meira on translating the public programs poster into Portuguese",
+    organizationPrefix: "",
+    href: "https://www.gsd.harvard.edu/2025/09/gsd-public-programs-poster-translation-2025/",
+  },
+  {
+    period: "Profile",
+    title: "Adria Meira on Harvard DASH",
+    organization: "Harvard Library’s open-access repository",
+    organizationPrefix: "",
+    href: "https://dash.harvard.edu/entities/person/752afe67-82d3-46d2-b903-d13e895da435",
+  },
+]
+
+const resumeSections = ["Education", "Work Experience", "Trainings", "Extra", "Harvard Features"].map((title) => ({
   title,
   id: `about-${title.toLowerCase().replaceAll(" ", "-")}`,
 }))
@@ -195,7 +222,13 @@ function ResumeSection({
           >
             <p className={styles.period}>{entry.period}</p>
             <div className={styles.entryCopy}>
-              <h3>{entry.title}</h3>
+              <h3>
+                {entry.href ? (
+                  <a href={entry.href} target="_blank" rel="noreferrer">{entry.title}</a>
+                ) : (
+                  entry.title
+                )}
+              </h3>
               <p>{entry.organizationPrefix ?? "@ "}{entry.organization}</p>
             </div>
           </article>
@@ -301,6 +334,7 @@ export function AboutPage() {
           <ResumeSection title="Work Experience" entries={workExperience} />
           <ResumeSection title="Trainings" entries={trainings} />
           <ResumeSection title="Extra" entries={extra} />
+          <ResumeSection title="Harvard Features" entries={harvardFeatures} />
         </div>
       </main>
 

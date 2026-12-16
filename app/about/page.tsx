@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import { AboutPage } from "../../components/about-page"
 
 export const metadata: Metadata = {
-  title: "Adria Meira – Senior Product Designer",
+  title: "About Adria Meira | Product Designer, Harvard GSD MDes '26",
   description:
-    "Meet Adria Meira, a Boston-based senior product designer specializing in fintech, AI, compliance UX, and civic technology. View her work and download her CV.",
+    "Adria Meira is a Brazilian senior product designer in Boston and a Harvard GSD graduate (MDes '26), working in fintech, AI, compliance UX and civic technology.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "Adria Meira – Senior Product Designer",
+    title: "About Adria Meira | Product Designer, Harvard GSD MDes '26",
     description:
-      "Meet Adria Meira, a Boston-based senior product designer specializing in fintech, AI, compliance UX, and civic technology. View her work and download her CV.",
+      "Adria Meira is a Brazilian senior product designer in Boston and a Harvard GSD graduate (MDes '26), working in fintech, AI, compliance UX and civic technology.",
     url: "https://a-meira.com/about",
     type: "website",
     images: [{ url: "/og/about.png", width: 1200, height: 630, alt: "About Adria Meira" }],

@@ -461,7 +461,8 @@
 .resumeSection:nth-of-type(1) .entries,
 .resumeSection:nth-of-type(2) .entries,
 .resumeSection:nth-of-type(3) .entries,
-.resumeSection:nth-of-type(4) .entries {
+.resumeSection:nth-of-type(4) .entries,
+.resumeSection:nth-of-type(5) .entries {
   border-top: 0;
 }
 
@@ -486,6 +487,17 @@
   line-height: 1.25;
   text-wrap: pretty;
   white-space: pre-line;
+}
+
+.entryCopy h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.entryCopy h3 a:hover,
+.entryCopy h3 a:focus-visible {
+  color: var(--portfolio-accent);
 }
 
 .entryCopy p {

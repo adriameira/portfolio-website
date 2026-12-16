@@ -74,7 +74,7 @@ const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Adria Meira',
-  alternateName: 'Adria Meira',
+  alternateName: 'Adi Meira',
   jobTitle: 'Senior Product Designer',
   url: 'https://a-meira.com',
   address: {
@@ -83,7 +83,21 @@ const personJsonLd = {
     addressRegion: 'MA',
     addressCountry: 'US',
   },
-  sameAs: ['https://www.linkedin.com/in/adriameira/'],
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Harvard University Graduate School of Design', url: 'https://www.gsd.harvard.edu/' },
+    { '@type': 'CollegeOrUniversity', name: 'Universidade Estadual de Campinas' },
+  ],
+  sameAs: [
+    'https://www.linkedin.com/in/adriameira/',
+    'https://dash.harvard.edu/entities/person/752afe67-82d3-46d2-b903-d13e895da435',
+    'https://medium.com/@adriameira',
+    'https://adplist.org/mentors/adria',
+    'https://github.com/adriameira',
+  ],
+  subjectOf: [
+    { '@type': 'NewsArticle', headline: 'The GSD Speaks Your Language', url: 'https://www.gsd.harvard.edu/2025/09/gsd-public-programs-poster-translation-2025/' },
+    { '@type': 'NewsArticle', headline: 'Student Journals Recount the GSD’s Intellectual History', url: 'https://www.gsd.harvard.edu/2025/11/student-journals-recount-the-gsds-intellectual-history/' },
+  ],
   knowsAbout: ['Fintech', 'AI products', 'Compliance UX', 'Civic technology', 'Product design'],
 }
 
