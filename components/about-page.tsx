@@ -202,6 +202,20 @@ export const harvardFeatures: ResumeEntry[] = [
     href: "https://www.gsd.harvard.edu/2025/09/gsd-public-programs-poster-translation-2025/",
   },
   {
+    period: "Jan 2025",
+    title: "Meet the Brazil GSD Team",
+    organization: "Adria Meira, Co-Chair, Brazil GSD, Harvard Graduate School of Design",
+    organizationPrefix: "",
+    href: "https://www.instagram.com/p/DFb4ruauB7F/?img_index=4",
+  },
+  {
+    period: "Oct 2024",
+    title: "Meet the 2024–2025 HBASS Team",
+    organization: "Adria Meira, Head of D&I, Harvard Brazilian Association of Students and Scholars",
+    organizationPrefix: "",
+    href: "https://www.instagram.com/p/DBjhzRApxRo/?img_index=6",
+  },
+  {
     period: "Profile",
     title: "Adria Meira on Harvard DASH",
     organization: "Harvard Library’s open-access repository",
