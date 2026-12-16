@@ -8,8 +8,8 @@
 }
 
 .sidebar {
-  flex: 1 1 320px;
-  max-width: 400px;
+  flex: 1 1 288px;
+  max-width: 288px;
   position: sticky;
   top: 0;
   height: 100vh;
