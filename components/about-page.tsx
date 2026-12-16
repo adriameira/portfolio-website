@@ -34,7 +34,7 @@ export const education: ResumeEntry[] = [
 export const workExperience: ResumeEntry[] = [
   {
     period: "2025 - Present",
-    title: "Research Assistant, UX & Information Design",
+    title: "Research Assistant, UX & DataViz",
     organization: "Harvard University Graduate School of Design",
   },
   {
