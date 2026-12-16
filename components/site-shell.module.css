@@ -8,8 +8,8 @@
 }
 
 .sidebar {
-  flex: 1 1 320px;
-  max-width: 400px;
+  flex: 1 1 288px;
+  max-width: 288px;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -141,10 +141,19 @@
   outline-offset: 3px;
 }
 
-.actions {
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: fit-content;
+}
+
+  .actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
 }
 
 .iconButton {
@@ -163,10 +172,21 @@
   background: #343334;
 }
 
-.iconButton svg {
+  .iconButton svg {
   width: 20px;
   height: 20px;
-}
+  }
+
+  .iconButton .adplistIcon {
+  display: block;
+  width: 34px;
+  height: 34px;
+  background-color: currentColor;
+  -webkit-mask: url("/adplist-logo.png") center / contain no-repeat;
+  mask: url("/adplist-logo.png") center / contain no-repeat;
+  -webkit-mask-mode: luminance;
+  mask-mode: luminance;
+  }
 
 .main {
   flex: 999 1 560px;
@@ -671,7 +691,7 @@
     margin-top: 16px;
   }
 
-  .sidebar > .actions {
+  .sidebar > .footer {
     display: none;
   }
 
@@ -682,9 +702,9 @@
   }
 
   .footerActions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   }
 }
 
