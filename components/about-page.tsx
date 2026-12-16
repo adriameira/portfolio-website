@@ -188,6 +188,13 @@ export const harvardFeatures: ResumeEntry[] = [
     href: "https://www.gsd.harvard.edu/2025/11/student-journals-recount-the-gsds-intellectual-history/",
   },
   {
+    period: "Oct 2025",
+    title: "Video: The Languages of the GSD",
+    organization: "Harvard GSD: Adria Meira among the students featured on the multilingual poster project",
+    organizationPrefix: "",
+    href: "https://www.instagram.com/reel/DQE6TFkjpPj/",
+  },
+  {
     period: "Sep 2025",
     title: "The GSD Speaks Your Language",
     organization: "Harvard GSD: Adria Meira on translating the public programs poster into Portuguese",
