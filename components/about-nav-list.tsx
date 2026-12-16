@@ -8,6 +8,7 @@ export const aboutSections = [
   { id: "resume-Work-Experience-section", label: "Work Experience" },
   { id: "resume-Training-section", label: "Training" },
   { id: "resume-Extra-section", label: "Extra" },
+  { id: "resume-Harvard-Features-section", label: "Harvard Features" },
 ]
 
 export function AboutNavList() {
