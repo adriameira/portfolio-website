@@ -54,7 +54,7 @@ export const workExperience: ResumeEntry[] = [
   },
   {
     period: "2024 - 2025",
-    title: "Communications Assistant",
+    title: "Research Assistant, Visual Design",
     organization: "Harvard Berkman Klein Center",
   },
   {
