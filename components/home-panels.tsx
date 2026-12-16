@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { education, extra, trainings, workExperience } from "./about-page"
+import { education, extra, harvardFeatures, trainings, workExperience } from "./about-page"
 import { LogoStrip } from "./company-logos"
 import { StatCounter } from "./stat-counter"
 import { WorkMedia } from "./work-media"
@@ -104,6 +104,7 @@ const resumeSections = [
   { title: "Work Experience", entries: workExperience },
   { title: "Training", entries: trainings },
   { title: "Extra", entries: extra },
+  { title: "Harvard Features", entries: harvardFeatures },
 ]
 
 const stats = [
@@ -267,7 +268,13 @@ export function AboutPanel() {
                 <li className={styles.resumeRow} key={`${entry.period}-${entry.title}-${entry.organization}`}>
                   <span className={styles.resumePeriod}>{entry.period.trim()}</span>
                   <div>
-                    <p className={styles.resumeRole}>{entry.title}</p>
+                    <p className={styles.resumeRole}>
+                      {entry.href ? (
+                        <a href={entry.href} target="_blank" rel="noreferrer">{entry.title}</a>
+                      ) : (
+                        entry.title
+                      )}
+                    </p>
                     <p className={styles.resumeOrg}>
                       {entry.organizationPrefix ?? "@ "}
                       {entry.organization}
