@@ -211,7 +211,7 @@ export const harvardFeatures: ResumeEntry[] = [
   {
     period: "Oct 2024",
     title: "Meet the 2024–2025 HBASS Team",
-    organization: "Adria Meira, Head of D&I, Harvard Brazilian Association of Students and Scholars",
+    organization: "Adria Meira, Head of Social Impact (announced as Head of D&I), Harvard Brazilian Association of Students and Scholars",
     organizationPrefix: "",
     href: "https://www.instagram.com/p/DBjhzRApxRo/?img_index=6",
   },
