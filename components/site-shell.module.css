@@ -141,6 +141,12 @@
   outline-offset: 3px;
 }
 
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .actions {
   display: flex;
   align-items: center;
@@ -671,7 +677,7 @@
     margin-top: 16px;
   }
 
-  .sidebar > .actions {
+  .sidebar > .footer {
     display: none;
   }
 

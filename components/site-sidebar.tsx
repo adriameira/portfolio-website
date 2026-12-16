@@ -5,6 +5,7 @@ import Link from "next/link"
 import { tabs, type TabId } from "./home-tabs"
 import { CaseStudyNav } from "./case-study-nav"
 import { SocialLinks } from "./social-links"
+import { OpenToRolesCard } from "./open-to-roles-card"
 import type { CaseStudySlug } from "./case-studies"
 import { AboutNavList } from "./about-nav-list"
 import groupStyles from "./case-study-shell.module.css"
@@ -131,7 +132,10 @@ export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
           )}
         </div>
       </div>
-      <SocialLinks className={styles.actions} />
+      <div className={styles.footer}>
+        <OpenToRolesCard />
+        <SocialLinks className={styles.actions} />
+      </div>
     </aside>
   )
 }
