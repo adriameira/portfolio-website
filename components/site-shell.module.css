@@ -147,10 +147,10 @@
   gap: 24px;
 }
 
-.actions {
+  .actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .iconButton {
@@ -169,10 +169,15 @@
   background: #343334;
 }
 
-.iconButton svg {
+  .iconButton svg {
   width: 20px;
   height: 20px;
-}
+  }
+
+  .iconButton svg.adplistIcon {
+  width: 22px;
+  height: 22px;
+  }
 
 .main {
   flex: 999 1 560px;
@@ -688,9 +693,9 @@
   }
 
   .footerActions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   }
 }
 
