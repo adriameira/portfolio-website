@@ -6,6 +6,8 @@
   border-radius: 14px;
   background: #ffffff;
   box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .heading {
@@ -19,6 +21,8 @@
 
 .body {
   margin: 4px 0 0;
+  width: 0;
+  min-width: 100%;
   font-size: 12px;
   line-height: 17px;
   color: #5c5b5c;
@@ -31,14 +35,14 @@
 }
 
 .button {
-  flex: 1 1 0;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   min-height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
+  padding: 0 16px;
+  border-radius: 24px;
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
