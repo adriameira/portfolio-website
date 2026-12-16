@@ -150,6 +150,8 @@
   .actions {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
   gap: 8px;
 }
 
@@ -174,9 +176,15 @@
   height: 20px;
   }
 
-  .iconButton svg.adplistIcon {
-  width: 22px;
-  height: 22px;
+  .iconButton .adplistIcon {
+  display: block;
+  width: 34px;
+  height: 34px;
+  background-color: currentColor;
+  -webkit-mask: url("/adplist-logo.png") center / contain no-repeat;
+  mask: url("/adplist-logo.png") center / contain no-repeat;
+  -webkit-mask-mode: luminance;
+  mask-mode: luminance;
   }
 
 .main {

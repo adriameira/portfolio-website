@@ -45,13 +45,7 @@ export function SocialLinks({ className }: { className?: string }) {
         rel="noreferrer"
         aria-label="Mentor profile on ADPList"
       >
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className={styles.adplistIcon}>
-          <path
-            fill="currentColor"
-            fillRule="evenodd"
-            d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM7.5 7.2c-1.1 0-2 .9-2 2 0 1.8 2 3.1 2 3.1s2-1.3 2-3.1c0-1.1-.9-2-2-2-.4 0-.8.1-1 .4-.2-.3-.6-.4-1-.4zm9 0c-1.1 0-2 .9-2 2 0 1.8 2 3.1 2 3.1s2-1.3 2-3.1c0-1.1-.9-2-2-2-.4 0-.8.1-1 .4-.2-.3-.6-.4-1-.4zM6.8 15.4a.9.9 0 0 1 1.2-.3c1.2.8 2.7 1.2 4 1.2s2.8-.4 4-1.2a.9.9 0 1 1 1 1.5c-1.5 1-3.2 1.5-5 1.5s-3.5-.5-5-1.5a.9.9 0 0 1-.2-1.2z"
-          />
-        </svg>
+        <span aria-hidden="true" className={styles.adplistIcon} />
       </a>
     </div>
   )
