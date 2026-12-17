@@ -1147,7 +1147,7 @@
 }
 
 /* Interactive prototype: laid out at 1100px and scaled to fit the 880px frame */
-.prototypeFrame {
+.resultSection .prototypeFrame {
   container-type: inline-size;
   height: 660px;
   margin: 40px auto 0;
@@ -1157,7 +1157,7 @@
   overflow: hidden;
 }
 
-.prototypeFrame iframe {
+.resultSection .prototypeFrame iframe {
   display: block;
   width: 1100px;
   height: calc(660px * 1100 / 880);
@@ -1167,11 +1167,11 @@
 }
 
 @media (max-width: 940px) {
-  .prototypeFrame {
+  .resultSection .prototypeFrame {
     height: min(660px, 85svh);
   }
 
-  .prototypeFrame iframe {
+  .resultSection .prototypeFrame iframe {
     width: 100%;
     height: 100%;
     transform: none;
