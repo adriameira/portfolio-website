@@ -34,7 +34,7 @@ export function EddiResultCounter({
     const run = () => {
       const start = performance.now()
       const tick = (now: number) => {
-        const progress = Math.min((now - start) / 1200, 1)
+        const progress = Math.min(Math.max(now - start, 0) / 1200, 1)
         setCount(Math.round(value * (1 - (1 - progress) ** 3)))
         if (progress < 1) frame = requestAnimationFrame(tick)
       }

@@ -251,7 +251,7 @@ export function EddiCaseStudy() {
   </figure>
         </CaseSection>
 
-        <CaseSection id="eddi-iterations-title" label="Iterations" title="Four desicions with the CEO" className={styles.iterationSection}>
+        <CaseSection id="eddi-iterations-title" label="Iterations" title="Four decisions with the CEO" className={styles.iterationSection}>
   <EddiIterationTabs rounds={iterations} />
         </CaseSection>
 
