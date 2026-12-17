@@ -98,7 +98,7 @@ export function SiteSidebar({ active, onSelect, caseStudy }: SiteSidebarProps) {
                   // A real link so crawlers and "open in new tab" reach /about; a plain click opens the panel.
                   <a
                     className={className}
-                    href="/about"
+                    href="/#about"
                     aria-current={selected ? "true" : undefined}
                     onClick={(event) => {
                       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
