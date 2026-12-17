@@ -325,7 +325,7 @@ export function AiAgentCaseStudy() {
 
         <section className={`${styles.caseSection} ${styles.researchInsights}`} data-appear aria-labelledby="trust-title">
           <div className={styles.sectionIndex}>
-            <span>Synthesis</span>
+            <span>Insights</span>
           </div>
           <div className={styles.sectionBody}>
             <div className={styles.trustConditions}>
@@ -349,7 +349,7 @@ export function AiAgentCaseStudy() {
 
         <section className={styles.caseSection} data-appear aria-labelledby="iterations-title">
           <div className={styles.sectionIndex}>
-            <span>Iterations</span>
+            <span>Iterations 1 to 5</span>
           </div>
           <div className={styles.sectionBody}>
             <h2 id="iterations-title">Five rounds where the screens reshaped the flow</h2>
@@ -373,7 +373,7 @@ export function AiAgentCaseStudy() {
 
         <section className={styles.caseSection} data-appear aria-labelledby="cut-title">
           <div className={styles.sectionIndex}>
-            <span>The cut</span>
+            <span>Trade off</span>
           </div>
           <div className={styles.sectionBody}>
             <h2 id="cut-title">Explainability &gt; AI editing</h2>
