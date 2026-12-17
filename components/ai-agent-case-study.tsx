@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Mail, ShieldCheck, UsersRound } from "lucide-react"
+import { Mail, MousePointerClick, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
 import { ToolLogos } from "./tool-logos"
@@ -401,9 +401,12 @@ export function AiAgentCaseStudy() {
                 <span className={styles.resultMetricDescription}>completion rate</span>
               </article>
             </div>
-            <p className={styles.prototypeIntro}>
-              <strong>Interact with the prototype below.</strong> I designed the flow in Figma and built this working version with Claude. Upload a policy, choose benchmarks, and explore the results.
-            </p>
+  <p className={styles.prototypeIntro}>
+  <MousePointerClick className={styles.prototypeIntroIcon} aria-hidden="true" />
+  <span>
+  <strong>Interact with the prototype below.</strong> I designed the flow in Figma and built this working version with Claude. Upload a policy, choose benchmarks, and explore the results.
+  </span>
+  </p>
             <div className={styles.prototypeFrame}>
               <iframe
                 src="/prototypes/pyxos.html#setup"
