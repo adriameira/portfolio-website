@@ -431,7 +431,17 @@
 
 .overviewGrid > .overviewCard,
 .insightGrid > .insightCard {
-  margin: 0;
+margin: 0;
+}
+
+.insightIcon {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 24px;
+height: 24px;
+margin-bottom: 1rem;
+color: var(--portfolio-accent);
 }
 
 .insightGrid {

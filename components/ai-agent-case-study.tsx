@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Mail, ShieldCheck, UsersRound } from "lucide-react"
+import { FileStack, Gauge, Gavel, Mail, Network, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
 import { PrototypeBanner } from "./prototype-banner"
@@ -35,19 +35,23 @@ const problemLayers = [
 
 const insights = [
   {
-    title: "Siloed drafting cycles",
+    icon: FileStack,
+  title: "Siloed drafting cycles",
     copy: "Legal requirements, internal governance, and approval chains mean every policy goes through several drafts and reviews across teams.",
   },
   {
-    title: "Regulatory cascade",
+    icon: Network,
+  title: "Regulatory cascade",
     copy: "Privacy policies are root documents. One regulatory change ripples into dozens of others.",
   },
   {
-    title: "Fear of fines",
+    icon: Gavel,
+  title: "Fear of fines",
     copy: "Customers didn't know what to change to avoid being fined.",
   },
   {
-    title: "A sense of urgency",
+    icon: Gauge,
+  title: "A sense of urgency",
     copy: "A score or a meter shows at a glance how much is at stake, which makes acting now feel worth it.",
   },
 ]
@@ -285,6 +289,7 @@ export function AiAgentCaseStudy() {
                 <div className={`${styles.insightGrid} ${styles.interviewInsightGrid}`}>
                   {insights.map((insight) => (
                     <article className={styles.insightCard} data-appear key={insight.title}>
+                      <div className={styles.insightIcon} aria-hidden="true"><insight.icon size={24} strokeWidth={2} /></div>
                       <div className={styles.cardHeading}>
                         <h3>{insight.title}</h3>
                         <p className={styles.cardLabel}>Insight</p>
