@@ -390,7 +390,7 @@ export function AiAgentCaseStudy() {
           <div className={styles.sectionBody}>
             <h2 id="result-title">A policy score users can check</h2>
             <p>
-              The final product is a policy risk analysis that evaluates a privacy policy against industry standards and best practices. Users upload a policy, choose benchmarks, and get an overall low, medium, or high risk profile with insights across six categories: data collection, data sharing, third-party sharing, security measures, user rights and control, and children’s privacy. Each category has its own risk level and a suggested fix.
+              The final product is a policy risk analysis that evaluates a privacy policy against industry standards and best practices. Users upload a policy, choose benchmarks, and get an overall low, medium, or high risk profile with insights across seven categories: data collection, data use, data sharing, third-party sharing, security measures, user rights and control, and children’s privacy. Each category has its own risk level and a suggested fix.
             </p>
             <p>
               For Pyxos, the first AI feature gave its core bet real-world evidence: in its first year, users completed 78% of the analyses they started, setting the baseline for everything built after it.
@@ -403,10 +403,9 @@ export function AiAgentCaseStudy() {
             </div>
             <div className={styles.prototypeFrame}>
               <iframe
-                src="https://embed.figma.com/proto/YFaCoOot9P7QDQsussCfeb/Privacy-Policy-Analysis?node-id=961-6144&scaling=fit-width&content-scaling=responsive&starting-point-node-id=961%3A6144&page-id=961%3A6142&embed-host=pyxos-portfolio&hide-ui=1"
+                src="/prototypes/pyxos.html#setup"
                 title="Privacy Policy Analysis prototype"
                 loading="lazy"
-                allowFullScreen
               />
             </div>
           </div>
