@@ -404,7 +404,9 @@ export function AiAgentCaseStudy() {
   <p className={styles.prototypeIntro}>
   <MousePointerClick className={styles.prototypeIntroIcon} aria-hidden="true" />
   <span>
-  <strong>Interact with the prototype below.</strong> I designed the flow in Figma and built this working version with Claude. Upload a policy, choose benchmarks, and explore the results.
+  <strong>Interact with the prototype below.</strong>
+  <br />
+  Designed in Figma, prototyped in Claude
   </span>
   </p>
             <div className={styles.prototypeFrame}>
