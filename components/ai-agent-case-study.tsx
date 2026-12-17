@@ -403,10 +403,9 @@ export function AiAgentCaseStudy() {
             </div>
             <div className={styles.prototypeFrame}>
               <iframe
-                src="https://embed.figma.com/proto/YFaCoOot9P7QDQsussCfeb/Privacy-Policy-Analysis?node-id=961-6144&scaling=fit-width&content-scaling=responsive&starting-point-node-id=961%3A6144&page-id=961%3A6142&embed-host=pyxos-portfolio&hide-ui=1"
+                src="/prototypes/pyxos.html#setup"
                 title="Privacy Policy Analysis prototype"
                 loading="lazy"
-                allowFullScreen
               />
             </div>
           </div>

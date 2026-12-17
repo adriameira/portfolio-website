@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pyxos policy risk analysis prototype</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Tokens sampled from the Figma file */
+:root{color-scheme:light;--blue:#0284fe;--link:#0078e8;--navy:#0a2472;--ink:#1c1c1e;--soft:#e8eef9;--pale:#f8f9fe;--line:#dde3e8;--mute:#737680;--night:#030e3c;--veil:rgba(3,14,60,.8)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:14px/18px Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:disabled{cursor:not-allowed}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:500}p,ul{font-weight:400}ul{list-style:none}
+h1:focus{outline:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-weight:600}
+.btn:hover{background:#006fdb;border-color:#006fdb}
+.btn.o{background:#fff;color:var(--blue)}.btn.o:hover{background:#eff7ff}
+.btn.t{background:none;border-color:transparent;color:var(--link)}.btn.t:hover{background:#eff7ff}
+.btn:disabled{background:var(--soft);border-color:var(--soft);color:#8d9ab8}
+.btn.w{width:100%;min-height:48px;font-size:16px}
+.lk{color:var(--link);font-weight:600}.lk:hover{text-decoration:underline}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 4h12v10H8l-4 3V4z"/><path d="M19 8h1v13l-4-3H9"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="M3 16l6-6 5 5 7-7"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6M9 8h1"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 8l5-5 5 5M4 14v6h16v-6"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M4 4l17 8-17 8 3-8zM7 12h14"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7v14h12V7"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.1"/></symbol>
+<symbol id="yes" viewBox="0 0 24 24"><path d="M3 10h4v11H3zM7 10l5-8c2 0 3 1 2.500 3L14 9h7l-2 12H7"/></symbol>
+<symbol id="no" viewBox="0 0 24 24"><path d="M21 14h-4V3h4zM17 14l-5 8c-2 0-3-1-2.500-3l.5-4H3L5 3h12"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></symbol>
+<symbol id="logo" viewBox="0 0 856 284"><g fill="#0284fe"><path fill-rule="evenodd" d="M0 69H52C92 69 116 87 116 119S92 168 52 168H22V232H0ZM22 87V150H51C80 150 94 139 94 118.500S80 87 51 87Z"/><path d="M155 69H180L229 140 278 69H301.500L239.500 158V232H217.500V158ZM341 69H368L409 127 450 69H476L421 146 483 232H455L408 162 360 232H333L395 146Z"/><path transform="translate(-408 -236)" d="M1256 312C1240 306 1222 303 1207 303 1170 303 1148 322 1148 352 1148 378 1163 390 1192 399 1217 407 1229 411 1229 423 1229 435 1217 440 1201 440 1184 440 1167 433 1152 422V460C1167 467 1184 471 1203 471 1242 471 1264 452 1264 420 1264 392 1247 380 1218 371 1196 364 1184 360 1184 349 1184 339 1194 334 1208 334 1223 334 1239 340 1256 350Z"/><path fill-rule="evenodd" d="M607 67A85.500 84 0 1 1 606.900 67ZM607 99A50 52 0 1 0 607.100 99Z"/></g><path d="M564 16L607 151 698 267" fill="none" stroke="#0284fe" stroke-width="9"/><path d="M580 66L591 101M639 192L661 220" stroke="#fdfdfd" stroke-width="9"/><g fill="#0284fe"><circle cx="564" cy="16" r="17"/><circle cx="607" cy="151" r="17.500"/><circle cx="698" cy="267" r="17"/></g></symbol>
+</defs></svg>
+
+<style>
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100%}
+aside{position:sticky;top:0;height:100vh;height:100dvh;min-height:690px;background:#fdfdfd;border-right:1px solid #f0f2f4;display:flex;flex-direction:column;z-index:5}
+.logo{display:block;width:118px;height:39px;margin:31px auto 33px}
+aside .btn{margin:0 24px;font-size:16px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:0 24px;font-size:16px;color:var(--navy)}
+.nav:hover{background:var(--pale)}.nav[aria-current]{background:var(--soft);font-weight:600}
+.nav b{flex:1;font-weight:inherit}
+.hist{margin-top:32px;border-bottom:1px solid var(--line)}
+.hist .chev,.who .chev{transition:transform .2s}[aria-expanded=true] .chev{transform:rotate(180deg)}
+#hl{max-height:164px;overflow-y:auto;padding-bottom:8px}
+#hl button{display:block;width:100%;padding:8px 24px 8px 56px;color:var(--navy)}#hl button:hover{background:var(--soft)}
+#hl b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#hl small,#hl p{font-size:13px;color:var(--mute)}#hl p{padding:4px 24px 8px 56px}
+aside h2{font-size:14px;font-weight:600;color:var(--mute);padding:0 24px;margin:26px 0 8px}
+.hist+h2{margin-top:48px}
+.tw{position:relative}
+.tip{background:var(--night);color:#fff;width:400px;padding:24px;position:relative;animation:in .3s}
+aside .tip{position:absolute;left:236px;top:-56px}
+aside .tip::before{content:"";position:absolute;left:-27px;top:53px;border:28px solid transparent;border-left:0;border-right-color:var(--night)}
+.tip strong{display:block;font:400 20px/32px Inter,sans-serif;max-width:316px}.tip span{display:block;margin-top:8px}
+.tip>button:first-child{display:block;width:100%}main>.tip strong{padding-right:28px}.tip .cl{position:absolute;right:12px;top:12px;width:44px;height:44px;display:grid;place-items:center}
+main>.tip{display:none}
+.who{margin-top:auto;position:relative;padding-bottom:20px}
+.who>button{display:flex;align-items:center;gap:16px;width:100%;padding:8px 24px;color:var(--navy)}
+.av{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;font:600 20px/1 Inter,sans-serif;letter-spacing:.5px;flex:none}
+.who span:nth-child(2){flex:1}.who small{display:block;font-size:13px}
+.pop{position:absolute;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(3,14,60,.18);padding:6px;z-index:9}
+.pop button{display:block;width:100%;padding:12px;border-radius:6px;color:var(--navy)}.pop button:hover,.pop button[aria-checked=true]{background:var(--pale);font-weight:600}
+.who .pop{left:24px;right:24px;bottom:88px}
+.top,.shade{display:none}
+main{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+@media(max-width:959px){
+ .app{display:block}.top{display:flex;position:sticky;top:0;z-index:6;background:#fdfdfd;border-bottom:1px solid var(--line);align-items:center;padding:8px 12px}
+ .top button{width:44px;height:44px;display:grid;place-items:center;color:var(--navy)}.top svg:last-child{margin:0 auto;width:100px;height:33px;transform:translateX(-22px)}
+ aside{position:fixed;inset:0 auto 0 0;width:300px;min-height:0;overflow-y:auto;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;z-index:8}
+ .open aside{transform:none;visibility:visible}.open .shade{display:block;position:fixed;inset:0;background:var(--veil);z-index:7}
+ aside .tip{display:none}main>.tip{display:block;width:auto;margin:16px 20px 0}main{min-height:calc(100dvh - 61px)}
+}
+</style>
+<div class="app" id="app">
+<div class="top"><button data-a="menu" aria-label="Open menu"><svg class="i"><use href="#menu"/></svg></button><svg aria-label="Pyxos"><use href="#logo"/></svg></div>
+<div class="shade" data-a="menu"></div>
+<aside aria-label="Main navigation">
+ <svg class="logo" role="img" aria-label="Pyxos"><use href="#logo"/></svg>
+ <button class="btn o" data-a="newchat">+&nbsp; New chat</button>
+ <div class="hist"><button class="nav" data-a="hist" id="hb" aria-expanded="false"><svg class="i"><use href="#chat"/></svg><b>History</b><svg class="i chev"><use href="#down"/></svg></button><div id="hl" hidden></div></div>
+ <h2>Portal</h2>
+ <div class="tw"><button class="nav" data-a="risk" id="nr"><svg class="i"><use href="#trend"/></svg><b>Policy Risk Analysis</b></button><div class="tip" data-tip hidden></div></div>
+ <button class="nav" data-a="na"><svg class="i"><use href="#doc"/></svg><b>Document Center</b></button>
+ <h2>Platform</h2>
+ <button class="nav" data-a="na"><svg class="i"><use href="#doc"/></svg><b>Safehouses &amp; Connectors</b></button>
+ <button class="nav" data-a="na"><svg class="i"><use href="#doc"/></svg><b>DSR Deletion Dashboard</b></button>
+ <div class="who"><div class="pop" id="pm" hidden><button data-a="reset">Restart prototype</button></div><button data-a="prof" id="pb" aria-expanded="false"><span class="av">AS</span><span><strong>Arya Stark</strong><small>aryastark@gmail.com</small></span><svg class="i chev"><use href="#down"/></svg></button></div>
+</aside>
+<main id="main">
+<div class="tip" data-tip hidden></div>
+
+<style>
+#v-home{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 64px}
+.hm{display:flex;flex-direction:column;padding:32px 24px;max-width:1100px;width:100%}
+.hh{display:flex;justify-content:flex-end;align-items:center;gap:48px;color:var(--navy);font-weight:500}.hh .btn{border:0;color:var(--navy);font-weight:500}.hh .av{background:var(--pale);color:#0b3aa5}
+#v-home h1{font-size:32px;line-height:40px;margin-top:18px}
+.rail{border-left:1px solid #f0f2f4;padding:18px 9px}.rail button{width:44px;height:44px;display:grid;place-items:center;color:var(--navy)}
+#log{flex:1;display:flex;flex-direction:column;gap:16px;padding:24px 0;min-height:60px}
+.me{align-self:flex-end;background:var(--soft);color:var(--navy);padding:12px 16px;border-radius:12px;max-width:80%;font-size:16px;line-height:24px;overflow-wrap:anywhere}
+.bot{max-width:620px;font-size:16px;line-height:24px}.bot small{display:block;font-size:13px;color:var(--mute);margin-top:6px}.bot,.me{animation:in .25s}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:28px}.chips h2{font-size:14px;font-weight:600;color:var(--mute)}
+.chips button{border:1px solid #d6dae2;border-radius:8px;padding:0 16px;min-height:44px;font-size:16px;color:var(--night)}.chips button:hover{border-color:var(--blue);background:var(--pale)}
+.cmp{border:1px solid #4c78b8;border-radius:8px;position:relative}
+.role{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;padding:0 12px;background:var(--pale);border-bottom:1px solid #4c78b8;border-radius:8px 8px 0 0;color:var(--navy);font-weight:600}.role svg.i{width:12px;height:12px}
+.cmp .pop{left:8px;bottom:calc(100% - 34px);width:230px}
+.cmp form{display:flex;gap:8px;padding:8px}
+.cmp textarea{flex:1;border:0;outline:0;resize:none;font-size:16px;line-height:24px;padding:10px 8px;height:44px;background:none}.cmp:focus-within{box-shadow:0 0 0 2px rgba(2,132,254,.25)}
+.cmp .btn{width:72px;min-height:44px;padding:0}
+@media(max-width:959px){#v-home{display:block}.rail{display:none}.hm{padding:12px 20px 20px;min-height:calc(100dvh - 61px)}.hh{gap:16px}#v-home h1{font-size:28px}.cmp .btn{width:48px}}
+</style>
+<section id="v-home" hidden>
+ <div class="hm">
+  <div class="hh"><button class="btn o" data-a="na"><svg class="i"><use href="#swap"/></svg><b style="font-weight:500">Data</b></button><span class="av">AS</span></div>
+  <h1 tabindex="-1">Welcome, Arya!</h1>
+  <div id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"><h2>Trending Compliance Topics</h2><button data-a="ask">GDPR Best Practices</button><button data-a="ask">Cross-Border Data Transfers</button><button data-a="ask">Automate data-deletion</button></div>
+  <div class="cmp"><div class="pop" id="rm" role="menu" hidden></div><button class="role" data-a="role" id="rb" aria-expanded="false"><span id="rn"></span><svg class="i"><use href="#down"/></svg></button>
+  <form id="cf"><textarea id="q" rows="1" placeholder="Ask your question" aria-label="Ask your question"></textarea><button type="button" class="btn o" data-a="risk" aria-label="Upload a privacy policy"><svg class="i"><use href="#up"/></svg></button><button class="btn" id="sb" disabled aria-label="Send"><svg class="i"><use href="#send"/></svg></button></form></div>
+ </div>
+ <div class="rail"><button data-a="na" aria-label="Side panel"><svg class="i"><use href="#left"/></svg></button></div>
+</section>
+
+<style>
+#v-setup{flex:1;display:grid;place-items:center;padding:40px 20px}
+.su{width:100%;max-width:460px}.su>svg{display:block;width:106px;height:98px;margin-bottom:24px}
+#v-setup h1{font-size:32px;line-height:39px;color:var(--navy);max-width:360px}.su>p{margin:2px 0 32px}
+.row{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+.row:hover:not(:disabled){border-color:var(--blue)}.row b{font-weight:500;white-space:nowrap}.row small{flex:1;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .ok{color:#0fbf87}.row .warn{color:#f5b800}.row svg:last-child{color:#8a8d96}
+.sk{display:block;flex:1;height:16px;border-radius:8px;background:linear-gradient(90deg,#f4f5f7,#d5dbe3,#f4f5f7) 0 0/200% 100%;animation:sh 1.2s linear infinite}
+.su .btn{margin-top:16px}
+@media(max-width:420px){.row b{white-space:normal}}
+</style>
+<section id="v-setup" hidden><div class="su">
+ <svg viewBox="0 0 700 650" aria-hidden="true"><defs><linearGradient id="pg" x2="0" y2="1"><stop stop-color="#12307f"/><stop offset="1" stop-color="#357af0"/></linearGradient></defs><rect width="547" height="650" rx="14" fill="url(#pg)"/><g stroke="#fff" stroke-width="20" stroke-linecap="round"><path d="M87 120H327M87 182H193M240 182H458M87 252H372M418 252H458M87 322H458M87 392H261M305 392H459M87 468H458M87 538H261M305 538H459"/></g><path d="M560 400L600 445" stroke="#d0d0d8" stroke-width="32"/><circle cx="472" cy="305" r="113" fill="#b9c8ea" fill-opacity=".5" style="clip-path:inset(0 38px 0 0)"/><circle cx="472" cy="305" r="119" fill="none" stroke="#8dc6fd" stroke-width="13"/><circle cx="472" cy="305" r="130" fill="none" stroke="#5aadfd" stroke-width="13"/><path d="M604 449L668 517" stroke="#5aadfd" stroke-width="62" stroke-linecap="round"/></svg>
+ <h1 tabindex="-1">Get Insights from your Privacy Policy</h1>
+ <p>Our AI-driven analysis tool identifies potential risks, provides suggestions, and benchmarks your Privacy Policy against industry standards.</p>
+ <div id="rows"></div>
+ <button class="btn w" id="start" data-a="start" disabled>Start</button>
+</div></section>
+
+<style>
+#v-analysis{padding:56px 40px 48px;max-width:1080px;width:100%}
+.ah{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}.ah h1{font-size:32px;line-height:40px;color:var(--navy)}.ah>div:last-child{display:flex;gap:12px;flex:none;padding-top:6px}
+.gz{display:grid;grid-template-columns:minmax(0,542px) minmax(0,1fr);align-items:center;margin:40px 0 48px}
+.gg{position:relative;width:100%;max-width:370px;margin:auto}.gg svg{display:block;width:100%;overflow:visible}
+#dot{transform-origin:185px 185px;transform:rotate(-90deg);transition:transform 1.4s cubic-bezier(.3,1.2,.5,1)}#dot.go{transform:rotate(21deg)}
+.gg div{position:absolute;left:0;right:0;bottom:8px;text-align:center}.gg strong{display:block;font:700 32px/38px Inter,sans-serif;color:var(--navy)}
+.mt h2{font-size:16px;line-height:20px;color:var(--navy);margin-bottom:6px}.mt p{margin-bottom:28px;overflow-wrap:anywhere}
+.soon>span{flex:none}.soon{display:flex;gap:8px;padding:22px 20px;border-radius:8px;box-shadow:0 0 8px rgba(10,36,114,.09);margin-bottom:32px}.soon h2{font-size:14px;line-height:18px;color:var(--navy)}.soon p{font-size:13px}
+.pn{display:grid;grid-template-columns:318px minmax(0,1fr);border:1px solid var(--soft);border-radius:12px;overflow:hidden}
+.tb button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:72px;padding:0 16px;background:var(--soft);border-bottom:1px solid #fff;font-size:16px;color:var(--navy)}
+.tb button:hover{background:#dde7f8}.tb [aria-selected=true],.tb [aria-selected=true]:hover{background:#fff;font-weight:600}.tb button:focus-visible{outline-offset:-3px}
+.bd{font-size:12px;font-weight:600;line-height:16px;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.High{background:#fff5f5;color:#cf1f46}.Medium{background:#fff7ed;color:#b06410}.Low{background:#f7f9fe;color:#0071de}
+.tp{display:flex;flex-direction:column;padding:24px 20px}.tp h2{font-size:16px;line-height:20px;color:var(--navy)}.tp>p{margin:8px 0 32px}
+.sa{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-bottom:8px}
+.hv{position:relative}.sg{display:flex;align-items:center;gap:12px;padding:8px 0;min-height:54px}
+.sg i{flex:none;width:16px;height:16px;border-radius:50%;border:5px solid;background:currentColor}
+.sg .rHigh{color:#e31b1a;border-color:#f8c6c6}.sg .rMedium{color:#e07b1a;border-color:#fbdcb9}.sg .rLow{color:#0284fe;border-color:#c3e0fd}
+.hf{position:absolute;inset:0;background:rgba(255,255,255,.93);display:flex;align-items:center;justify-content:center;gap:4px;color:var(--navy);font-weight:600;opacity:0;pointer-events:none;transition:opacity .15s}
+.hv:hover .hf,.hv:focus-within .hf{opacity:1;pointer-events:auto}.hf button{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}.hf button:hover{background:var(--soft)}.hf [aria-pressed=true] svg{fill:#bcd9fb}.hf svg{width:22px;height:22px}
+.fb{margin-top:auto;padding-top:24px;color:var(--mute)}.note{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:1120px){.pn{grid-template-columns:280px minmax(0,1fr)}}
+@media(max-width:780px){#v-analysis{padding:24px 20px 40px}.ah{flex-wrap:wrap}.gz{grid-template-columns:minmax(0,1fr);gap:32px;margin:28px 0}.mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.mt p{margin-bottom:16px}.pn{grid-template-columns:minmax(0,1fr)}.tb button{height:52px}}
+</style>
+<section id="v-analysis" hidden>
+ <div class="ah"><div><h1 tabindex="-1">Policy Risk Analysis</h1><p>Evaluate how your privacy policy scores against industry standards and best practices.</p></div><div><button class="btn o" data-a="export">Export</button><button class="btn" data-a="renew">New analysis</button></div></div>
+ <div class="gz"><div class="gg"><svg viewBox="0 0 370 200" role="img" aria-label="Risk gauge, medium"><defs><linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="0" x2="370" y1="0" y2="0"><stop stop-color="#0a84fb"/><stop offset=".5" stop-color="#fb9c29"/><stop offset="1" stop-color="#e51e17"/></linearGradient></defs><path d="M15 185A170 170 0 0 1 355 185" fill="none" stroke="url(#gr)" stroke-width="29" stroke-linecap="round"/><g id="dot"><circle cx="185" cy="15" r="22" fill="#ffd099"/><circle cx="185" cy="15" r="7" fill="#d16a41"/></g></svg><div><strong>Medium</strong>Risk Profile</div></div>
+ <div class="mt"><div><h2>Your Privacy Policy</h2><p id="mf"></p></div><div><h2>Benchmark Companies</h2><p id="mb"></p></div><button class="lk" data-a="method" style="min-height:32px">About the Methodology</button></div></div>
+ <div class="soon"><span aria-hidden="true">🚀</span><div><h2>Coming Soon: Regulatory Requirements Updates</h2><p>Ensure your policy aligns with all relevant privacy laws and you will receive automatic updates for changes that affect your policy</p></div></div>
+ <div class="pn"><div class="tb" id="tb" role="tablist" aria-label="Risk categories" aria-orientation="vertical"></div><div class="tp" id="tp" role="tabpanel" tabindex="-1"></div></div>
+ <p class="note">Sample results. In this prototype your file is never read or uploaded, only its name is shown.</p>
+</section>
+</main></div>
+
+<style>
+dialog{border:0;border-radius:8px;padding:32px;width:560px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);color:var(--ink);margin:auto;overflow-y:auto}
+dialog::backdrop{background:var(--veil)}dialog[open]{animation:in .2s}
+dialog h2{font-size:24px;line-height:30px;color:var(--navy);padding-right:44px}dialog .cl{position:absolute;right:21px;top:21px;width:44px;height:44px;display:grid;place-items:center;color:#8f929b}dialog .cl:hover{color:var(--navy)}
+#dU p,#dB>p{margin:10px 0 24px}
+.dz{display:block;width:100%;height:182px;border:1px dashed #cfd3da;border-radius:8px;text-align:center;color:var(--link);font-weight:500}.dz span{display:block;color:var(--mute);font-weight:400}.dz:hover,.dz.on{background:#eff7ff;border-color:var(--blue)}
+.dz[disabled]{height:164px;background:#f0f1f3;border:1px solid #d6d9df;color:#6d717a;font-weight:600}
+.er{color:#cf1f46;margin-top:8px;min-height:18px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) 92px;margin:20px 0 8px}.ft b{font-weight:600;color:var(--navy);padding:8px;border-bottom:1px solid var(--line)}.ft span{padding:13px 8px;overflow-wrap:anywhere}.ft button{width:44px;height:44px;display:grid;place-items:center;color:var(--link);margin-left:12px}
+#dB{overflow:visible}.ql{font-weight:600}.cs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cs button{display:flex;align-items:center;gap:8px;background:#c3e0fb;color:#0b4a94;font-weight:600;font-size:13px;border-radius:14px;padding:5px 9px;min-height:28px}.cs svg.i{width:11px;height:11px}
+.sl{position:relative;margin:10px 0 24px}.sl>button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:0 16px;border:1px solid #aeb3bd;border-radius:8px;color:var(--mute)}.sl>button[aria-expanded=true]{border-color:var(--blue)}.sl>button:disabled{background:#f8f9fb;border-color:var(--line);color:#8a8f9a}
+#ol{position:absolute;left:0;right:0;top:50px;background:#fff;border-radius:8px;box-shadow:0 8px 24px rgba(3,14,60,.25);max-height:270px;overflow-y:auto;padding:10px 0;z-index:3}#ol button{display:flex;justify-content:space-between;width:100%;padding:0 16px;min-height:42px;align-items:center}#ol button:hover,#ol button:focus-visible{background:var(--pale);font-weight:600;outline:0}#ol [aria-selected=true]{font-weight:600;color:var(--navy)}
+#dY,#dF{width:420px}.ac{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}.ac .btn{min-width:76px}#dY p{margin-top:24px}#dY h2{padding:0}
+#dF p{margin:8px 0 22px}#dF textarea{width:100%;height:160px;border:1px solid #aeb3bd;border-radius:8px;padding:14px;resize:vertical;font-size:16px;line-height:22px}
+#dM,#dC{width:1040px}#dM p{margin-top:12px}#dM h3{font-size:20px;line-height:26px;color:var(--navy);margin-top:28px}#dM li{margin:16px 0 0 16px}#dM li b{display:block;font-size:16px;line-height:20px;font-weight:500;color:var(--navy)}
+.ch{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-right:48px}.ch h2{padding:0;line-height:40px}#dC>p{margin:10px 0 0}#dC h3{font-size:16px;line-height:20px;color:var(--navy);margin:24px 0 6px}
+blockquote{margin:0;padding:2px 12px;border-left:4px solid var(--navy);border-radius:2px;min-height:48px}.yr h3{color:var(--link)!important}.yr blockquote{color:var(--link);border-color:var(--blue)}
+#dP{width:980px;padding:0;border-radius:14px;overflow:hidden}.pk{display:grid;grid-template-columns:178px minmax(0,1fr);height:min(600px,calc(100dvh - 40px))}
+.pk>div:first-child{background:#e2e2e2;padding:24px 14px;overflow-y:auto}.pk h3{font-size:13px;font-weight:600;color:#6b6b6b;margin:0 14px 8px}.pk h3:not(:first-child){margin-top:20px}
+.fo{display:block;width:100%;padding:8px 14px;border-radius:6px;font-size:15px}.fo:hover,.fo[aria-current]{background:#d0d0d2}
+.pr{display:flex;flex-direction:column}.pr header,.pr footer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid #e5e5e8}.pr footer{border:0;border-top:1px solid #e5e5e8;flex-wrap:wrap}.pr header strong{font-size:16px}.pr header label{display:flex;align-items:center;gap:8px;border-radius:8px;box-shadow:0 0 4px rgba(0,0,0,.18);padding:0 12px;width:196px}.pr input[type=search]{border:0;outline:0;width:100%;height:38px;font-size:16px;background:none}
+#pl{flex:1;overflow-y:auto;padding:12px 16px}#pl button{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;min-height:34px;padding:0 12px;border-radius:6px;font-size:15px}#pl button:hover:not(:disabled){background:var(--pale)}#pl button:disabled{opacity:.5}#pl [aria-pressed=true],#pl [aria-pressed=true]:hover{background:#0a6cff!important;color:#fff}#pl p{padding:12px;color:var(--mute)}
+.mb{min-height:40px;padding:0 18px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.22);font-weight:500}.mb:disabled{color:#8e8e93;box-shadow:none}.mb:hover:not(:disabled){background:var(--pale)}
+#toast{position:fixed;inset:auto auto 24px 50%;transform:translateX(-50%);margin:0;border:0;background:var(--night);color:#fff;padding:14px 20px;border-radius:8px;max-width:min(440px,calc(100vw - 32px));width:max-content;box-shadow:0 6px 24px rgba(3,14,60,.3)}
+@media(max-width:600px){dialog{padding:24px 20px}.ch h2{line-height:30px}dialog .cl{right:8px;top:14px}.pk{grid-template-columns:minmax(0,1fr)}.pk>div:first-child{display:none}.pr header,.pr footer{padding:12px 16px}}
+</style>
+<dialog id="dU" aria-label="Upload your Privacy Policy"><h2>Upload your Privacy Policy</h2><button class="cl" data-a="close" aria-label="Close"><svg class="i"><use href="#x"/></svg></button><p>Before submitting, ensure you’re using the correct file. Your analysis will use it as the basis for comparison with Privacy Policy from other companies.</p><div id="ub"></div></dialog>
+<dialog id="dP" aria-label="Choose a file"><div class="pk"><div id="pf"></div><div class="pr"><header><strong id="pn"></strong><label><svg class="i" style="width:16px"><use href="#find"/></svg><input type="search" id="ps" placeholder="Search" aria-label="Search files"></label></header><div id="pl"></div><footer><button class="mb" data-a="real">From this computer…</button><span style="display:flex;gap:10px"><button class="mb" data-a="pcancel">Cancel</button><button class="mb" id="po" data-a="popen">Open</button></span></footer></div></div></dialog>
+<input type="file" id="rf" accept=".pdf,.ppt,.pptx,.doc,.docx" hidden>
+<dialog id="dB" aria-label="Set Benchmark Companies"><h2>Set Benchmark Companies</h2><button class="cl" data-a="close" aria-label="Close"><svg class="i"><use href="#x"/></svg></button><p>Browse through our list of companies below and select the ones that are most relevant to your business. Choose multiple companies to get the most relevant and insightful analysis.</p><div class="ql">Which companies do you want to use as benchmarks? Select up to five</div><div class="cs" id="cs"></div><div class="sl"><button id="so" data-a="sel" aria-haspopup="listbox" aria-expanded="false">Select<svg class="i"><use href="#down"/></svg></button><div id="ol" role="listbox" aria-multiselectable="true" aria-label="Companies" hidden></div></div><button class="btn w" id="bd" data-a="bdone">Done</button></dialog>
+<dialog id="dY" aria-label="Start a new analysis"><h2>Proceed with a new Privacy Policy analysis?</h2><p>Starting a new analysis will replace the current one. You can still access it anytime through the left sidebar.</p><div class="ac"><button class="btn t" data-a="close">Cancel</button><button class="btn" data-a="yes">Yes</button></div></dialog>
+<dialog id="dF" aria-label="Feedback"><h2 id="ff"></h2><button class="cl" data-a="close" aria-label="Close"><svg class="i"><use href="#x"/></svg></button><p>Your feedback will help us enhance your experience.</p><textarea id="ft" placeholder="Write feedback here" aria-label="Write feedback here"></textarea><div class="er" id="fe" role="alert"></div><div class="ac" style="margin-top:8px"><button class="btn t" data-a="close">Cancel</button><button class="btn" data-a="fsend">Submit</button></div></dialog>
+<dialog id="dM" aria-label="Methodology"><h2>Methodology</h2><button class="cl" data-a="close" aria-label="Close"><svg class="i"><use href="#x"/></svg></button><p>Your risk level is determined by the comparison of your document to the selected peer documents. Each of the privacy policies is split into sections by the six categories for analysis (Data Collection, Data Use, Third Party Sharing, Security Measures, User Rights and Control, and Children’s Privacy), and text within those sections are processed by a Large Language Model to provide you with a risk score, a reasoning for that risk score, and suggestions for improvement within those categories.</p><h3>Key Influencing Factors</h3><p>For each of the analysis categories, your risk score and associated outputs are generated based on how well your policy answers the questions below, compared to how they are answered in the peer policies.</p><ul id="ml"></ul></dialog>
+<dialog id="dC" aria-label="Benchmark comparison"><div class="ch"><h2 id="ct"></h2><button class="btn o" data-a="export">Export</button></div><button class="cl" data-a="close" aria-label="Close"><svg class="i"><use href="#x"/></svg></button><p>The benchmark comparison is direct language from benchmark policies we used to objectively evaluate your policy and identify areas for improvement.</p><p class="note" style="margin-top:6px">Prototype note: the passages below are sample text, not quotes from these companies’ policies.</p><div id="cb"></div><p class="fb">How did the Benchmark Comparison go? <button class="lk" data-a="fb" data-t="How did the Benchmark Comparison go?">Leave your feedback</button></p></dialog>
+<div id="toast" popover="manual" role="status"></div>
+
+<script>
+{
+/* ---------- Content ---------- */
+const COMPANIES=['Adobe','Amazon','Apple','Atlassian','Google','Meta','Microsoft','Slack'];
+const ROLES=['Compliance Manager','Privacy Counsel','Data Protection Officer'];
+const FILES={Desktop:['PrivacyPolicy.PDF','theplus233shop.pdf','logo.doc','map.ppt','bridge.jpeg','Bankfully.png'],Documents:['PrivacyPolicy-draft.doc','Vendor-agreement.pdf'],Downloads:['Onboarding.ppt','invoice.png'],Recents:['PrivacyPolicy.PDF','Onboarding.ppt']};
+// o: overview, a: suggested actions, q: methodology question, y: the user's passage, p: five sample peer passages
+const CATS=[
+{n:'Data Collection',r:'High',q:'What types of data are collected? Does the policy provide a comprehensive list? Is the policy transparent in these collected data types?',
+ o:'Your policy emphasizes the importance of evolving the data protection model to focus on data use rather than just consent. It also highlights the potential value of data that may not be understood at the time of collection. This approach is forward-thinking and acknowledges the evolving nature of data use and privacy concerns. In comparison, the peer documents provide detailed information on the types of data collected.',
+ a:['Include a section in the data use policy that discusses the evolving nature of data use and the potential value of data that may not be understood at the time of collection','Provide examples or scenarios in which data collected for one purpose may be used in the future to enhance user experience or societal benefit'],
+ y:'We collect information when you use our services. Some of this information may have value that is not yet understood at the time we collect it.',
+ p:['We collect the details you give us when you register, such as your name, email address and payment method, and the usage data our products generate.','The data we receive includes device type, operating system, pages viewed, search terms, and the date and time of each visit.','We list every category of data we collect below, with the source it comes from and whether providing it is optional.','When you contact support, we keep the message, any attachments, and the account details needed to resolve your request.','We collect approximate location from your IP address. We collect precise location only if you turn it on.']},
+{n:'Data Use',r:'High',q:'For each type of data collected, how is the data used? Does the policy clarify how the data uses lead to improvements in user experience?',
+ o:'Your policy states broad purposes, such as improving services, without linking them to the data behind each one. A reader cannot tell which information supports personalization, security or marketing. The peer documents pair each type of data with a specific purpose and explain the benefit to the user.',
+ a:['Add a table that matches each type of data with the purpose it is used for','Explain how to opt out of uses that are not needed to provide the service, such as marketing'],
+ y:'We may use the information we hold to operate, maintain and improve our services, and for other purposes we consider appropriate.',
+ p:['We use purchase history to process orders and returns, and browsing activity to recommend products. You can turn recommendations off.','Account data is used to sign you in and keep your account secure. It is not used for advertising.','We use crash reports to find and fix faults. These reports are separated from your name and email address.','Contact details are used to send service notices. Marketing messages are sent only if you have agreed to receive them.','Each purpose below names the data it needs, our legal basis, and the choice you have.']},
+{n:'Data Sharing',r:'Medium',q:'',
+ o:'Your policy explains that data may be shared within your group of companies and when the law requires it. It does not say which teams or affiliates receive the data, or what limits apply. Most peer documents describe the internal recipients and the safeguards in place.',
+ a:['Name the affiliates that receive personal data and the reason each one needs it','Describe how you review and respond to legal requests for user data'],
+ y:'We may share information with our affiliates and when we believe disclosure is required by law.',
+ p:['Data moves between our regional entities only to provide the service you signed up for, under a single set of internal rules.','We review each government request and disclose only what the law requires. We notify you when we are permitted to.','Administrators of your workspace can see account activity. Our own staff can see it only with a recorded reason.','If our business is sold, we will tell you before your data is covered by a different policy.','A current list of our affiliates and their locations is linked at the end of this section.']},
+{n:'Third Party Sharing',r:'Medium',q:'With whom does the company share data and under what circumstances? Is the policy transparent in these sharing partners and practices?',
+ o:'Your policy mentions service providers and partners in general terms. It covers the main reasons for sharing but does not identify categories of partners or what each may do with the data. Peer documents are more specific and often link to a list of vendors.',
+ a:['Publish a list of vendor categories, with examples and the data each one receives','State that vendors may use the data only to deliver their service to you'],
+ y:'We work with trusted partners and service providers who help us run our business and may have access to your information.',
+ p:['Payment processors receive your card details directly. We store only the last four digits and the expiry date.','Vendors act on our instructions and may not use your data for their own purposes.','Our list of subprocessors is public, and we announce changes 30 days before they take effect.','Advertising partners receive aggregated reports. They do not receive information that identifies you.','If you connect another app to your account, that app’s own policy applies to the data you send it.']},
+{n:'Security Measures',r:'Medium',q:'What security measures are in place to protect user data? What rectification measures are in place if a data breach were to occur?',
+ o:'Your policy commits to reasonable safeguards but gives few details about them. It does not explain what happens after a data breach. Peer documents describe measures such as encryption and access control, and set out how affected users will be informed.',
+ a:['Describe the main protections in plain terms, including encryption and access control','Add a breach response commitment that says when and how users will be notified'],
+ y:'We take reasonable measures to protect your information. No method of transmission over the internet is completely secure.',
+ p:['Data is encrypted in transit and at rest. Access is limited to staff who need it and is logged.','Independent auditors test our controls every year, and customers can request the report.','If a breach affects your data, we will contact you and explain what happened and what you can do.','We offer two-step verification and alert you when someone signs in from a new device.','Security researchers can report vulnerabilities to us through a dedicated channel.']},
+{n:'User Rights and Control',r:'Medium',q:'What rights does a user have over their own data? Does the policy clearly explain how a user may exercise those rights?',
+ o:'Your policy recognizes the rights to access and delete personal data. The steps to exercise them are hard to find, and no response time is given. Peer documents link straight to self-service tools and say how long a request takes.',
+ a:['Link to a request form or settings page wherever a right is mentioned','State how long you take to respond and what a user can do if they disagree with the outcome'],
+ y:'You may have the right to access, correct or delete your information. Please contact us to make a request.',
+ p:['Download or delete your data at any time from the privacy page in your account settings.','We answer requests within 30 days. If we need more time, we will tell you why.','You can object to certain uses of your data and still keep your account.','An authorized person may make a request for you. We will ask for proof that you agreed.','If you are not satisfied with our answer, you can contact your local data protection authority.']},
+{n:'Children’s Privacy',r:'Low',q:'Does the policy clearly define what is considered a “child”? What specific safeguards are in place to protect children’s data?',
+ o:'Your policy defines the minimum age for an account and explains that data collected from a child by mistake will be deleted. This is in line with the peer documents, several of which also describe how parents can review or manage a child’s account.',
+ a:['Add a contact option for parents who believe their child has created an account'],
+ y:'Our services are not intended for children under 13. If we learn that we have collected data from a child, we will delete it.',
+ p:['A parent must approve the account before a child can use the service.','Parents can review the data held in a child’s account and ask us to delete it.','We do not show personalized advertising to anyone we know is under 18.','The minimum age depends on the country you live in. The table below lists each one.','Some features, such as public profiles, are switched off for younger users.']}];
+const ANSWERS={'GDPR Best Practices':'Start with a record of the personal data you hold, why you hold it and your legal basis for each use. Keep only what you need, set retention periods, and make it easy for people to access or delete their data. Your privacy policy should explain all of this in plain language.','Cross-Border Data Transfers':'Map where personal data goes, including to vendors. For transfers out of the EU, check whether the destination has an adequacy decision. If it does not, you usually need a safeguard such as standard contractual clauses and an assessment of the risks in that country.','Automate data-deletion':'Set a retention period for each type of data, then trigger deletion when it ends or when a verified request arrives. Include backups and vendors in the workflow, and keep a log that proves the deletion without storing the deleted data.'};
+
+/* ---------- State ---------- */
+const fresh=()=>({view:'home',tip:true,role:0,file:null,bench:[],result:null,tab:0,chat:[],history:[],votes:{}});
+let S=fresh(),loading=null,busy=false,draft=[],up=null,folder='Desktop',pick=null,timers=[];
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ic=(n,c='')=>`<svg class="i ${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
+const short=b=>b.length<3?b.join(' and '):`${b[0]}, ${b[1]}, and ${b.length-2} more`;
+const okType=n=>/\.(pdf|pptx?|docx?)$/i.test(n);
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const time=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+
+/* ---------- Views ---------- */
+function go(v){S.view=v;$('app').classList.remove('open');if(location.hash.slice(1)!==v){if(parent!==window)history.replaceState(null,'','#'+v);else location.hash=v}render();scrollTo(0,0);$('v-'+v).querySelector('h1').focus({preventScroll:true})}
+function render(){
+  for(const v of['home','setup','analysis'])$('v-'+v).hidden=S.view!==v;
+  if(S.view==='home')$('nr').removeAttribute('aria-current');else $('nr').setAttribute('aria-current','page');
+  for(const t of document.querySelectorAll('[data-tip]')){t.hidden=!(S.tip&&S.view==='home'&&!S.chat.length);if(!t.innerHTML)t.innerHTML=`<button data-a="risk"><strong>Evaluate your Privacy Policy now - it only takes a few minutes</strong><span>Uncover potential risks, gain actionable insights, and see how you compare against industry standards.</span></button><button class="cl" data-a="tipx" aria-label="Dismiss">${ic('x')}</button>`}
+  $('hl').innerHTML=S.history.length?S.history.map((h,i)=>`<button data-a="open" data-i="${i}"><b>${esc(h.kind==='chat'?h.chat[0].t:h.file)}</b><small>${h.kind==='chat'?'Chat':'Risk analysis'}, ${time(h.at)}</small></button>`).join(''):'<p>Your chats and analyses will appear here.</p>';
+  ({home,setup,analysis})[S.view]();
+}
+function home(){
+  $('rn').textContent=ROLES[S.role];$('chips').hidden=!!S.chat.length;
+  $('rm').innerHTML=ROLES.map((r,i)=>`<button role="menuitemradio" aria-checked="${i===S.role}" data-a="setrole" data-i="${i}">${r}</button>`).join('');
+  $('log').innerHTML=S.chat.map(m=>m.me?`<div class="me">${esc(m.t)}</div>`:`<div class="bot">${esc(m.t)}<small>Sample answer. This prototype isn’t connected to a model.</small></div>`).join('');
+}
+function setup(){
+  const r=(a,done,t,s)=>`<button class="row" data-a="${a}" ${busy?'disabled':''}>${ic(done?'ok':'warn',done?'ok':'warn')}<b>${t}</b><small>${esc(s)}</small>${ic('right')}</button>`;
+  const sk='<div class="row" aria-label="Loading"><span class="sk"></span></div>';
+  $('rows').innerHTML=(loading==='file'?sk:r('upload',S.file,'Upload your Privacy Policy',S.file||''))+(loading==='bench'?sk:r('bench',S.bench.length,'Set Benchmark companies',S.bench.length?short(S.bench):''));
+  $('start').disabled=!S.file||!S.bench.length||busy||!!loading;$('start').textContent=busy?'Analyzing your policy…':'Start';
+}
+function analysis(){
+  $('mf').textContent=S.result.file;$('mb').textContent=short(S.result.bench);$('mb').title=S.result.bench.join(', ');
+  $('tb').innerHTML=CATS.map((c,i)=>`<button role="tab" id="t${i}" aria-controls="tp" aria-selected="${i===S.tab}" tabindex="${i===S.tab?0:-1}" data-a="tab" data-i="${i}">${c.n}<span class="bd ${c.r}">${c.r} Risk</span></button>`).join('');
+  panel();requestAnimationFrame(()=>requestAnimationFrame(()=>$('dot').classList.add('go')));
+}
+const vote=(k,q,t)=>`<div class="hf"><span>${q}</span><button data-a="vote" data-k="${k}" data-v="yes" data-t="${t}" aria-label="Yes" aria-pressed="${S.votes[k]==='yes'}">${ic('yes')}</button><button data-a="vote" data-k="${k}" data-v="no" data-t="${t}" aria-label="No" aria-pressed="${S.votes[k]==='no'}">${ic('no')}</button></div>`;
+function panel(){
+  const c=CATS[S.tab];$('tp').setAttribute('aria-labelledby','t'+S.tab);
+  $('tp').innerHTML=`<h2>Overview</h2><p>${c.o}</p><div class="sa"><h2>Suggested Actions</h2><button class="lk" data-a="compare">See Benchmark Comparison</button></div>${c.a.map((a,i)=>`<div class="hv sg"><i class="r${c.r}"></i><span>${a}</span>${vote(`s${S.tab}-${i}`,'Is this suggestion helpful?','How did the suggested action go?')}</div>`).join('')}<div class="fb">How did the analysis go? <button class="lk" data-a="fb" data-t="How did the analysis go?">Leave feedback</button></div>`;
+}
+function setTab(i,focus){S.tab=(i+CATS.length)%CATS.length;[...$('tb').children].forEach((b,j)=>{b.setAttribute('aria-selected',j===S.tab);b.tabIndex=j===S.tab?0:-1});panel();if(focus)$('t'+S.tab).focus()}
+
+/* ---------- Dialogs ---------- */
+const show=id=>{const d=$(id);if(!d.open)d.showModal()},hide=id=>$(id).close();
+let tt;function toast(m){const t=$('toast');t.textContent=m;try{t.hidePopover()}catch{}try{t.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch{}},3600)}
+function upl(err=''){
+  $('ub').innerHTML=up?`<button class="dz" disabled>The maximum number of files has been reached (1/1)<span>To replace your file, delete the uploaded one</span></button><div class="ft"><b>Name</b><b>Action</b><span>${esc(up)}</span><button data-a="del" aria-label="Delete file">${ic('trash')}</button></div><button class="btn w" data-a="udone">Done</button>`
+  :`<button class="dz" id="dz" data-a="pick">Drag and drop your privacy policy here<br>or click to upload<span>Supported file types: pdf, ppt, doc</span></button><div class="er" role="alert">${esc(err)}</div><button class="btn w" disabled>Done</button>`;
+}
+function take(n){if(okType(n)){up=n;upl()}else{up=null;upl(`“${n}” isn’t supported. Choose a pdf, ppt or doc file.`)}}
+function picker(){
+  const f=(FILES[folder]||[]).filter(n=>n.toLowerCase().includes($('ps').value.toLowerCase()));
+  $('pf').innerHTML='<h3>Favourites</h3>'+['Recents','Applications','Desktop','Documents','Downloads'].map(fo).join('')+'<h3>iCloud</h3>'+['iCloud Drive','Shared'].map(fo).join('');
+  $('pn').textContent=folder;$('po').disabled=!pick;
+  $('pl').innerHTML=f.length?f.map(n=>`<button data-a="pfile" data-n="${n}" aria-pressed="${n===pick}" ${okType(n)?'':'disabled'}>${ic('doc')}${n}</button>`).join(''):'<p>No files here.</p>';
+}
+const fo=n=>`<button class="fo" data-a="folder" data-n="${n}" ${n===folder?'aria-current="true"':''}>${n}</button>`;
+function bm(open=false){
+  const full=draft.length>=5;open=open&&!full;
+  $('cs').innerHTML=draft.map(c=>`<button data-a="unpick" data-n="${c}" aria-label="Remove ${c}">${c}${ic('x')}</button>`).join('');
+  $('so').disabled=full;$('so').setAttribute('aria-expanded',open);$('ol').hidden=!open;$('bd').disabled=!draft.length;
+  $('ol').innerHTML=COMPANIES.map(c=>`<button role="option" data-a="co" data-n="${c}" aria-selected="${draft.includes(c)}">${c}${draft.includes(c)?ic('ok'):''}</button>`).join('');
+  if(open)$('ol').style.maxHeight=Math.max(120,Math.min(270,innerHeight-$('ol').getBoundingClientRect().top-10))+'px';
+}
+function compare(){
+  const c=CATS[S.tab];$('ct').textContent='Benchmark Comparison: '+c.n;
+  $('cb').innerHTML=`<div class="yr"><h3>Your Privacy Policy</h3><div class="hv"><blockquote>${c.y}</blockquote>${vote('c'+S.tab,'Is this the right section of your document?','How did the Benchmark Comparison go?')}</div></div>`+S.result.bench.map((b,i)=>`<h3>${b}</h3><blockquote>${c.p[i]}</blockquote>`).join('');
+  show('dC');$('dC').scrollTop=0;
+}
+function feedback(t){$('ff').textContent=t;$('ft').value='';$('fe').textContent='';show('dF');$('ft').focus()}
+async function exportReport(){
+  const R=S.result,name='Policy-Risk-Analysis.html';
+  const body=`<h1>Policy Risk Analysis</h1><p><b>Risk profile:</b> Medium<br><b>Your privacy policy:</b> ${esc(R.file)}<br><b>Benchmark companies:</b> ${R.bench.join(', ')}</p><p><i>Sample results from a prototype.</i></p>`+CATS.map((c,i)=>`<h2>${c.n}: ${c.r} risk</h2><p>${c.o}</p><h3>Suggested actions</h3><ul>${c.a.map(a=>`<li>${a}</li>`).join('')}</ul>`).join('');
+  const html=`<!DOCTYPE html><meta charset="utf-8"><title>Policy Risk Analysis</title><style>body{font:16px/1.5 Inter,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;color:#1c1c1e}h1,h2{color:#0a2472}h2{margin-top:32px}</style>${body}`;
+  try{const url=URL.createObjectURL(new Blob([html],{type:'text/html'})),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Report exported.');
+  }catch{toast('The report wasn’t exported. Try again.')}
+}
+
+/* ---------- Actions ---------- */
+function ask(q){q=q.trim();if(!q)return;const k=Object.keys(ANSWERS).find(a=>a.toLowerCase()===q.toLowerCase());
+  S.chat.push({me:1,t:q});$('q').value='';$('sb').disabled=true;render();const mine=S.chat;
+  later(()=>{mine.push({t:ANSWERS[k]||'Thanks for your question. In the finished product, Pyxos would answer it here. To see the full flow, open Policy Risk Analysis and evaluate a privacy policy.'});render();scrollTo(0,document.documentElement.scrollHeight)},700)}
+function saveChat(){if(S.chat.length){S.history=S.history.filter(h=>h.chat!==S.chat);S.history.unshift({kind:'chat',chat:S.chat,at:Date.now()});S.chat=[]}}
+function load(k){loading=k;render();later(()=>{loading=null;render()},1200)}
+function sample(){S.result={file:'PrivacyPolicy.PDF',bench:['Adobe','Amazon','Apple','Google','Meta']};S.file=S.result.file;S.bench=S.result.bench.slice()}
+const A={
+  menu(){$('app').classList.toggle('open')},
+  hist(b){const o=$('hl').hidden;$('hl').hidden=!o;b.setAttribute('aria-expanded',o)},
+  prof(b){const o=$('pm').hidden;$('pm').hidden=!o;b.setAttribute('aria-expanded',o)},
+  reset(){timers.forEach(clearTimeout);timers=[];loading=null;busy=false;S=fresh();$('pm').hidden=true;$('dot').classList.remove('go');go('home')},
+  na(b){toast(`${b.getAttribute('aria-label')||b.querySelector('b').textContent} isn’t part of the designed flow yet.`)},
+  newchat(){saveChat();go('home');$('q').focus()},
+  risk(){go(S.result?'analysis':'setup')},
+  tipx(){S.tip=false;render()},
+  ask(b){ask(b.textContent)},
+  role(b){const o=$('rm').hidden;$('rm').hidden=!o;b.setAttribute('aria-expanded',o)},
+  setrole(b){S.role=+b.dataset.i;$('rm').hidden=true;$('rb').setAttribute('aria-expanded',false);render();$('rb').focus()},
+  open(b){const h=S.history[b.dataset.i];if(h.kind==='chat'){if(S.chat!==h.chat)saveChat();S.chat=h.chat;go('home')}else{S.result={file:h.file,bench:h.bench};S.tab=0;go('analysis')}},
+  upload(){up=S.file;upl();show('dU')},
+  pick(){folder='Desktop';pick=null;$('ps').value='';picker();hide('dU');show('dP')},
+  folder(b){folder=b.dataset.n;pick=null;picker()},
+  pfile(b){pick=b.dataset.n;picker();$('po').focus()},
+  pcancel(){hide('dP')},
+  popen(){take(pick);hide('dP')},
+  real(){$('rf').value='';$('rf').click()},
+  del(){up=null;if(S.file){S.file=null;render()}upl();$('dz').focus()},
+  udone(){const n=S.file!==up;S.file=up;hide('dU');n?load('file'):render()},
+  bench(){draft=S.bench.slice();bm();show('dB')},
+  sel(){bm($('ol').hidden);$('ol').querySelector('button')?.focus()},
+  co(b){const n=b.dataset.n;draft=draft.includes(n)?draft.filter(c=>c!==n):[...draft,n].sort();bm(true);(draft.length>=5?$('bd'):$('ol').querySelector(`[data-n="${n}"]`)).focus()},
+  unpick(b){draft=draft.filter(c=>c!==b.dataset.n);bm();$('so').focus()},
+  bdone(){const n=String(S.bench)!==String(draft);S.bench=draft.slice();hide('dB');n?load('bench'):render()},
+  start(){busy=true;render();later(()=>{busy=false;S.result={file:S.file,bench:S.bench.slice()};S.history.unshift({kind:'run',file:S.file,bench:S.bench.slice(),at:Date.now()});S.tab=0;S.votes={};$('dot').classList.remove('go');go('analysis')},2200)},
+  tab(b){setTab(+b.dataset.i)},
+  method(){show('dM')},compare,renew(){show('dY')},
+  yes(){hide('dY');S.result=S.file=null;S.bench=[];go('setup')},
+  fb(b){feedback(b.dataset.t)},
+  vote(b){const{k,v,t}=b.dataset;S.votes[k]=v;for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);v==='yes'?toast('Thanks for your feedback.'):feedback(t)},
+  fsend(){if(!$('ft').value.trim()){$('fe').textContent='Write a few words before submitting.';$('ft').focus();return}hide('dF');toast('Thanks for your feedback.')},
+  close(b){b.closest('dialog').close()},export:exportReport
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');
+  if(!$('ol').hidden&&!e.target.closest('.sl')&&b?.dataset.a!=='unpick')bm();
+  for(const[m,t]of[['rm','rb'],['pm','pb']])if(!$(m).hidden&&!e.target.closest('#'+m+',#'+t)){$(m).hidden=true;$(t).setAttribute('aria-expanded',false)}
+  if(b&&!b.disabled)A[b.dataset.a](b);
+  else if(e.target.matches('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}
+});
+$('cf').addEventListener('submit',e=>{e.preventDefault();ask($('q').value)});
+$('q').addEventListener('input',()=>$('sb').disabled=!$('q').value.trim());
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask($('q').value)}});
+$('ps').addEventListener('input',picker);
+$('pl').addEventListener('dblclick',e=>{if(e.target.closest('[data-n]')&&pick)A.popen()});
+$('dP').addEventListener('close',()=>{upl(up?'':$('ub').querySelector('.er')?.textContent);show('dU')});
+$('rf').addEventListener('change',()=>{const f=$('rf').files[0];if(f){take(f.name);hide('dP')}});
+$('dB').addEventListener('cancel',e=>{if(!$('ol').hidden){e.preventDefault();bm();$('so').focus()}});
+$('ol').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const o=[...$('ol').children];o[(o.indexOf(document.activeElement)+d+o.length)%o.length].focus()}});
+$('tb').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();setTab(S.tab+d,true)}});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('app').classList.remove('open')});
+for(const t of['dragover','dragleave','drop'])$('dU').addEventListener(t,e=>{e.preventDefault();const z=$('dz');z?.classList.toggle('on',t==='dragover');if(t==='drop'&&z&&e.dataTransfer.files[0])take(e.dataTransfer.files[0].name)});
+for(const t of['dragover','drop'])addEventListener(t,e=>e.preventDefault());
+$('ml').innerHTML=CATS.filter(c=>c.q).map(c=>`<li><b>${c.n}</b>${c.q}</li>`).join('');
+
+/* ---------- Start and hash routing ---------- */
+const route=()=>{const h=location.hash.slice(1);return['home','setup','analysis'].includes(h)?h:null};
+addEventListener('hashchange',()=>{const v=route()||'home';if(v===S.view)return;for(const d of document.querySelectorAll('dialog[open]'))if(d.id!=='dP')d.close();if(v==='analysis'&&!S.result)sample();go(v)});
+{const v=route();if(v)S.view=v;if(S.view==='analysis'&&!S.result)sample();render()}
+}
+</script>
+</body>
+</html>
