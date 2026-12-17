@@ -54,7 +54,21 @@ const works = [
   },
 ]
 
-const civicRows = [
+const civicRows: {
+  image: string
+  alt: string
+  title: string
+  body: string
+  href?: string
+  cropBottom?: boolean
+}[] = [
+  {
+    image: "/portfolio-thumbnails/mit-case-video-frame.png",
+    alt: "Racial covenants analytics dashboard from the MIT project",
+    title: "Five hours of charting, now five seconds",
+    body: "Turned an AI-assisted deed review tool at MIT into a self-serve analytics dashboard for racial covenant research, raising weekly active users 63%.",
+    href: "/case-studies/racial-justice",
+  },
   {
     image: "/civic-thumbnails/taiwan-governance.png",
     alt: "Illustration of colored speech bubbles flowing through a funnel into a document with a check mark",
@@ -172,8 +186,9 @@ export function CivicPanel() {
         <a href="mailto:meira.adria@gmail.com">Email me</a> to receive all the details.
       </p>
       <div className={styles.civicCards}>
-        {civicRows.map((row) => (
-          <article className={styles.civicCard} key={row.title}>
+        {civicRows.map((row) => {
+          const content = (
+            <>
             <Image
               className={`${styles.civicThumb} ${row.cropBottom ? styles.civicThumbCropBottom : ""}`}
               src={row.image}
@@ -184,8 +199,18 @@ export function CivicPanel() {
             />
             <h3 className={styles.civicCardTitle}>{row.title}</h3>
             <p className={styles.civicCardBody}>{row.body}</p>
-          </article>
-        ))}
+            </>
+          )
+          return row.href ? (
+            <Link className={`${styles.civicCard} ${styles.civicCardLink}`} href={row.href} key={row.title}>
+              {content}
+            </Link>
+          ) : (
+            <article className={styles.civicCard} key={row.title}>
+              {content}
+            </article>
+          )
+        })}
       </div>
     </section>
   )
