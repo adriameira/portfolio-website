@@ -3662,6 +3662,7 @@
 
 .aiAgentResultsGrid ~ .prototypeFrame {
   container-type: inline-size;
+  --prototype-max-width: 880px;
 }
 
 .aiAgentResultsGrid ~ .prototypeFrame iframe {
