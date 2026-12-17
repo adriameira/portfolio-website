@@ -282,14 +282,11 @@ export function EddiCaseStudy() {
               Designed in Figma, prototyped in Claude
             </span>
           </p>
-          <div className={styles.resultAnimationPlaceholder}>
-            <video
-              src="/case-studies/eddi-result-video.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              aria-label="Looping demonstration of the redesigned grant-matching experience"
+          <div className={styles.prototypeFrame}>
+            <iframe
+              src="/prototypes/eddi.html"
+              title="Eddi grant-matching prototype"
+              loading="lazy"
             />
           </div>
 

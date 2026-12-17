@@ -774,7 +774,7 @@
 
   :global(.portfolio-page) [class*="_sectionBody"] > p.prototypeBannerSpacing.prototypeBannerSpacing {
   margin-top: 40px !important;
-  width: min(720px, 100%) !important;
+  width: min(880px, 100%) !important;
   max-width: 100% !important;
   }
   
@@ -1149,5 +1149,34 @@
   .framingSection .goalGrid > article > p {
     grid-column: 1;
     grid-row: auto;
+  }
+}
+
+/* Interactive prototype: laid out at 1100px and scaled to fit the 880px frame */
+.resultSection .prototypeFrame {
+  container-type: inline-size;
+  height: min(660px, 85svh);
+  margin: 40px auto 0;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.resultSection .prototypeFrame iframe {
+  display: block;
+  width: 125%;
+  height: 125%;
+  border: 0;
+  transform: scale(0.8);
+  transform-origin: top left;
+}
+
+/* Too narrow to shrink: show the prototype at full size in its small-screen layout */
+@container (max-width: 560px) {
+  .resultSection .prototypeFrame iframe {
+    width: 100%;
+    height: 100%;
+    transform: none;
   }
 }
