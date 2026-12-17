@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import { Bricolage_Grotesque, Google_Sans, Inter } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
+import { GoogleAnalytics } from '@/components/google-analytics'
 import './globals.css'
 import './portfolio.css'
 
@@ -124,6 +125,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
         {process.env.NODE_ENV === 'production' && <Analytics />}
+        <GoogleAnalytics />
       </body>
     </html>
   )
