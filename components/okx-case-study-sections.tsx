@@ -358,18 +358,9 @@ export function OkxResultsSection() {
             <span className={okxStyles.metricLabel}>Deposits across Europe and Brazil</span>
           </article>
         </div>
-        <figure className={styles.caseMedia}>
-          <video
-            className={styles.originalVideo}
-            src="/case-studies/okx/okx_vid.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-label="Final OKX product walkthrough"
-          />
-        </figure>
+        <p className={styles.prototypeIntro}>
+          <strong>Interact with the prototype below.</strong> I designed the flow in Figma and built this working version with Claude. Make a deposit, then switch between US dollars, euros and Brazilian reais to see how the template adapts.
+        </p>
         <div className={okxStyles.phonePrototypeFrame}>
           <iframe
             src="/prototypes/okx.html"

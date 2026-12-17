@@ -274,6 +274,9 @@ export function EddiCaseStudy() {
               <span>DS components</span>
             </div>
           </div>
+          <p className={caseStyles.prototypeIntro}>
+            <strong>Interact with the prototype below.</strong> I designed the flow in Figma and built this working version with Claude. Open a grant, start an application, and draft a document with the AI.
+          </p>
           <div className={styles.prototypeFrame}>
             <iframe
               src="/prototypes/eddi.html"

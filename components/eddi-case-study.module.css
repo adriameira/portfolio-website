@@ -1150,7 +1150,7 @@
 .resultSection .prototypeFrame {
   container-type: inline-size;
   height: min(660px, 85svh);
-  margin: 40px auto 0;
+  margin: 8px auto 0;
   border: 1px solid var(--portfolio-border);
   border-radius: 8px;
   background: #fff;
