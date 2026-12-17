@@ -38,7 +38,7 @@ const works = [
   },
   {
     title: "Turning AI matches into applications, with 40% fewer steps",
-    description: "Led research, prototyped with AI, and built Eddi's first design system to simplify grant applications end to end.",
+    description: "Led research, prototyped with AI, and built the first design system for Eddi.",
     href: "/case-studies/eddi",
     poster:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
@@ -54,7 +54,14 @@ const works = [
   },
 ]
 
-const civicRows = [
+const civicRows: {
+  image: string
+  alt: string
+  title: string
+  body: string
+  href?: string
+  cropBottom?: boolean
+}[] = [
   {
     image: "/civic-thumbnails/taiwan-governance.png",
     alt: "Illustration of colored speech bubbles flowing through a funnel into a document with a check mark",
@@ -68,16 +75,17 @@ const civicRows = [
     body: "Capstone, Harvard GSD. A Portuguese-language platform that maps Greater Boston’s existing support services, from emergency shelter to legal help, and explains how to reach them and what rights survivors have.",
   },
   {
+    image: "/civic-thumbnails/mit-deeds.png",
+    alt: "Illustration of flagged property deeds connected by a dotted line to a bar chart",
+    title: "Uncovering patterns of exclusion at MIT",
+    body: "I turned an AI that flags racial covenants in property deeds, one at a time, into a dashboard that shows the patterns connecting them. Charting went from hours to seconds.",
+    href: "/case-studies/racial-justice",
+  },
+  {
     image: "/civic-thumbnails/story-swap.png",
     alt: "Illustration of a fan of playing cards beside two chat bubbles",
     title: "Sparking trust between the City of Boston and residents",
     body: "Collaboration with Boston’s Planning Department, community leaders and designers to develop a card game for intergenerational conversations facilitated by the city.",
-  },
-  {
-    image: "/civic-thumbnails/somerville-map.png",
-    alt: "Illustration of a grid of colored tiles with a flag beside a bar chart and a speech bubble",
-    title: "Mapping Somerville’s immigrant support network",
-    body: "Embedded with the City of Somerville’s Office of Immigrant Affairs, I mapped the nonprofits that serve the city’s immigrants. By combining interviews with analysis data, I turned the findings into recommendations for the city.",
   },
   {
     image: "/civic-thumbnails/cerro-de-pasco.png",
@@ -90,6 +98,12 @@ const civicRows = [
     alt: "Illustration of a residential tower beside a group of circles around a pill shape",
     title: "Service journey mapping with social housing residents in London",
     body: "I co-designed two days of workshops at Trellick Tower and Edenham Estate, to facilitate the process of a resident led procurement process.",
+  },
+  {
+    image: "/civic-thumbnails/somerville-map.png",
+    alt: "Illustration of a grid of colored tiles with a flag beside a bar chart and a speech bubble",
+    title: "Mapping Somerville’s immigrant support network",
+    body: "Embedded with the City of Somerville’s Office of Immigrant Affairs, I mapped the nonprofits that serve the city’s immigrants. By combining interviews with analysis data, I turned the findings into recommendations for the city.",
   },
   {
     image: "/civic-thumbnails/rio-platform.png",
@@ -172,8 +186,9 @@ export function CivicPanel() {
         <a href="mailto:meira.adria@gmail.com">Email me</a> to receive all the details.
       </p>
       <div className={styles.civicCards}>
-        {civicRows.map((row) => (
-          <article className={styles.civicCard} key={row.title}>
+        {civicRows.map((row) => {
+          const content = (
+            <>
             <Image
               className={`${styles.civicThumb} ${row.cropBottom ? styles.civicThumbCropBottom : ""}`}
               src={row.image}
@@ -184,8 +199,18 @@ export function CivicPanel() {
             />
             <h3 className={styles.civicCardTitle}>{row.title}</h3>
             <p className={styles.civicCardBody}>{row.body}</p>
-          </article>
-        ))}
+            </>
+          )
+          return row.href ? (
+            <Link className={`${styles.civicCard} ${styles.civicCardLink}`} href={row.href} key={row.title}>
+              {content}
+            </Link>
+          ) : (
+            <article className={styles.civicCard} key={row.title}>
+              {content}
+            </article>
+          )
+        })}
       </div>
     </section>
   )
@@ -290,6 +315,7 @@ export function AboutPanel() {
               className={styles.resumeAccordion}
               key={section.title}
               id={`${titleId}-section`}
+              name="resume-sections"
               open={section.title === "Education" ? true : undefined}
             >
               <summary className={styles.resumeSummary}>
