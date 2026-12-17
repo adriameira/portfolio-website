@@ -1156,7 +1156,7 @@
 .resultSection .prototypeFrame {
   container-type: inline-size;
   height: min(660px, 85svh);
-  margin: 40px auto 0;
+  margin: 20px auto 0;
   border: 1px solid var(--portfolio-border);
   border-radius: 8px;
   background: #fff;
@@ -1179,4 +1179,9 @@
     height: 100%;
     transform: none;
   }
+}
+
+/* Space between the result numbers and the prototype's banner */
+.resultSection .resultMetrics + div {
+  margin-top: 40px;
 }

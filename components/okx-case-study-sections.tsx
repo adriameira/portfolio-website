@@ -4,6 +4,7 @@ import styles from "./racial-justice-case-study.module.css"
 import okxStyles from "./okx-case-study.module.css"
 import { FiatJourneyDiagram } from "./fiat-journey-diagram"
 import { OkxMetricCounter } from "./okx-metric-counter"
+import { PrototypeBanner } from "./prototype-banner"
 
 const contextRequirements = [
   {
@@ -358,18 +359,7 @@ export function OkxResultsSection() {
             <span className={okxStyles.metricLabel}>Deposits across Europe and Brazil</span>
           </article>
         </div>
-        <figure className={styles.caseMedia}>
-          <video
-            className={styles.originalVideo}
-            src="/case-studies/okx/okx_vid.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-label="Final OKX product walkthrough"
-          />
-        </figure>
+        <PrototypeBanner href="/prototypes/okx.html" />
         <div className={okxStyles.phonePrototypeFrame}>
           <iframe
             src="/prototypes/okx.html"

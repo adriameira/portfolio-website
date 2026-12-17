@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import { Mail, MousePointerClick } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
 import caseStyles from "./racial-justice-case-study.module.css"
+import { PrototypeBanner } from "./prototype-banner"
 import { ToolLogos } from "./tool-logos"
 import styles from "./eddi-case-study.module.css"
 import { ResearchSlider } from "./eddi-research-slider"
@@ -251,7 +252,7 @@ export function EddiCaseStudy() {
   </figure>
         </CaseSection>
 
-        <CaseSection id="eddi-iterations-title" label="Iterations" title="Four desicions with the CEO" className={styles.iterationSection}>
+        <CaseSection id="eddi-iterations-title" label="Iterations" title="Four decisions with the CEO" className={styles.iterationSection}>
   <EddiIterationTabs rounds={iterations} />
         </CaseSection>
 
@@ -274,14 +275,7 @@ export function EddiCaseStudy() {
               <span>DS components</span>
             </div>
           </div>
-          <p className={`${caseStyles.prototypeIntro} ${styles.prototypeBannerSpacing}`}>
-            <MousePointerClick className={caseStyles.prototypeIntroIcon} aria-hidden="true" />
-            <span>
-              <strong>Interact with the prototype below</strong>
-              <br />
-              Designed in Figma, prototyped in Claude
-            </span>
-          </p>
+          <PrototypeBanner href="/prototypes/eddi.html" />
           <div className={styles.prototypeFrame}>
             <iframe
               src="/prototypes/eddi.html"

@@ -44,7 +44,7 @@ export function OkxMetricCounter({
       const duration = 1500
 
       const updateCount = (now: number) => {
-        const progress = Math.min((now - startTime) / duration, 1)
+        const progress = Math.min(Math.max(now - startTime, 0) / duration, 1)
         const easedProgress = 1 - (1 - progress) ** 3
         setCount(countTo * easedProgress)
 

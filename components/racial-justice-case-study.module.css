@@ -3655,39 +3655,8 @@
   text-transform: none;
 }
 
-.caseStudyPage .sectionBody > p.prototypeIntro {
-  grid-column: 1 / -1;
-  box-sizing: border-box;
-  width: min(880px, calc(100vw - 3rem)) !important;
-  max-width: none !important;
-  justify-self: center;
-  margin: 32px auto 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px 20px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--portfolio-surface);
-  font-size: 16px;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
-}
-
-.prototypeIntroIcon {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  color: var(--portfolio-ink);
-}
-
-.prototypeIntro strong {
-  color: var(--portfolio-ink);
-  font-weight: 600;
-}
-
 .aiAgentResultsGrid ~ .prototypeFrame {
+  --prototype-max-width: 880px;
   container-type: inline-size;
   --prototype-max-width: 880px;
 }

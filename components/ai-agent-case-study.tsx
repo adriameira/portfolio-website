@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Mail, MousePointerClick, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
+import { PrototypeBanner } from "./prototype-banner"
 import { ToolLogos } from "./tool-logos"
 import { PyxosAnnotatedInsight } from "./pyxos-annotated-insight"
 import styles from "./racial-justice-case-study.module.css"
@@ -401,14 +402,7 @@ export function AiAgentCaseStudy() {
                 <span className={styles.resultMetricDescription}>completion rate</span>
               </article>
             </div>
-  <p className={styles.prototypeIntro}>
-  <MousePointerClick className={styles.prototypeIntroIcon} aria-hidden="true" />
-  <span>
-  <strong>Interact with the prototype below</strong>
-  <br />
-  Designed in Figma, prototyped in Claude
-  </span>
-  </p>
+            <PrototypeBanner href="/prototypes/pyxos.html#setup" />
             <div className={styles.prototypeFrame}>
               <iframe
                 src="/prototypes/pyxos.html#setup"
