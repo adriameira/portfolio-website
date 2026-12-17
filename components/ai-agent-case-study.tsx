@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Mail, ShieldCheck, UsersRound } from "lucide-react"
+import { Building2, FileStack, Gauge, Gavel, LayoutDashboard, Mail, Network, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
 import { PrototypeBanner } from "./prototype-banner"
@@ -20,14 +20,17 @@ const contributions = [
 
 const problemLayers = [
   {
+    icon: UsersRound,
     label: "For users",
     copy: "Every policy went through slow, siloed review loops, and one regulatory change could ripple into dozens of documents.",
   },
   {
+    icon: LayoutDashboard,
     label: "For the product",
     copy: "An AI score on its own wouldn't be acted on, or trusted, by the compliance officers accountable for the result.",
   },
   {
+    icon: Building2,
     label: "For Pyxos",
     copy: "Without trust, even a sophisticated AI feature would fail to win adoption or retain users, and the company's core bet rested on it.",
   },
@@ -35,19 +38,23 @@ const problemLayers = [
 
 const insights = [
   {
-    title: "Siloed drafting cycles",
+    icon: FileStack,
+  title: "Siloed drafting cycles",
     copy: "Legal requirements, internal governance, and approval chains mean every policy goes through several drafts and reviews across teams.",
   },
   {
-    title: "Regulatory cascade",
+    icon: Network,
+  title: "Regulatory cascade",
     copy: "Privacy policies are root documents. One regulatory change ripples into dozens of others.",
   },
   {
-    title: "Fear of fines",
+    icon: Gavel,
+  title: "Fear of fines",
     copy: "Customers didn't know what to change to avoid being fined.",
   },
   {
-    title: "A sense of urgency",
+    icon: Gauge,
+  title: "A sense of urgency",
     copy: "A score or a meter shows at a glance how much is at stake, which makes acting now feel worth it.",
   },
 ]
@@ -285,6 +292,7 @@ export function AiAgentCaseStudy() {
                 <div className={`${styles.insightGrid} ${styles.interviewInsightGrid}`}>
                   {insights.map((insight) => (
                     <article className={styles.insightCard} data-appear key={insight.title}>
+                      <div className={styles.insightIcon} aria-hidden="true"><insight.icon size={24} strokeWidth={2} /></div>
                       <div className={styles.cardHeading}>
                         <h3>{insight.title}</h3>
                         <p className={styles.cardLabel}>Insight</p>
@@ -315,6 +323,7 @@ export function AiAgentCaseStudy() {
             <div className={styles.problemLayers}>
                 {problemLayers.map((layer) => (
                   <article className={styles.problemCard} key={layer.label}>
+                    <div className={styles.problemIcon} aria-hidden="true"><layer.icon size={24} strokeWidth={2} /></div>
                     <h3>{layer.label.replace(/^For /, "").replace(/^./, (c) => c.toUpperCase())}</h3>
                     <p>{layer.copy}</p>
                   </article>
@@ -325,7 +334,7 @@ export function AiAgentCaseStudy() {
 
         <section className={`${styles.caseSection} ${styles.researchInsights}`} data-appear aria-labelledby="trust-title">
           <div className={styles.sectionIndex}>
-            <span>Synthesis</span>
+            <span>Insights</span>
           </div>
           <div className={styles.sectionBody}>
             <div className={styles.trustConditions}>
@@ -349,7 +358,7 @@ export function AiAgentCaseStudy() {
 
         <section className={styles.caseSection} data-appear aria-labelledby="iterations-title">
           <div className={styles.sectionIndex}>
-            <span>Iterations</span>
+            <span>Iterations 1 to 5</span>
           </div>
           <div className={styles.sectionBody}>
             <h2 id="iterations-title">Five rounds where the screens reshaped the flow</h2>
@@ -373,7 +382,7 @@ export function AiAgentCaseStudy() {
 
         <section className={styles.caseSection} data-appear aria-labelledby="cut-title">
           <div className={styles.sectionIndex}>
-            <span>The cut</span>
+            <span>Trade off</span>
           </div>
           <div className={styles.sectionBody}>
             <h2 id="cut-title">Explainability &gt; AI editing</h2>

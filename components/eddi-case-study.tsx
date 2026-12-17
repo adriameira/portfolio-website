@@ -226,17 +226,17 @@ export function EddiCaseStudy() {
           <ResearchSlider />
         </CaseSection>
 
-        <CaseSection id="eddi-findings-title" label="user&apos;s perspective" title="The breakdowns ran through the whole journey">
+        <CaseSection id="eddi-findings-title" label="Insights" title="The breakdowns ran through the whole journey">
           <p>I interviewed users and Eddi&apos;s head of growth and implementation, who heard from customers every day. I also used an AI to analyze support tickets related to the grant matching experience.&nbsp;These made me understand that people came to Eddi under pressure, looking for funding their organizations depended on. Dense screens added stress, unclear progress created anxiety, and too much information led to paralysis.&nbsp;</p>
           <ResearchFindings />
         </CaseSection>
 
-        <CaseSection id="eddi-framing-title" label="Framing" title="Design goals" className={styles.framingSection}>
+        <CaseSection id="eddi-framing-title" label="Criteria" title="Design goals" className={styles.framingSection}>
           <p>With no PM, someone had to define what &quot;better&quot; meant before the team started reacting to designs. I proposed four design goals, and the team used them to judge every review and scope call.</p>
           <EddiGoalCarousel goals={designGoals} />
         </CaseSection>
 
-        <CaseSection id="eddi-flow-title" label="User flow" title="One map before the screens" className={styles.userFlowSection}>
+        <CaseSection id="eddi-flow-title" label="Low fidelity" title="One map before the screens" className={styles.userFlowSection}>
   <p>Before designing the interface, I wanted every stakeholder to be on the same page about the journey itself,&nbsp;so I mapped the flow at low fidelity and walked the CEO and engineers through it. This gave everyone one shared map: Engineering could see every state and decision they would need to build; the CEO could check the logic of the product before reacting to how it looked. Two decisions came out of the map. Filling the required documents became the step that moves a grant forward, and each screen offered fewer actions.</p>
   <figure className={styles.userFlowFigure}>
     <div className={styles.userFlowScroller} role="region" aria-label="Scrollable grant application flow diagram" tabIndex={0}>
@@ -252,11 +252,11 @@ export function EddiCaseStudy() {
   </figure>
         </CaseSection>
 
-        <CaseSection id="eddi-iterations-title" label="Iterations" title="Four decisions with the CEO" className={styles.iterationSection}>
+        <CaseSection id="eddi-iterations-title" label="Iterations 1 to 4" title="Four decisions with the CEO" className={styles.iterationSection}>
   <EddiIterationTabs rounds={iterations} />
         </CaseSection>
 
-        <CaseSection id="eddi-foundations-title" label="Foundations" title="Starting Eddi’s design system">
+        <CaseSection id="eddi-foundations-title" label="Design System" title="Starting Eddi’s design system">
           <p>Screens were built from scratch, so design and engineering kept rebuilding the same pieces. I built on HeroUI, the library the engineers already used, and added Eddi&apos;s identity on top. That meant no migration cost. Cards and buttons came first, as they appeared on almost every screen.</p>
           <div className={styles.foundationAnimation}>
             <img src="/case-studies/eddi-foundations-animation.gif" alt="Animated Eddi button variants" />

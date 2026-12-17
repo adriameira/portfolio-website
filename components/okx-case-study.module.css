@@ -784,10 +784,11 @@
 }
 
 /* Interactive prototype: the page inside scales the phone to the frame's height */
-.phonePrototypeFrame {
+  .phonePrototypeFrame {
+  width: min(720px, 100%);
   height: clamp(480px, 60svh, 540px);
   margin: 20px auto 0;
-  border: 1px solid var(--portfolio-border);
+  border: 0;
   border-radius: 8px;
   background: #232325;
   overflow: hidden;
