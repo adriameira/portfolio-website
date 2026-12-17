@@ -38,7 +38,7 @@ const works = [
   },
   {
     title: "Turning AI matches into applications, with 40% fewer steps",
-    description: "Led research, prototyped with AI, and built Eddi's first design system to simplify grant applications end to end.",
+    description: "Led research, prototyped with AI, and built the first design system for Eddi.",
     href: "/case-studies/eddi",
     poster:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-11-09%20at%2022.39.38-57uCM1UNLzYs6jFXGmZ8EmcIGFSbK7.png",
