@@ -3655,11 +3655,16 @@
   text-transform: none;
 }
 
-.aiAgentResultsGrid + .prototypeFrame {
+.prototypeIntro strong {
+  color: var(--portfolio-ink);
+  font-weight: 600;
+}
+
+.aiAgentResultsGrid ~ .prototypeFrame {
   container-type: inline-size;
 }
 
-.aiAgentResultsGrid + .prototypeFrame iframe {
+.aiAgentResultsGrid ~ .prototypeFrame iframe {
   width: 1280px;
   height: 1048px;
   transform: scale(calc(100cqw / 1280px));
@@ -3667,12 +3672,12 @@
 }
 
 @media (max-width: 700px) {
-  .aiAgentResultsGrid + .prototypeFrame {
+  .aiAgentResultsGrid ~ .prototypeFrame {
     aspect-ratio: auto;
     height: min(720px, 85svh);
   }
 
-  .aiAgentResultsGrid + .prototypeFrame iframe {
+  .aiAgentResultsGrid ~ .prototypeFrame iframe {
     width: 100%;
     height: 100%;
     transform: none;
