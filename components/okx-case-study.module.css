@@ -785,7 +785,7 @@
 
 /* Interactive prototype: the page inside scales the phone to the frame's height */
 .phonePrototypeFrame {
-  height: clamp(600px, 80svh, 720px);
+  height: clamp(560px, 72svh, 640px);
   margin: 20px auto 0;
   border: 1px solid var(--portfolio-border);
   border-radius: 8px;
@@ -798,4 +798,11 @@
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* On phones the controls sit above the phone, so the frame needs more height */
+@media (max-width: 700px) {
+  .phonePrototypeFrame {
+    height: clamp(600px, 80svh, 720px);
+  }
 }

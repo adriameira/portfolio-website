@@ -119,6 +119,8 @@ b{font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 
 @media(max-width:480px){#panel{gap:8px;grid-template-columns:1fr 1.05fr}.sel select{padding:0 24px 0 10px;font-size:13px}.sel svg{right:8px}}
+
+@media(min-width:641px){#stage{flex-direction:row;gap:64px}#panel{width:260px;display:flex;flex-direction:column;gap:24px}}
 </style></head><body>
 <main id="stage">
 <section id="panel" aria-label="Prototype controls">
@@ -261,7 +263,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&
 $('#scen').onchange=e=>{S.scen=e.target.value;S.verified=false;S.retried=false;if(S.scen==='ideal'&&S.m!=='eur')S.m='eur';S.fail=false;S.step='home';S.amt='';if(S.scen==='ideal')S.pick.eur='ideal';curS=null;$$('#sc,.sh').forEach(x=>x.remove());draw('fade');if(S.scen==='empty'){S.from='home';go('history')}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.sheet||sheetOf(S.step)))A.closeSheet();if(S.step==='amount'&&!e.metaKey&&!e.ctrlKey&&!e.target.closest('select')){const k=e.key==='Backspace'?'del':/^[\d.]$/.test(e.key)?e.key:null;if(k){e.preventDefault();A.key({dataset:{k}})}}
  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.closest?.('#seg')){const K=Object.keys(M),i=(K.indexOf(S.m)+(e.key==='ArrowRight'?1:2))%3;market(K[i]);$(`#seg [data-k=${K[i]}]`).focus()}});
-function fit(){$('#bezel').style.zoom=Math.min(1,(innerHeight-$('#panel').offsetHeight-48)/834,(innerWidth-32)/397)}
+function fit(){const side=innerWidth>640;$('#bezel').style.zoom=Math.min(1,(innerHeight-(side?32:$('#panel').offsetHeight+48))/834,(innerWidth-32)/397)}
 addEventListener('resize',fit);
 $('#scen').innerHTML=SCEN.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
 const start=()=>{const h=location.hash.slice(1).toLowerCase();return M[h]?h:null};S.m=start()||'usd';addEventListener('hashchange',()=>{const h=start();if(h)market(h)});
