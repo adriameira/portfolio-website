@@ -1174,3 +1174,8 @@
     transform: none;
   }
 }
+
+/* Space between the result numbers and the prototype's intro */
+.resultSection .resultMetrics + p {
+  padding-top: 40px !important;
+}
