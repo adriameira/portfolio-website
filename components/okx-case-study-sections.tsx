@@ -4,6 +4,7 @@ import styles from "./racial-justice-case-study.module.css"
 import okxStyles from "./okx-case-study.module.css"
 import { FiatJourneyDiagram } from "./fiat-journey-diagram"
 import { OkxMetricCounter } from "./okx-metric-counter"
+import { PrototypeBanner } from "./prototype-banner"
 
 const contextRequirements = [
   {
@@ -358,9 +359,7 @@ export function OkxResultsSection() {
             <span className={okxStyles.metricLabel}>Deposits across Europe and Brazil</span>
           </article>
         </div>
-        <p className={styles.prototypeIntro}>
-          <strong>Interact with the prototype below.</strong> I designed the flow in Figma and built this working version with Claude. Make a deposit, then switch between US dollars, euros and Brazilian reais to see how the template adapts.
-        </p>
+        <PrototypeBanner />
         <div className={okxStyles.phonePrototypeFrame}>
           <iframe
             src="/prototypes/okx.html"

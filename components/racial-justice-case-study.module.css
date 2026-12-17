@@ -3655,12 +3655,8 @@
   text-transform: none;
 }
 
-.prototypeIntro strong {
-  color: var(--portfolio-ink);
-  font-weight: 600;
-}
-
 .aiAgentResultsGrid ~ .prototypeFrame {
+  --prototype-max-width: 880px;
   container-type: inline-size;
 }
 

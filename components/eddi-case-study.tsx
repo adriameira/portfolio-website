@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import { Mail } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
 import caseStyles from "./racial-justice-case-study.module.css"
+import { PrototypeBanner } from "./prototype-banner"
 import { ToolLogos } from "./tool-logos"
 import styles from "./eddi-case-study.module.css"
 import { ResearchSlider } from "./eddi-research-slider"
@@ -274,9 +275,7 @@ export function EddiCaseStudy() {
               <span>DS components</span>
             </div>
           </div>
-          <p className={caseStyles.prototypeIntro}>
-            <strong>Interact with the prototype below.</strong> I designed the flow in Figma and built this working version with Claude. Open a grant, start an application, and draft a document with the AI.
-          </p>
+          <PrototypeBanner />
           <div className={styles.prototypeFrame}>
             <iframe
               src="/prototypes/eddi.html"

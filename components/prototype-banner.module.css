@@ -1,0 +1,23 @@
+.prototypeBanner {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 16px;
+  margin-top: 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--portfolio-surface);
+  color: var(--portfolio-stone);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.prototypeBanner strong {
+  color: var(--portfolio-ink);
+  font-weight: 600;
+}
+
+.icon {
+  flex: none;
+  color: var(--portfolio-ink);
+}

@@ -466,14 +466,14 @@
 }
 
 .content :global(.portfolio-page) [class*="_sectionBody"] > [class*="_prototypeFrame"] {
-  max-width: 1080px !important;
+  max-width: var(--prototype-max-width, 1080px) !important;
 }
 
 .content :global(.portfolio-page) [class*="_resultSection"] [class*="_prototypeFrame"] {
   max-width: 880px !important;
 }
 
-.content :global(.portfolio-page) [class*="_sectionBody"] > [class*="_phonePrototypeFrame"] {
+.content :global(.portfolio-page) [class*="_sectionBody"] > :is([class*="_phonePrototypeFrame"], [class*="_prototypeBanner"]) {
   max-width: 880px !important;
 }
 

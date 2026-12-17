@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Mail, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
+import { PrototypeBanner } from "./prototype-banner"
 import { ToolLogos } from "./tool-logos"
 import { PyxosAnnotatedInsight } from "./pyxos-annotated-insight"
 import styles from "./racial-justice-case-study.module.css"
@@ -401,9 +402,7 @@ export function AiAgentCaseStudy() {
                 <span className={styles.resultMetricDescription}>completion rate</span>
               </article>
             </div>
-            <p className={styles.prototypeIntro}>
-              <strong>Interact with the prototype below.</strong> I designed the flow in Figma and built this working version with Claude. Upload a policy, choose benchmarks, and explore the results.
-            </p>
+            <PrototypeBanner />
             <div className={styles.prototypeFrame}>
               <iframe
                 src="/prototypes/pyxos.html#setup"

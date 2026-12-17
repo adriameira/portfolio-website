@@ -1150,7 +1150,7 @@
 .resultSection .prototypeFrame {
   container-type: inline-size;
   height: min(660px, 85svh);
-  margin: 8px auto 0;
+  margin: 20px auto 0;
   border: 1px solid var(--portfolio-border);
   border-radius: 8px;
   background: #fff;
@@ -1175,7 +1175,7 @@
   }
 }
 
-/* Space between the result numbers and the prototype's intro */
-.resultSection .resultMetrics + p {
-  padding-top: 40px !important;
+/* Space between the result numbers and the prototype's banner */
+.resultSection .resultMetrics + div {
+  margin-top: 40px;
 }
