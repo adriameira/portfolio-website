@@ -274,7 +274,7 @@ export function EddiCaseStudy() {
               <span>DS components</span>
             </div>
           </div>
-          <p className={caseStyles.prototypeIntro}>
+          <p className={`${caseStyles.prototypeIntro} ${styles.prototypeBannerSpacing}`}>
             <MousePointerClick className={caseStyles.prototypeIntroIcon} aria-hidden="true" />
             <span>
               <strong>Interact with the prototype below</strong>
