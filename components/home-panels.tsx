@@ -220,70 +220,30 @@ export function AboutPanel() {
   return (
       <section className={styles.panel} aria-labelledby="about-title">
         <h2 className={`${styles.h2} ${styles.titleAbove} ${styles.sectionTitle}`}>About</h2>
+      <div className={styles.aboutColumns}>
+        <div className={styles.aboutLeft}>
         <div className={styles.aboutHeader}>
           <h1 className={`${styles.h1} ${styles.aboutTitle}`} id="about-title">
-            I design for trust
+            Trust, by design
           </h1>
         </div>
         <div className={styles.aboutCopy}>
           <p>
-            I&apos;m a senior product designer in Boston, originally from Brazil, with 7+ years designing products where trust is the business problem: money, compliance and AI.
-            <br />
-            <br />
+            I&apos;m a senior product designer with 7+ years designing products where trust is the business problem: money, compliance, AI, and government.
+          </p>
+          <p>
             At OKX, I designed the fiat deposit template that launched four currencies and brought in $7M+ in Brazil in its first three months. At Pyxos, I took the company&apos;s first AI feature from concept to launch. At Eddi, with no PM, I owned the main product feature end to end, from framing the problem to building the first design system.
-            <br />
-            <br />
-            I start with what the business needs to change, and use research to find out why it hasn&apos;t. For me, research isn&apos;t a phase but the way I make calls I can defend: what to build, what to cut, and when to commit to someone else&apos;s decision.
-            <br />
-            <br />
+          </p>
+          <p>
+            Trust starts with understanding how people really use a product, not how we assume they do. So I pair business goals with research and use it to make calls I can defend, such as what to build, what to cut, and when to commit.
+          </p>
+          <p>
             I started in graphic and web design, which still shapes my visual craft, and earned a Master in Design Studies from the Harvard Graduate School of Design. Alongside product work, I&apos;ve designed participatory tools with cities and communities in Brazil, Peru, London and Boston.
-            <br />
-            <br />
-            Outside work, you&apos;ll find me biking, kayaking, or playing tennis and basketball. I also love live music, puzzles and well-run public services.
+          </p>
+          <p>
+            Outside work, you&apos;ll find me biking, kayaking, or playing tennis and basketball. I also love live music, puzzles and public services.
           </p>
         </div>
-      <div className={styles.photos} id="about-photos">
-        <figure className={styles.photo}>
-          <div className={styles.photoFrame}>
-            <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-1-MSYfEWS0W4HMPF2551wLtwgLJDgdpt.png"
-              alt="Adria's cat relaxing on the floor"
-              fill
-              sizes="(max-width: 700px) 100vw, 30vw"
-            />
-          </div>
-        </figure>
-        <figure className={styles.photo}>
-          <div className={styles.photoFrame}>
-            <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_5242-KTZM2qRHj4GCgg6xBPeiMO9EjHs8xg.jpg"
-              alt="Adria standing beneath the Harvard University banner"
-              fill
-              sizes="(max-width: 700px) 100vw, 30vw"
-            />
-          </div>
-        </figure>
-        <figure className={styles.photo}>
-          <div className={styles.photoFrame}>
-            <Image
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-2-jXkjKfrIhH8EpLxRTlocURSV2g9WOn.png"
-              alt="Adria's bicycle parked on a wooden dock beside the water"
-              fill
-              sizes="(max-width: 700px) 100vw, 30vw"
-            />
-          </div>
-        </figure>
-      </div>
-      <dl className={styles.stats} id="about-numbers">
-        {stats.map((stat) => (
-          <div className={styles.stat} key={stat.label}>
-            <StatCounter className={styles.statNumber} value={Number(stat.number)} digits={stat.number.length} />
-            <dd className={styles.statLabel} style={{ margin: 0 }}>
-              {stat.label}
-            </dd>
-          </div>
-        ))}
-      </dl>
       <div className={styles.resume}>
         {resumeSections.map((section) => {
           const titleId = `resume-${section.title.replaceAll(" ", "-")}`
@@ -327,6 +287,62 @@ export function AboutPanel() {
             </details>
           )
         })}
+      </div>
+        </div>
+        <div className={styles.aboutRight}>
+          <dl className={styles.stats} id="about-numbers">
+            {stats.map((stat) => (
+              <div className={styles.stat} key={stat.label}>
+                <StatCounter className={styles.statNumber} value={Number(stat.number)} digits={stat.number.length} />
+                <dd className={styles.statLabel} style={{ margin: 0 }}>
+                  {stat.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className={styles.photos} id="about-photos">
+            <figure className={styles.photo}>
+              <div className={styles.photoFrame}>
+                <Image
+                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_5242-KTZM2qRHj4GCgg6xBPeiMO9EjHs8xg.jpg"
+                  alt="Adria standing beneath the Harvard University banner"
+                  fill
+                  sizes="(max-width: 950px) 50vw, 20vw"
+                />
+              </div>
+            </figure>
+            <figure className={styles.photo}>
+              <div className={styles.photoFrame}>
+                <Image
+                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-1-MSYfEWS0W4HMPF2551wLtwgLJDgdpt.png"
+                  alt="Adria's cat relaxing on the floor"
+                  fill
+                  sizes="(max-width: 950px) 50vw, 20vw"
+                />
+              </div>
+            </figure>
+            <figure className={styles.photo}>
+              <div className={styles.photoFrame}>
+                <Image
+                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-2-jXkjKfrIhH8EpLxRTlocURSV2g9WOn.png"
+                  alt="Adria's bicycle parked on a wooden dock beside the water"
+                  fill
+                  sizes="(max-width: 950px) 50vw, 20vw"
+                />
+              </div>
+            </figure>
+            <figure className={styles.photo}>
+              <div className={styles.photoFrame}>
+                <Image
+                  src="/about-hike.jpg"
+                  alt="Adria smiling on a dirt hiking trail with a fog-covered hill behind her"
+                  fill
+                  sizes="(max-width: 950px) 50vw, 20vw"
+                />
+              </div>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
   )

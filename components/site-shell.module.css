@@ -436,6 +436,76 @@
   margin-inline: auto;
 }
 
+.aboutColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 48px;
+}
+
+.aboutLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.aboutLeft .aboutHeader,
+.aboutLeft .aboutCopy,
+.aboutLeft .resumeAccordion {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.aboutLeft .resume {
+  gap: 24px;
+}
+
+.aboutRight {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.aboutRight .stats {
+  display: contents;
+}
+
+.aboutRight .stat {
+  flex: none;
+  gap: 6px;
+  padding: 22px 24px;
+}
+
+.aboutRight .photos {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.aboutRight .photoWide {
+  grid-column: 1 / -1;
+}
+
+.aboutRight .photoWide .photoFrame {
+  aspect-ratio: 2 / 1;
+}
+
+.aboutRight .photoFrame img {
+  filter: saturate(0.82) contrast(1.06) sepia(0.14) brightness(1.02);
+}
+
+@media (max-width: 950px) {
+  .aboutColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .aboutCopy p {
   margin: 0 0 16px;
   font-size: 16px;
