@@ -321,13 +321,23 @@ export function AboutPanel() {
                 />
               </div>
             </figure>
-            <figure className={`${styles.photo} ${styles.photoWide}`}>
+            <figure className={styles.photo}>
               <div className={styles.photoFrame}>
                 <Image
                   src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-2-jXkjKfrIhH8EpLxRTlocURSV2g9WOn.png"
                   alt="Adria's bicycle parked on a wooden dock beside the water"
                   fill
-                  sizes="(max-width: 950px) 100vw, 40vw"
+                  sizes="(max-width: 950px) 50vw, 20vw"
+                />
+              </div>
+            </figure>
+            <figure className={styles.photo}>
+              <div className={styles.photoFrame}>
+                <Image
+                  src="/about-forest.png"
+                  alt="Adria standing on a stone path among tall trees in a park"
+                  fill
+                  sizes="(max-width: 950px) 50vw, 20vw"
                 />
               </div>
             </figure>
