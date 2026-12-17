@@ -370,6 +370,14 @@ export function OkxResultsSection() {
             aria-label="Final OKX product walkthrough"
           />
         </figure>
+        <div className={okxStyles.phonePrototypeFrame}>
+          <iframe
+            src="/prototypes/okx.html"
+            title="OKX cash deposit prototype in USD, EUR and BRL"
+            loading="lazy"
+            allow="clipboard-write"
+          />
+        </div>
       </div>
     </section>
   )

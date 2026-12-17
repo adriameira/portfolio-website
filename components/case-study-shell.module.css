@@ -473,6 +473,10 @@
   max-width: 880px !important;
 }
 
+.content :global(.portfolio-page) [class*="_sectionBody"] > [class*="_phonePrototypeFrame"] {
+  max-width: 880px !important;
+}
+
 .content :global(.portfolio-page) :is([class$="_story"], [class*="_story "]) {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
