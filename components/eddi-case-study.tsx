@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { Mail } from "lucide-react"
+import { Mail, MousePointerClick } from "lucide-react"
 import { WordRevealObserver } from "./word-reveal"
 import caseStyles from "./racial-justice-case-study.module.css"
 import { ToolLogos } from "./tool-logos"
@@ -274,6 +274,14 @@ export function EddiCaseStudy() {
               <span>DS components</span>
             </div>
           </div>
+          <p className={caseStyles.prototypeIntro}>
+            <MousePointerClick className={caseStyles.prototypeIntroIcon} aria-hidden="true" />
+            <span>
+              <strong>Interact with the prototype below</strong>
+              <br />
+              Designed in Figma, prototyped in Claude
+            </span>
+          </p>
           <div className={styles.resultAnimationPlaceholder}>
             <video
               src="/case-studies/eddi-result-video.mp4"
