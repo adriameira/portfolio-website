@@ -128,13 +128,12 @@ b{font-weight:700}
 
 @media(max-width:480px){#panel{gap:8px;grid-template-columns:1fr 1.05fr}.sel select{padding:0 24px 0 10px;font-size:13px}.sel svg{right:8px}}
 
-@media(min-width:641px){#stage{flex-direction:row;gap:64px}#panel{width:260px;display:flex;flex-direction:column;gap:24px}}
+  #panel{width:min(260px,100%);grid-template-columns:1fr}
 #panel{font-family:"Google Sans",Arial,Helvetica,sans-serif}
 </style></head><body>
 <main id="stage">
 <section id="panel" aria-label="Prototype controls">
-<div><span class="lab" id="fl">Fiat</span><div class="seg" id="seg" role="radiogroup" aria-labelledby="fl"><button role="radio" data-a="market" data-k="usd">USD</button><button role="radio" data-a="market" data-k="eur">EUR</button><button role="radio" data-a="market" data-k="brl">BRL</button></div></div>
-<div><label class="lab" for="scen">Situation</label><div class="sel"><select id="scen"></select><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><g><g transform="matrix(1 0 0 -1 2 8.5)"><g fill="currentColor"><path d="M7.48 4.35L4.31 0.39C4.15 0.19 3.84 0.19 3.68 0.39L0.52 4.35C0.31 4.61 0.49 5 0.83 5L7.16 5C7.50 5 7.69 4.61 7.48 4.35Z" fill-rule="nonzero"/></g></g></g></svg></div></div>
+<div><label class="lab" for="scen">Scenario</label><div class="sel"><select id="scen"></select><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><g><g transform="matrix(1 0 0 -1 2 8.5)"><g fill="currentColor"><path d="M7.48 4.35L4.31 0.39C4.15 0.19 3.84 0.19 3.68 0.39L0.52 4.35C0.31 4.61 0.49 5 0.83 5L7.16 5C7.50 5 7.69 4.61 7.48 4.35Z" fill-rule="nonzero"/></g></g></g></svg></div></div>
 </section>
 <div id="bezel"><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i><div id="ph"><div id="isl" aria-hidden="true"></div><div id="sb" aria-hidden="true"></div><div id="hi"></div></div></div>
 </main>
@@ -268,7 +267,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&
 $('#scen').onchange=e=>{S.scen=e.target.value;S.verified=false;S.retried=false;if(S.scen==='ideal'&&S.m!=='eur')S.m='eur';S.fail=false;S.step='home';S.amt='';if(S.scen==='ideal')S.pick.eur='ideal';curS=null;$$('#sc,.sh').forEach(x=>x.remove());draw('fade');if(S.scen==='empty'){S.from='home';go('history')}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.sheet||sheetOf(S.step)))A.closeSheet();if(S.step==='amount'&&!e.metaKey&&!e.ctrlKey&&!e.target.closest('select')){const k=e.key==='Backspace'?'del':/^[\d.]$/.test(e.key)?e.key:null;if(k){e.preventDefault();A.key({dataset:{k}})}}
  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.closest?.('#seg')){const K=Object.keys(M),i=(K.indexOf(S.m)+(e.key==='ArrowRight'?1:2))%3;market(K[i]);$(`#seg [data-k=${K[i]}]`).focus()}});
-function fit(){const side=innerWidth>640;$('#bezel').style.zoom=Math.min(1,(innerHeight-(side?56:$('#panel').offsetHeight+48))/710,(innerWidth-40)/405)}
+  function fit(){$('#bezel').style.zoom=Math.min(1,(innerHeight-($('#panel').offsetHeight+48))/710,(innerWidth-40)/405)}
 addEventListener('resize',fit);
 $('#scen').innerHTML=SCEN.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
 const start=()=>{const h=location.hash.slice(1).toLowerCase();return M[h]?h:null};S.m=start()||'usd';addEventListener('hashchange',()=>{const h=start();if(h)market(h)});
