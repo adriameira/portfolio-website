@@ -3722,7 +3722,13 @@ color: var(--portfolio-accent);
   text-align: left;
 }
 
-.problemIcon {
+  .problemIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 1rem;
   flex: none;
   color: var(--portfolio-accent);
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { FileStack, Gauge, Gavel, Mail, Network, ShieldCheck, UsersRound } from "lucide-react"
+import { Building2, FileStack, Gauge, Gavel, LayoutDashboard, Mail, Network, ShieldCheck, UsersRound } from "lucide-react"
 import { IterationTabs } from "./iteration-accordion"
 import { WordRevealObserver } from "./word-reveal"
 import { PrototypeBanner } from "./prototype-banner"
@@ -20,14 +20,17 @@ const contributions = [
 
 const problemLayers = [
   {
+    icon: UsersRound,
     label: "For users",
     copy: "Every policy went through slow, siloed review loops, and one regulatory change could ripple into dozens of documents.",
   },
   {
+    icon: LayoutDashboard,
     label: "For the product",
     copy: "An AI score on its own wouldn't be acted on, or trusted, by the compliance officers accountable for the result.",
   },
   {
+    icon: Building2,
     label: "For Pyxos",
     copy: "Without trust, even a sophisticated AI feature would fail to win adoption or retain users, and the company's core bet rested on it.",
   },
@@ -320,6 +323,7 @@ export function AiAgentCaseStudy() {
             <div className={styles.problemLayers}>
                 {problemLayers.map((layer) => (
                   <article className={styles.problemCard} key={layer.label}>
+                    <div className={styles.problemIcon} aria-hidden="true"><layer.icon size={24} strokeWidth={2} /></div>
                     <h3>{layer.label.replace(/^For /, "").replace(/^./, (c) => c.toUpperCase())}</h3>
                     <p>{layer.copy}</p>
                   </article>
