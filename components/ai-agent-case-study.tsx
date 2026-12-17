@@ -401,6 +401,9 @@ export function AiAgentCaseStudy() {
                 <span className={styles.resultMetricDescription}>completion rate</span>
               </article>
             </div>
+            <p className={styles.prototypeIntro}>
+              <strong>Interact with the prototype below.</strong> I designed the flow in Figma and built this working version with Claude. Upload a policy, choose benchmarks, and explore the results.
+            </p>
             <div className={styles.prototypeFrame}>
               <iframe
                 src="/prototypes/pyxos.html#setup"

@@ -465,6 +465,10 @@
   margin-right: auto !important;
 }
 
+.content :global(.portfolio-page) [class*="_sectionBody"] > [class*="_prototypeFrame"] {
+  max-width: 1080px !important;
+}
+
 .content :global(.portfolio-page) :is([class$="_story"], [class*="_story "]) {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
