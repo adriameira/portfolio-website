@@ -334,8 +334,8 @@ export function AboutPanel() {
             <figure className={styles.photo}>
               <div className={styles.photoFrame}>
                 <Image
-                  src="/about-forest.png"
-                  alt="Adria standing on a stone path among tall trees in a park"
+                  src="/about-hike.jpg"
+                  alt="Adria smiling on a dirt hiking trail with a fog-covered hill behind her"
                   fill
                   sizes="(max-width: 950px) 50vw, 20vw"
                 />
