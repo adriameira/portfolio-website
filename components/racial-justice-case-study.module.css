@@ -3655,6 +3655,22 @@
   text-transform: none;
 }
 
+.caseStudyPage .sectionBody > p.prototypeIntro {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: min(880px, calc(100vw - 3rem)) !important;
+  max-width: none !important;
+  justify-self: center;
+  margin: 32px auto 0;
+  padding: 16px 20px;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 16px;
+  background: var(--portfolio-surface);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
 .prototypeIntro strong {
   color: var(--portfolio-ink);
   font-weight: 600;
