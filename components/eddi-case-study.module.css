@@ -774,6 +774,8 @@
 
   :global(.portfolio-page) [class*="_sectionBody"] > p.prototypeBannerSpacing.prototypeBannerSpacing {
   margin-top: 40px !important;
+  width: min(720px, 100%) !important;
+  max-width: 100% !important;
   }
   
   .nextMeasures {
