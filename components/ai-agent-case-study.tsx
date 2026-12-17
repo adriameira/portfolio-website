@@ -404,7 +404,7 @@ export function AiAgentCaseStudy() {
   <p className={styles.prototypeIntro}>
   <MousePointerClick className={styles.prototypeIntroIcon} aria-hidden="true" />
   <span>
-  <strong>Interact with the prototype below.</strong>
+  <strong>Interact with the prototype below</strong>
   <br />
   Designed in Figma, prototyped in Claude
   </span>
