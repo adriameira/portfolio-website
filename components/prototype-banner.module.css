@@ -1,7 +1,7 @@
 .prototypeBanner {
   display: flex;
   box-sizing: border-box;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
   margin-top: 0;
   padding: 16px 20px;
@@ -20,4 +20,31 @@
 .icon {
   flex: none;
   color: var(--portfolio-ink);
+}
+
+.text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--portfolio-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--portfolio-ink);
+  outline-offset: 4px;
 }

@@ -402,7 +402,7 @@ export function AiAgentCaseStudy() {
                 <span className={styles.resultMetricDescription}>completion rate</span>
               </article>
             </div>
-            <PrototypeBanner />
+            <PrototypeBanner href="/prototypes/pyxos.html#setup" />
             <div className={styles.prototypeFrame}>
               <iframe
                 src="/prototypes/pyxos.html#setup"

@@ -473,7 +473,7 @@
   max-width: 880px !important;
 }
 
-.content :global(.portfolio-page) [class*="_sectionBody"] > :is([class*="_phonePrototypeFrame"], [class*="_prototypeBanner"]) {
+.content :global(.portfolio-page) [class*="_sectionBody"] > [class*="_phonePrototypeFrame"] {
   max-width: 880px !important;
 }
 

@@ -359,7 +359,7 @@ export function OkxResultsSection() {
             <span className={okxStyles.metricLabel}>Deposits across Europe and Brazil</span>
           </article>
         </div>
-        <PrototypeBanner />
+        <PrototypeBanner href="/prototypes/okx.html" />
         <div className={okxStyles.phonePrototypeFrame}>
           <iframe
             src="/prototypes/okx.html"

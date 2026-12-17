@@ -275,7 +275,7 @@ export function EddiCaseStudy() {
               <span>DS components</span>
             </div>
           </div>
-          <PrototypeBanner />
+          <PrototypeBanner href="/prototypes/eddi.html" />
           <div className={styles.prototypeFrame}>
             <iframe
               src="/prototypes/eddi.html"
