@@ -3,6 +3,9 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  async redirects() {
+    return [{ source: "/about", destination: "/#about", permanent: true }]
+  },
   images: {
     unoptimized: true,
     remotePatterns: [

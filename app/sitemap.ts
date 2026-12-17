@@ -6,7 +6,6 @@ const siteUrl = "https://a-meira.com"
 export default function sitemap(): MetadataRoute.Sitemap {
   const mainRoutes = [
     "",
-    "/about",
     "/ai-experiments",
     "/case-studies/ai-agent",
     "/case-studies/eddi",
