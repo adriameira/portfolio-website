@@ -750,7 +750,7 @@
 .resultAnimationPlaceholder {
   display: grid;
   width: min(100%, var(--case-study-visual-width, 880px));
-  margin: 20px auto 0;
+  margin: 40px auto 0;
   place-items: center;
   border-radius: 24px;
   background: transparent;
@@ -772,13 +772,7 @@
   padding-block: 0 !important;
 }
 
-  :global(.portfolio-page) [class*="_sectionBody"] > p.prototypeBannerSpacing.prototypeBannerSpacing {
-  margin-top: 40px !important;
-  width: min(880px, 100%) !important;
-  max-width: 100% !important;
-  }
-  
-  .nextMeasures {
+.nextMeasures {
   width: min(100%, var(--case-study-visual-width, 880px));
   margin-top: 1.5rem;
   padding-top: 1.5rem;
