@@ -290,6 +290,7 @@ export function AboutPanel() {
               className={styles.resumeAccordion}
               key={section.title}
               id={`${titleId}-section`}
+              name="resume-sections"
               open={section.title === "Education" ? true : undefined}
             >
               <summary className={styles.resumeSummary}>

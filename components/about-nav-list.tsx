@@ -51,6 +51,14 @@ export function AboutNavList() {
   function scrollToSection(id: string) {
     const target = document.getElementById(id)
     if (!target) return
+    if (target instanceof HTMLDetailsElement) {
+      document
+        .querySelectorAll<HTMLDetailsElement>("details[name='resume-sections']")
+        .forEach((item) => {
+          if (item !== target) item.open = false
+        })
+      target.open = true
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" })
     setActiveId(id)
