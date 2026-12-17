@@ -63,13 +63,6 @@ const civicRows: {
   cropBottom?: boolean
 }[] = [
   {
-    image: "/portfolio-thumbnails/mit-case-video-frame.png",
-    alt: "Racial covenants analytics dashboard from the MIT project",
-    title: "Five hours of charting, now five seconds",
-    body: "Turned an AI-assisted deed review tool at MIT into a self-serve analytics dashboard for racial covenant research, raising weekly active users 63%.",
-    href: "/case-studies/racial-justice",
-  },
-  {
     image: "/civic-thumbnails/taiwan-governance.png",
     alt: "Illustration of colored speech bubbles flowing through a funnel into a document with a check mark",
     title: "Researching participatory governance in Taiwan",
@@ -82,16 +75,17 @@ const civicRows: {
     body: "Capstone, Harvard GSD. A Portuguese-language platform that maps Greater Boston’s existing support services, from emergency shelter to legal help, and explains how to reach them and what rights survivors have.",
   },
   {
+    image: "/civic-thumbnails/mit-deeds.png",
+    alt: "Illustration of flagged property deeds connected by a dotted line to a bar chart",
+    title: "Uncovering patterns of exclusion at MIT",
+    body: "I turned an AI that flags racial covenants in property deeds, one at a time, into a dashboard that shows the patterns connecting them. Charting went from hours to seconds.",
+    href: "/case-studies/racial-justice",
+  },
+  {
     image: "/civic-thumbnails/story-swap.png",
     alt: "Illustration of a fan of playing cards beside two chat bubbles",
     title: "Sparking trust between the City of Boston and residents",
     body: "Collaboration with Boston’s Planning Department, community leaders and designers to develop a card game for intergenerational conversations facilitated by the city.",
-  },
-  {
-    image: "/civic-thumbnails/somerville-map.png",
-    alt: "Illustration of a grid of colored tiles with a flag beside a bar chart and a speech bubble",
-    title: "Mapping Somerville’s immigrant support network",
-    body: "Embedded with the City of Somerville’s Office of Immigrant Affairs, I mapped the nonprofits that serve the city’s immigrants. By combining interviews with analysis data, I turned the findings into recommendations for the city.",
   },
   {
     image: "/civic-thumbnails/cerro-de-pasco.png",
@@ -104,6 +98,12 @@ const civicRows: {
     alt: "Illustration of a residential tower beside a group of circles around a pill shape",
     title: "Service journey mapping with social housing residents in London",
     body: "I co-designed two days of workshops at Trellick Tower and Edenham Estate, to facilitate the process of a resident led procurement process.",
+  },
+  {
+    image: "/civic-thumbnails/somerville-map.png",
+    alt: "Illustration of a grid of colored tiles with a flag beside a bar chart and a speech bubble",
+    title: "Mapping Somerville’s immigrant support network",
+    body: "Embedded with the City of Somerville’s Office of Immigrant Affairs, I mapped the nonprofits that serve the city’s immigrants. By combining interviews with analysis data, I turned the findings into recommendations for the city.",
   },
   {
     image: "/civic-thumbnails/rio-platform.png",
