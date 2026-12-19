@@ -1106,7 +1106,7 @@
 
 .resumeOrgArrow {
   display: inline-block;
-  vertical-align: super;
+  vertical-align: middle;
   margin-left: 2px;
   flex: none;
 }
