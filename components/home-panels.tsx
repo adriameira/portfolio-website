@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { education, extra, harvardFeatures, trainings, workExperience } from "./about-page"
@@ -255,14 +256,27 @@ export function AboutPanel() {
                   <div>
                     <p className={styles.resumeRole}>
                       {entry.href ? (
-                        <a href={entry.href} target="_blank" rel="noreferrer">{entry.title}</a>
+                        <a href={entry.href} target="_blank" rel="noreferrer">
+                          {entry.title.slice(0, entry.title.lastIndexOf(" ") + 1)}
+                          <span style={{ whiteSpace: "nowrap" }}>
+                            {entry.title.slice(entry.title.lastIndexOf(" ") + 1)}
+                            <ArrowUpRight className={styles.resumeOrgArrow} size={12} strokeWidth={2} aria-hidden="true" />
+                          </span>
+                        </a>
                       ) : (
                         entry.title
                       )}
                     </p>
                     <p className={styles.resumeOrg}>
                       {entry.organizationPrefix ?? "@ "}
-                      {entry.organization}
+                      {entry.organizationHref ? (
+                        <a href={entry.organizationHref} target="_blank" rel="noreferrer">
+                          {entry.organization}
+                          <ArrowUpRight className={styles.resumeOrgArrow} size={12} strokeWidth={2} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        entry.organization
+                      )}
                     </p>
                   </div>
                 </li>

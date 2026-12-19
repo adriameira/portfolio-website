@@ -6,6 +6,7 @@ export type ResumeEntry = {
   organization: string
   organizationPrefix?: string
   href?: string
+  organizationHref?: string
 }
 
 export const education: ResumeEntry[] = [
@@ -13,74 +14,88 @@ export const education: ResumeEntry[] = [
     period: "May 2026",
     title: "Master in Design Studies",
     organization: "Harvard University Graduate School of Design",
+    organizationHref: "https://gsd.harvard.edu/offices-and-facilities/advanced-studies-programs/programs/design-studies",
   },
   {
     period: "May 2024",
     title: "Short Course, Civic Design",
     organization: "University College London",
+    organizationHref: "https://ucl.ac.uk/short-courses/search-courses/civic-design",
   },
   {
-    period: "Aug 2016 ",
-    title: "Bachelor of Arts, Communications & Media Studies",
+    period: "Aug 2016 ",
+    title: "Bachelor of Arts in Communications & Media Studies",
     organization: "Universidade Estadual de Campinas, Brazil",
+    organizationHref: "https://iar.unicamp.br/en/undergraduate/undergraduate-in-multimedia",
   },
-]
+  ]
 
 export const workExperience: ResumeEntry[] = [
   {
     period: "2025 - Present",
     title: "Research Assistant, UX & DataViz",
     organization: "Harvard University Graduate School of Design",
+    organizationHref: "https://gsd.harvard.edu",
   },
   {
     period: "2026",
     title: "Senior Product Designer",
     organization: "Eddi AI",
+    organizationHref: "https://eddifi.ai",
   },
   {
     period: "2025",
-    title: "Researcher",
+    title: "Design Research Intern",
     organization: "City of Somerville",
+    organizationHref: "https://somervillema.gov/departments/health-and-human-services/immigrant-advancement",
   },
   {
     period: "2025",
     title: "Senior Product Designer",
     organization: "IORQ",
+    organizationHref: "https://iorq.com.br",
   },
   {
     period: "2024 - 2025",
     title: "Research Assistant, Visual Design",
     organization: "Harvard Berkman Klein Center",
+    organizationHref: "https://cyber.harvard.edu",
   },
   {
     period: "2024",
     title: "UX Designer",
     organization: "Pyxos AI",
+    organizationHref: "https://pyxos.ai",
   },
   {
     period: "2022 - 2024",
     title: "Product Design Mentor",
     organization: "DesignLab",
+    organizationHref: "https://designlab.com",
   },
   {
     period: "2022",
     title: "Product Design Mentor",
     organization: "Awari",
+    organizationHref: "https://linkedin.com/school/awari/home",
   },
   {
     period: "2022 - 2024",
     title: "Product Designer",
     organization: "OKX",
+    organizationHref: "https://okx.com",
   },
   {
     period: "2019 - 2022",
     title: "UX/UI → Product Designer",
     organization: "Cobli",
+    organizationHref: "https://www.cobli.co",
   },
   {
     period: "2014 - 2019",
     title: "Design Lead, Political Campaigns & Civic Platforms",
     organization: "Political Party",
+    organizationHref: "https://psol50.org.br",
     organizationPrefix: "",
   },
 ]
@@ -90,16 +105,19 @@ export const trainings: ResumeEntry[] = [
     period: "2025",
     title: "Designing for Local Government",
     organization: "Stanford University",
+    organizationHref: "https://dschool.stanford.edu/events/design-local-government",
   },
   {
     period: "2023",
     title: "Successful Stakeholder Relationships\nPersuasive and Emotional Design\nMeasuring UX and ROI",
     organization: "Nielsen Norman Group",
+    organizationHref: "https://nngroup.com",
   },
   {
     period: "2021",
     title: "Digital Accessibility",
     organization: "Mergo",
+    organizationHref: "https://mergo.com.br",
   },
 ]
 
