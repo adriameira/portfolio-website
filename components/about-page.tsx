@@ -24,7 +24,7 @@ export const education: ResumeEntry[] = [
   },
   {
     period: "Aug 2016 ",
-    title: "Bachelor of Arts, Communications & Media Studies",
+    title: "Bachelor of Arts in Communications & Media Studies",
     organization: "Universidade Estadual de Campinas, Brazil",
     organizationHref: "https://iar.unicamp.br/en/undergraduate/undergraduate-in-multimedia",
   },
