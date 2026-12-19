@@ -447,6 +447,7 @@ export function AiPanel() {
                   {link.href ? (
                     <a href={link.href} target="_blank" rel="noopener noreferrer">
                       {link.label}
+                      <ArrowUpRight className={styles.experimentLinkArrow} size={12} strokeWidth={2} aria-hidden="true" />
                     </a>
                   ) : (
                     <span>{link.label}</span>
