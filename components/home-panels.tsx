@@ -326,7 +326,7 @@ export function AboutPanel() {
                 <Image
                   src="/about/trellick-workshop.jpg"
                   alt="Adria smiling at a table with tender process sheets at a Trellick Tower workshop"
-                  style={{ objectPosition: "30% 50%" }}
+                  style={{ objectPosition: "3% 50%" }}
                   fill
                   sizes="(max-width: 950px) 50vw, 20vw"
                 />
