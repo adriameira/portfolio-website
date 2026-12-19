@@ -14,11 +14,19 @@ export const education: ResumeEntry[] = [
     period: "May 2026",
     title: "Master in Design Studies",
     organization: "Harvard University Graduate School of Design",
+    organizationHref: "https://gsd.harvard.edu/offices-and-facilities/advanced-studies-programs/programs/design-studies",
   },
   {
     period: "May 2024",
     title: "Short Course, Civic Design",
     organization: "University College London",
+    organizationHref: "https://ucl.ac.uk/short-courses/search-courses/civic-design",
+  },
+  {
+    period: "Aug 2016 ",
+    title: "Bachelor of Arts, Communications & Media Studies",
+    organization: "Universidade Estadual de Campinas, Brazil",
+    organizationHref: "https://iar.unicamp.br/en/undergraduate/undergraduate-in-multimedia",
   },
   {
     period: "Aug 2016 ",
@@ -102,16 +110,19 @@ export const trainings: ResumeEntry[] = [
     period: "2025",
     title: "Designing for Local Government",
     organization: "Stanford University",
+    organizationHref: "https://dschool.stanford.edu/events/design-local-government",
   },
   {
     period: "2023",
     title: "Successful Stakeholder Relationships\nPersuasive and Emotional Design\nMeasuring UX and ROI",
     organization: "Nielsen Norman Group",
+    organizationHref: "https://nngroup.com",
   },
   {
     period: "2021",
     title: "Digital Accessibility",
     organization: "Mergo",
+    organizationHref: "https://mergo.com.br",
   },
 ]
 
