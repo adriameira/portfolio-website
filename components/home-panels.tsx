@@ -262,7 +262,11 @@ export function AboutPanel() {
                     </p>
                     <p className={styles.resumeOrg}>
                       {entry.organizationPrefix ?? "@ "}
-                      {entry.organization}
+                      {entry.organizationHref ? (
+                        <a href={entry.organizationHref} target="_blank" rel="noreferrer">{entry.organization}</a>
+                      ) : (
+                        entry.organization
+                      )}
                     </p>
                   </div>
                 </li>

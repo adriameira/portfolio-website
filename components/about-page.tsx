@@ -6,6 +6,7 @@ export type ResumeEntry = {
   organization: string
   organizationPrefix?: string
   href?: string
+  organizationHref?: string
 }
 
 export const education: ResumeEntry[] = [
@@ -31,56 +32,67 @@ export const workExperience: ResumeEntry[] = [
     period: "2025 - Present",
     title: "Research Assistant, UX & DataViz",
     organization: "Harvard University Graduate School of Design",
+    organizationHref: "https://gsd.harvard.edu",
   },
   {
     period: "2026",
     title: "Senior Product Designer",
     organization: "Eddi AI",
+    organizationHref: "https://eddifi.ai",
   },
   {
     period: "2025",
-    title: "Researcher",
+    title: "Design Research Intern",
     organization: "City of Somerville",
+    organizationHref: "https://somervillema.gov/departments/health-and-human-services/immigrant-advancement",
   },
   {
     period: "2025",
     title: "Senior Product Designer",
     organization: "IORQ",
+    organizationHref: "https://iorq.com.br",
   },
   {
     period: "2024 - 2025",
     title: "Research Assistant, Visual Design",
     organization: "Harvard Berkman Klein Center",
+    organizationHref: "https://cyber.harvard.edu",
   },
   {
     period: "2024",
     title: "UX Designer",
     organization: "Pyxos AI",
+    organizationHref: "https://pyxos.ai",
   },
   {
     period: "2022 - 2024",
     title: "Product Design Mentor",
     organization: "DesignLab",
+    organizationHref: "https://designlab.com",
   },
   {
     period: "2022",
     title: "Product Design Mentor",
     organization: "Awari",
+    organizationHref: "https://linkedin.com/school/awari/home",
   },
   {
     period: "2022 - 2024",
     title: "Product Designer",
     organization: "OKX",
+    organizationHref: "https://okx.com",
   },
   {
     period: "2019 - 2022",
     title: "UX/UI → Product Designer",
     organization: "Cobli",
+    organizationHref: "https://www.cobli.co",
   },
   {
     period: "2014 - 2019",
     title: "Design Lead, Political Campaigns & Civic Platforms",
     organization: "Political Party",
+    organizationHref: "https://psol50.org.br",
     organizationPrefix: "",
   },
 ]
