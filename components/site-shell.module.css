@@ -677,6 +677,13 @@
   text-decoration-color: #ffffff;
   }
 
+  .experimentLinkArrow {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 2px;
+  flex: none;
+  }
+
   .experimentCard:hover {
   background: #2e2d2e;
 }
