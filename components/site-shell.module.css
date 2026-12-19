@@ -497,7 +497,7 @@
 }
 
 .aboutRight .photoFrame img {
-  filter: brightness(0.8) saturate(0.95);
+  filter: brightness(0.9) saturate(0.97);
   transition: filter 0.4s ease;
   }
   
