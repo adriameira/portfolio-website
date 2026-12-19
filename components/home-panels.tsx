@@ -370,7 +370,9 @@ const experiments = [
     description:
       "An explorer that turns hundreds of thousands of New York City 311 service requests into what residents and city teams need to see: what's emerging, where, and how fast it gets resolved. Built with data expert Dânia Meira.",
   href: "https://civicsense-nyc311.lovable.app/",
-  links: [{ label: "Case study coming soon" }] as { label: string; href?: string }[],
+    links: [
+      { label: "Read the story on Medium", href: "https://medium.com/@adriameira/a-resident-first-nyc-311-open-data-explorer-d012cab972ea" },
+    ] as { label: string; href?: string }[],
     media: "/nyc-311-explorer.mp4",
     poster: "/nyc-311-poster.jpg",
     mediaAlt: "NYC 311 Explorer overview with a map of open service requests across New York City and a list of emerging issues",
