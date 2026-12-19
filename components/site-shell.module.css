@@ -497,8 +497,19 @@
 }
 
 .aboutRight .photoFrame img {
-  filter: saturate(0.82) contrast(1.06) sepia(0.14) brightness(1.02);
-}
+  filter: grayscale(1);
+  transition: filter 0.4s ease;
+  }
+  
+  .aboutRight .photo:hover .photoFrame img {
+  filter: grayscale(0);
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+  .aboutRight .photoFrame img {
+  transition: none;
+  }
+  }
 
 @media (max-width: 950px) {
   .aboutColumns {
