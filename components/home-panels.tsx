@@ -304,8 +304,8 @@ export function AboutPanel() {
             <figure className={styles.photo}>
               <div className={styles.photoFrame}>
                 <Image
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_5242-KTZM2qRHj4GCgg6xBPeiMO9EjHs8xg.jpg"
-                  alt="Adria standing beneath the Harvard University banner"
+                  src="/about/harvard-commencement.jpg"
+                  alt="Adria in graduation regalia beneath the Harvard Veritas banner"
                   fill
                   sizes="(max-width: 950px) 50vw, 20vw"
                 />
@@ -314,8 +314,8 @@ export function AboutPanel() {
             <figure className={styles.photo}>
               <div className={styles.photoFrame}>
                 <Image
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-1-MSYfEWS0W4HMPF2551wLtwgLJDgdpt.png"
-                  alt="Adria's cat relaxing on the floor"
+                  src="/about/boston-planning.jpg"
+                  alt="Adria standing in front of the City of Boston Planning Department sign"
                   fill
                   sizes="(max-width: 950px) 50vw, 20vw"
                 />
@@ -324,8 +324,9 @@ export function AboutPanel() {
             <figure className={styles.photo}>
               <div className={styles.photoFrame}>
                 <Image
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Polaroid%20SX-70%20Format-2-jXkjKfrIhH8EpLxRTlocURSV2g9WOn.png"
-                  alt="Adria's bicycle parked on a wooden dock beside the water"
+                  src="/about/trellick-workshop.jpg"
+                  alt="Adria and a colleague at a Trellick Tower tender process workshop"
+                  style={{ objectPosition: "30% 50%" }}
                   fill
                   sizes="(max-width: 950px) 50vw, 20vw"
                 />
@@ -334,8 +335,9 @@ export function AboutPanel() {
             <figure className={styles.photo}>
               <div className={styles.photoFrame}>
                 <Image
-                  src="/about-hike.jpg"
-                  alt="Adria smiling on a dirt hiking trail with a fog-covered hill behind her"
+                  src="/about/portrait-cat.jpg"
+                  alt="Adria smiling while holding her cat at a desk"
+                  style={{ objectPosition: "55% 50%" }}
                   fill
                   sizes="(max-width: 950px) 50vw, 20vw"
                 />
