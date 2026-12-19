@@ -337,7 +337,7 @@ export function AboutPanel() {
                 <Image
                   src="/about/portrait-cat.jpg"
                   alt="Adria smiling while holding her cat at a desk"
-                  style={{ objectPosition: "65% 50%" }}
+                  style={{ objectPosition: "55% 50%" }}
                   fill
                   sizes="(max-width: 950px) 50vw, 20vw"
                 />
