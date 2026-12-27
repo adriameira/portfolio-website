@@ -75,7 +75,7 @@ export function OkxContextSection() {
       <div className={styles.sectionBody}>
         <h2 id="okx-context-title">A merger with a deadline, and no fiat experience</h2>
         <p>
-          In the first phase of the merger, OKX launched an initiative to bring over the four fiat features Okcoin already had (buy, sell, deposit and withdraw). The core challenge was a global template that could adapt to local currencies and payment rules. Before the merger, fiat deposits, withdrawals and balances weren&apos;t an approved activity at OKX. Each one needed a license, starting with OKX Bahamas, and a banking partner behind it. The rollout was phased by market. US dollar wires came first, then euros and pounds, then local payment methods in markets like Brazil. Every new market had to fit into what was already built, without restarting the design. That made speed to market a design requirement as well as an engineering one.
+          In the first phase of the merger, OKX launched an initiative to bring over the four fiat features Okcoin already had (buy, sell, deposit and withdraw). The core challenge was a global template that could adapt to local currencies and payment rules. Before the merger, fiat deposits, withdrawals and balances weren&apos;t an approved activity at OKX. Each one needed a license, starting with OKX Bahamas, and a banking partner behind it. The rollout was phased by market. US dollar wires came first, then euros and pounds, then local payment methods in markets like Brazil. Every new market had to fit into what was already built, without restarting the design. That made speed to market a design requirement as well as an engineering one. Deposit also had dependencies: users needed a verified account (KYC) before they could start, and some markets offered more than one method, such as domestic or international wires.
         </p>
         <FiatJourneyDiagram />
       </div>
@@ -143,15 +143,20 @@ export function OkxHandoffSection() {
         <h2 id="okx-handoff-title">The final step happens outside OKX</h2>
         <p>
           A push deposit doesn&apos;t finish in our product. The user leaves OKX,
-          opens their banking app and sends the transfer themselves. Technically,
-          that last mile wasn&apos;t ours to design. Working with the PM, I argued
-          that this was exactly why it needed design. A flow that ended with a
-          list of bank details would drop users at the hardest moment, copying
-          numbers into another app with no idea whether it worked. So the flow
-          carries instructions through the handoff and ends on a screen that
-          says what happens next. The PM agreed it was worth the extra scope,
-          even though the MVP didn&apos;t require it. For the business, a user lost
-          at this step is a deposit started and never funded.
+          opens their banking app and sends the transfer themselves. This is
+          where the MVP broke. On our side the flow looked finished, but no money
+          had moved yet. Technically, that last mile wasn&apos;t ours to design.
+          Working with the PM, I argued that this was exactly why it needed
+          design. A flow that ended with a list of bank details would drop users
+          at the hardest moment, copying numbers into another app with no idea
+          whether it worked. We couldn&apos;t change the bank&apos;s app, but we could
+          change the handoff. Design pushed for a guidance page, so users
+          wouldn&apos;t just be led to a copy and paste screen, and I worked on it
+          with the content designer. So the flow carries instructions through
+          the handoff and ends on a screen that says what happens next. The PM
+          agreed it was worth the extra scope, even though the MVP didn&apos;t
+          require it. For the business, a user lost at this step is a deposit
+          started and never funded.
         </p>
         <figure className={`${styles.caseMedia} ${okxStyles.handoffWireflowFigure}`}>
           <div
@@ -224,8 +229,8 @@ export function OkxCollaborationSection() {
           flows. Designed separately, users would get four slightly different
           versions of the same moment. We set up a routine. Each of us ideated
           our own version first, then we compared approaches side by side and
-          converged. After about three rounds, we agreed that some pages, such
-          as result screens, share one design across all four features and adapt
+          converged. Where we disagreed was visual design. After about three
+          rounds, we agreed that some pages, such as result screens, share one design across all four features and adapt
           their content to the context. That delivered the fourth goal, one
           consistent fiat product for users arriving from Okcoin.
         </p>
@@ -284,7 +289,8 @@ export function OkxBrazilSection() {
         <p>
           The first markets rolled out smoothly. Brazil tested the template. OKX
           planned to switch off third-party gateways for Brazilian users four
-          days after Pix launched, so Pix had to work from day one. The teams
+          days after Pix launched, so Pix had to work from day one. That was the
+          curveball: a hard date, and no agreement on what to build. The teams
           disagreed on how users should pay with Pix. Product wanted QR codes
           next to copy and paste. Global Management wanted QR only, to remove ID
           checks and the refund fees of mismatched IDs. I argued for copy and
@@ -313,7 +319,7 @@ export function OkxBrazilSection() {
             </article>
           </div>
           <p className={okxStyles.localizationIntro}>
-            My proposal shipped. Product made the final call, and dynamic QR codes moved to a later phase. In its first three months, Brazil saw $7M+ deposited across 25.9k deposits.
+            My proposal shipped. Product made the final call, and dynamic QR codes moved to a later phase. In its first three months, Brazil saw $7M+ deposited with a 99.3% success rate. We also localized the template for Turkey and Australia.
           </p>
         </div>
       </div>
