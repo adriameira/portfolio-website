@@ -14,7 +14,6 @@ import styles from "./racial-justice-case-study.module.css"
 const contributions = [
   "Took one of Pyxos's first AI feature from concept to launch, working directly with leadership.",
   "Through UX research and benchmark, found that trust was the gate on adoption. ",
-  "Split the work into what could ship now and a vision for a dashboard across compliance documents, after ideation with Product, Data and Design leadership.",
   "After the PM cut AI editing, redirected the design toward explainability and split the roadmap into what could ship now and a future dashboard across compliance documents.",
 ]
 
@@ -85,7 +84,7 @@ const iterationRounds = [
   {
     label: "Round 2",
     title: "Cutting the document view",
-    copy: "After PM and Design feedback, we agreed that changing the document itself took too much bandwidth for the MVP, so the document view was removed. The page would now focus on the overview and insights, with export instead of editing.",
+    copy: "After PM and Design feedback, we agreed that changing the document itself took too much bandwidth for the MVP, so the document view was removed. The page would now focus on the overview and insights, with export instead of editing. That also ended the Round 1 idea of letting each insight jump to its place in the document.",
     src: "/case-studies/pyxos-round-3.svg",
     alt: "Round 2 wireframe: policy overview and insights without an in-document editor",
     width: 1280,
@@ -108,15 +107,6 @@ const iterationRounds = [
     alt: "Round 4 wireframe: AI compliance analysis and risk insights in the chat interface",
     width: 1280,
     height: 1048,
-  },
-  {
-    label: "Round 5",
-    title: "The complete flow",
-    copy: "After PM and design feedback, the team agreed that changing the document took too much bandwidth for the MVP. The page focused on the overview and insights, with export instead of editing.",
-    src: "/case-studies/pyxos-round-6.webp",
-    alt: "Round 5 wireframe showing the complete AI compliance risk-analysis flow",
-    width: 1280,
-    height: 1207,
   },
 ]
 
@@ -193,7 +183,7 @@ export function AiAgentCaseStudy() {
             ))}
           </ul>
           <h1 className={styles.heroTitle} id="ai-agent-title">
-            An AI for privacy risk with 78% task success
+            An AI for privacy risk with 78% of analyses completed
           </h1>
           <div className={styles.heroIntro}>
             <p>
@@ -358,10 +348,10 @@ export function AiAgentCaseStudy() {
 
         <section className={styles.caseSection} data-appear aria-labelledby="iterations-title">
           <div className={styles.sectionIndex}>
-            <span>Iterations 1 to 5</span>
+              <span>Iterations 1 to 4</span>
           </div>
           <div className={styles.sectionBody}>
-            <h2 id="iterations-title">Five rounds where the screens reshaped the flow</h2>
+            <h2 id="iterations-title">Four rounds where the screens reshaped the flow</h2>
             <p>
               After the research stage, I mapped the core flow at low fidelity: Users start an analysis, upload their policy and choose who to be benchmarked against. They get two things back: an overall risk level and insights in six categories. 
             </p>
@@ -387,7 +377,7 @@ export function AiAgentCaseStudy() {
           <div className={styles.sectionBody}>
             <h2 id="cut-title">Explainability &gt; AI editing</h2>
             <p>
-              AI editing was what users asked for most. Changing the document itself took too much bandwidth for an MVP, so the PM cut it, and version 1 offered export instead. I redirected that effort toward explainability, so users could check the AI instead of having it rewrite their policies. The cut kept compliance officers as the decision-makers, with the AI showing its work.
+              AI editing was what users asked for most. Changing the document itself took too much bandwidth for an MVP, so the PM cut it, and version 1 offered export instead. That left us launching without the most requested feature, so it had to be worth using for another reason. I redirected that effort toward explainability, so users could check the AI instead of having it rewrite their policies. The research supported that choice: people who answer for the result need to check it before they act on it. The cut kept compliance officers as the decision-makers, with the AI showing its work.
             </p>
             <PyxosAnnotatedInsight />
           </div>

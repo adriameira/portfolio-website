@@ -26,10 +26,8 @@ const projectDetails = [
 const contributions = [
   "Rewrote the PRD's problem statement with the PM around four outcomes, expansion, Okcoin migration, competitiveness and one consistent fiat experience.",
   "Designed one modular deposit template that adapts to each country's payment method and bank-detail conventions, launching four currencies without restarting the design.",
-  {
-    lead: "Set up and ran the convergence process that aligned four designers on shared patterns, such as one success screen across buy, sell, deposit and withdraw.",
-    continuation: "Won a closing screen the MVP didn't require, to reduce drop-off at the bank transfer, the step OKX can't control.",
-  },
+  "Set up and ran the convergence process that aligned four designers on shared patterns, such as one success screen across buy, sell, deposit and withdraw.",
+  "Won a closing screen and a guidance page the MVP didn't require, working with the content designer, to reduce drop-off at the bank transfer, the step OKX can't control.",
   "Made the case for Brazil's Pix MVP against two competing positions, using QR expiry and a market analysis of ID-mismatch fees. My proposal shipped.",
 ]
 
@@ -76,7 +74,7 @@ export function OkxCaseStudy() {
               <p className={styles.eyebrow}>Overview</p>
               <h2>I designed OKX’s fiat deposit experience from scratch.</h2>
               <p className={styles.storyLead}>
-                When Okcoin merged into OKX, OKX had no way for users to deposit traditional currency. I designed OKX&apos;s first fiat deposit experience, building on Okcoin&apos;s flow. It launched bank transfers in US dollars, British pounds and euros on one modular template, then Brazil&apos;s Pix. The template turned each new market from a custom build into a configuration.
+                When Okcoin merged into OKX, OKX had no bank deposit flow of its own. I designed its first one, building on Okcoin&apos;s flow. It launched bank transfers in US dollars, British pounds and euros on one modular template, then Brazil&apos;s Pix. We later localized it for Turkey and Australia too.
               </p>
               <div data-project-frame>
               <dl className={styles.projectMeta}>
@@ -105,8 +103,8 @@ export function OkxCaseStudy() {
               <div className={okxStyles.impactCallout}>
                 <p className={okxStyles.impactLabel}>Impact</p>
                 <ul>
-                  <li>$20M+ deposited in Europe</li>
-                  <li>$7M+ deposited in Brazil</li>
+                  <li>$20M+ deposited in Europe in the first three months</li>
+                  <li>$7M+ deposited in Brazil in the first three months</li>
                 </ul>
               </div>
               </div>

@@ -196,7 +196,7 @@ export function EddiCaseStudy() {
               <div className={styles.impactCallout}>
                 <p className={styles.impactLabel}>Impact</p>
                 <ul>
-                  <li>40% less steps in the grant-matching experience</li>
+                  <li>40% fewer steps in the grant-matching experience</li>
                   <li>03 DS components</li>
                 </ul>
               </div>
@@ -208,7 +208,7 @@ export function EddiCaseStudy() {
         <CaseSection id="eddi-context-title" label="Context" title="The main feature wasn't converting">
           <p>Eddi&apos;s system brings operational, financial and staffing data into a single platform. Its AI helps teams without technical expertise find grants, draft applications, manage funding and track outcomes.</p>
           <p>Grant matching was where that AI proved its value, and making it convert was the CEO&apos;s priority. Every match that stopped short of an application was AI work that never reached the customer.</p>
-          <p>I was the first design hire of the company, working directly with the CEO and engineers. With no product manager, product decisions defaulted to design: what problem Eddi was solving, what success looked like, what to cut, and when a decision was final.</p>
+          <p>I was the first design hire of the company, working directly with the CEO and engineers. With no product manager, product decisions defaulted to design: what problem Eddi was solving, what success looked like and what to cut.</p>
           <figure className={`${caseStyles.caseMedia} ${styles.contextMedia}`}>
             <Image
               className={`${caseStyles.aiHeroImage} ${styles.contextImage}`}
@@ -264,11 +264,11 @@ export function EddiCaseStudy() {
                 </CaseSection>
 
         <CaseSection id="eddi-result-title" label="Result" title="One path from match to application" className={styles.resultSection}>
-          <p>The redesigned flow takes an organization from a matched grant to a finished application in one guided path. Grants are organized by status. Eligibility comes first. Each required document is listed with what it needs. The AI drafts, explains, and checks every document against the funder’s rubric. Shared components give the next features a foundation to reuse.</p>
+          <p>The redesigned flow takes an organization from a matched grant to a finished application in one guided path. Grants are organized by status. Eligibility is the main action, with the grant's details beside it. Each required document is listed with what it needs. The AI drafts, explains, and checks every document against the funder's rubric. Shared components give the next features a foundation to reuse.</p>
           <div className={styles.resultMetrics}>
             <div className={styles.resultMetric}>
               <EddiResultCounter value={40} />
-              <span>less steps in the grant-matching experience</span>
+              <span>fewer steps in the grant-matching experience</span>
             </div>
             <div className={styles.resultMetric}>
               <EddiResultCounter value={3} suffix="" showArrow={false} minDigits={2} label="03" />
