@@ -26,10 +26,8 @@ const projectDetails = [
 const contributions = [
   "Rewrote the PRD's problem statement with the PM around four outcomes, expansion, Okcoin migration, competitiveness and one consistent fiat experience.",
   "Designed one modular deposit template that adapts to each country's payment method and bank-detail conventions, launching four currencies without restarting the design.",
-  {
-    lead: "Set up and ran the convergence process that aligned four designers on shared patterns, such as one success screen across buy, sell, deposit and withdraw.",
-    continuation: "Won a closing screen and a guidance page the MVP didn't require, working with the content designer, to reduce drop-off at the bank transfer, the step OKX can't control.",
-  },
+  "Set up and ran the convergence process that aligned four designers on shared patterns, such as one success screen across buy, sell, deposit and withdraw.",
+  "Won a closing screen and a guidance page the MVP didn't require, working with the content designer, to reduce drop-off at the bank transfer, the step OKX can't control.",
   "Made the case for Brazil's Pix MVP against two competing positions, using QR expiry and a market analysis of ID-mismatch fees. My proposal shipped.",
 ]
 
