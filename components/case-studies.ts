@@ -37,7 +37,7 @@ export const caseStudies: CaseStudyEntry[] = [
       { id: "insights-title", label: "Research" },
       { id: "problem-title", label: "Problem Framing" },
       { id: "trust-title", label: "Insights" },
-      { id: "iterations-title", label: "Iterations 1 to 5" },
+      { id: "iterations-title", label: "Iterations 1 to 4"},
       { id: "cut-title", label: "Trade off" },
       { id: "result-title", label: "Result" },
     ],
